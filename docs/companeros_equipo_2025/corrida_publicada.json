@@ -1,0 +1,18 @@
+{
+  "addendum_commit": "b14c2e6a6b850b3bea8b48a6addd5d0858df637a",
+  "fuente": [
+    "docs/perfil_continuo_2025/companeros.csv",
+    "docs/perfil_continuo_2025/perfiles.csv"
+  ],
+  "commit_main": "c4f5e1f816b9a0d5b5edf551d750a4a8308948e0",
+  "cache": false,
+  "lluvia": [
+    "Australia",
+    "Bélgica",
+    "Gran Bretaña"
+  ],
+  "n_duplas": 13,
+  "efectos": null,
+  "mde": null,
+  "motivo_efectos": "sin_matriz_de_vueltas"
+}

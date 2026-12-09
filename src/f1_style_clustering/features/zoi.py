@@ -411,6 +411,42 @@ def clip_and_merge_zones(
     return {name: zone for name, zone in merged}
 
 
+def repair_local_windows(
+    zones: Dict[str, Dict[str, Any]],
+    track_length: Optional[float],
+    *,
+    minimum_exit_m: float = 20.0,
+    maximum_m: float = 600.0,
+) -> Dict[str, Dict[str, Any]]:
+    """Turn a clipped backwards window into a short forward one.
+
+    ``start > end`` is what ``in_distance_window`` reads as a lap-long wrap.
+    That happens when the next braking zone eats the exit. The repair keeps
+    the zone, orders the two edges, and does not let a window exceed
+    ``maximum_m``. An exit shorter than ``minimum_exit_m`` is lengthened to
+    that floor and marked ``salida_no_estimable``: the geometry stays ordered
+    for the tests, and the exit features are not treated as measured.
+    """
+    repaired: Dict[str, Dict[str, Any]] = {}
+    for name, zone in zones.items():
+        zone = dict(zone)
+        for key in ("braking", "apex", "exit"):
+            window = zone.get(key)
+            if not window or len(window) < 2:
+                continue
+            start, end = float(window[0]), float(window[1])
+            if end < start:
+                start, end = end, start
+            if end - start > maximum_m:
+                end = start + maximum_m
+            if key == "exit" and (end - start) < minimum_exit_m:
+                end = start + minimum_exit_m
+                zone["salida_no_estimable"] = True
+            zone[key] = (start, end)
+        repaired[name] = zone
+    return repaired
+
+
 def _lookup_corner_distance(corners: pd.DataFrame, number: int) -> Optional[float]:
     if corners is None or corners.empty or "Number" not in corners.columns:
         return None

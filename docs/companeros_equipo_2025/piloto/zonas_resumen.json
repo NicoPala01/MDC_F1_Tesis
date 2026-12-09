@@ -1,0 +1,35 @@
+{
+  "umbral_relajado": "solo el minimo de 8 carreras por dupla",
+  "confirmatorio": false,
+  "trafico_principal": "minimo finito de DistanceToDriverAhead/(Speed/3.6) en toda la vuelta, menor que 1.5 s",
+  "mapa": "data/external, respuestas del 9/12/2026",
+  "matrices": {
+    "Italia": {
+      "n": 867,
+      "n_columnas": 16,
+      "zone_source": "key_corners"
+    },
+    "Hungría": {
+      "n": 1275,
+      "n_columnas": 16,
+      "zone_source": "speed_threshold_fallback"
+    }
+  },
+  "huecos": [
+    {
+      "race": "Italia",
+      "n_huecos": 81,
+      "n_en_ventana": 1
+    },
+    {
+      "race": "Hungría",
+      "n_huecos": 90,
+      "n_en_ventana": 90
+    }
+  ],
+  "control_negativo": {
+    "n_celdas": 350,
+    "n_p_stint_menor_005": 0,
+    "tasa_stint": 0.0
+  }
+}

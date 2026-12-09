@@ -1,0 +1,39 @@
+team,driver_a,driver_b,race,driver,rol,n_registradas,n_elegibles,n_sobrevivientes,fraccion,mediana_vuelta,iqr_vuelta,mediana_tyre,iqr_tyre
+Alpine,COL,GAS,Hungría,COL,principal,69,62,0,0.0,,,,
+Alpine,COL,GAS,Hungría,GAS,principal,69,64,0,0.0,,,,
+Alpine,COL,GAS,Italia,COL,principal,52,45,0,0.0,,,,
+Alpine,COL,GAS,Italia,GAS,principal,52,45,0,0.0,,,,
+Aston Martin,ALO,STR,Hungría,ALO,principal,70,66,5,0.07575757575757576,31.0,4.0,32.0,4.0
+Aston Martin,ALO,STR,Hungría,STR,principal,70,66,5,0.07575757575757576,33.0,2.0,34.0,2.0
+Aston Martin,ALO,STR,Italia,ALO,principal,24,20,0,0.0,,,,
+Aston Martin,ALO,STR,Italia,STR,principal,52,47,0,0.0,,,,
+Ferrari,HAM,LEC,Hungría,HAM,principal,69,65,0,0.0,,,,
+Ferrari,HAM,LEC,Hungría,LEC,principal,70,64,0,0.0,,,,
+Ferrari,HAM,LEC,Italia,HAM,principal,53,48,12,0.25,39.0,15.5,19.5,21.5
+Ferrari,HAM,LEC,Italia,LEC,principal,53,47,12,0.2553191489361702,37.0,14.5,20.5,17.5
+Haas F1 Team,BEA,OCO,Hungría,BEA,principal,48,43,0,0.0,,,,
+Haas F1 Team,BEA,OCO,Hungría,OCO,principal,69,66,0,0.0,,,,
+Haas F1 Team,BEA,OCO,Italia,BEA,principal,53,48,0,0.0,,,,
+Haas F1 Team,BEA,OCO,Italia,OCO,principal,52,48,0,0.0,,,,
+Kick Sauber,BOR,HUL,Hungría,BOR,principal,70,66,4,0.06060606060606061,36.5,1.75,36.5,1.75
+Kick Sauber,BOR,HUL,Hungría,HUL,principal,69,61,4,0.06557377049180328,38.5,1.75,33.5,1.75
+McLaren,NOR,PIA,Hungría,NOR,principal,70,65,0,0.0,,,,
+McLaren,NOR,PIA,Hungría,PIA,principal,70,64,0,0.0,,,,
+McLaren,NOR,PIA,Italia,NOR,principal,53,48,27,0.5625,24.0,13.0,23.0,13.0
+McLaren,NOR,PIA,Italia,PIA,principal,53,48,27,0.5625,24.0,13.0,23.0,13.0
+Mercedes,ANT,RUS,Hungría,ANT,principal,69,65,0,0.0,,,,
+Mercedes,ANT,RUS,Hungría,RUS,principal,70,63,0,0.0,,,,
+Mercedes,ANT,RUS,Italia,ANT,principal,53,45,4,0.08888888888888889,42.0,8.25,19.5,9.75
+Mercedes,ANT,RUS,Italia,RUS,principal,53,47,4,0.0851063829787234,43.5,7.25,21.0,8.5
+Racing Bulls,HAD,LAW,Hungría,HAD,principal,69,66,0,0.0,,,,
+Racing Bulls,HAD,LAW,Hungría,LAW,principal,70,66,0,0.0,,,,
+Racing Bulls,HAD,LAW,Italia,HAD,principal,53,47,0,0.0,,,,
+Racing Bulls,HAD,LAW,Italia,LAW,principal,53,47,0,0.0,,,,
+Red Bull Racing,TSU,VER,Hungría,TSU,principal,69,64,0,0.0,,,,
+Red Bull Racing,TSU,VER,Hungría,VER,principal,70,64,0,0.0,,,,
+Red Bull Racing,TSU,VER,Italia,TSU,principal,53,47,0,0.0,,,,
+Red Bull Racing,TSU,VER,Italia,VER,principal,53,47,0,0.0,,,,
+Williams,ALB,SAI,Hungría,ALB,principal,69,63,0,0.0,,,,
+Williams,ALB,SAI,Hungría,SAI,principal,69,63,0,0.0,,,,
+Williams,ALB,SAI,Italia,ALB,principal,53,47,0,0.0,,,,
+Williams,ALB,SAI,Italia,SAI,principal,53,46,0,0.0,,,,

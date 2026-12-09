@@ -1,0 +1,55 @@
+# Umbrales del contraste entre compañeros. Copia de
+# src/f1_style_clustering/analysis/teammate_preregistro.py.
+# Quedaron fijados antes de la corrida de 2025. No se reajustan con los efectos.
+
+season: 2025
+session: R
+seed: 42
+fdr_family: por_dupla
+
+matching:
+  lap_window: 2
+  tyre_life_tol: 3
+  tyre_life_tol_sensitivity: [3, 5, 8]
+  pace_lap_time_tol_s: 0.5
+  window_fallback_laps: 5
+
+filters:
+  traffic_gap_s: 1.5
+  traffic_gap_sensitivity_s: [1.0, 2.0]
+  teammate_gap_s: 1.0
+  survival_fraction_max_diff: 0.20
+  min_useful_fraction: 0.50
+  min_matched_laps: 10
+  min_valid_races: 8
+  min_zone_samples: 2
+  green_track_status: "1"
+
+inference:
+  sign_consistency_min: 0.70
+  block_length: 3
+  n_boot: 2000
+  alpha: 0.05
+  q_threshold: 0.05
+  exact_signflip_max: 16
+  n_monte_carlo: 5000
+  saturation_fraction: 0.95
+  trim_fraction: 0.01
+  robust_z_report: 10.0
+  negative_control_max_rate: 0.10
+  n_power_sim: 200
+  power_target: 0.80
+  speed_trap_max_kmh: 3.0
+
+mer:
+  trail_brake_frac: 0.05
+  coast_frac: 0.05
+  brake_point_rel: 15.0
+  throttle_attack: 10.0
+  apex_speed_rel: 2.0
+  full_throttle_frac: 0.05
+
+mixed_model:
+  formula: "delta ~ d_tyre_life + C(compound, Sum) + lap"
+  random: ["1|race", "1|race:stint"]
+  optimizers: [lbfgs, powell]

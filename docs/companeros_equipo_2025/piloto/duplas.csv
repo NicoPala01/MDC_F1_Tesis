@@ -1,0 +1,11 @@
+team,driver_a,driver_b,n_shared,n_comparable_laps,rank,elegida,descartada
+Alpine,COL,GAS,2,0,1,True,False
+Aston Martin,ALO,STR,2,5,1,True,False
+Ferrari,HAM,LEC,2,12,1,True,False
+Haas F1 Team,BEA,OCO,2,0,1,True,False
+Kick Sauber,BOR,HUL,1,4,1,True,False
+McLaren,NOR,PIA,2,27,1,True,False
+Mercedes,ANT,RUS,2,4,1,True,False
+Racing Bulls,HAD,LAW,2,0,1,True,False
+Red Bull Racing,TSU,VER,2,0,1,True,False
+Williams,ALB,SAI,2,0,1,True,False

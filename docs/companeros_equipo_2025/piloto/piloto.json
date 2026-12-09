@@ -1,0 +1,10 @@
+{
+  "piloto": true,
+  "confirmatorio": false,
+  "generado_por": "scripts/companeros_equipo_2025.py --piloto",
+  "min_carreras_preregistro": 8,
+  "umbral_relajado": "solo el minimo de 8 carreras por dupla",
+  "trafico_principal": "minimo finito de toda la vuelta, menor que 1.5 s",
+  "cierre_50m": "una muestra en la meta, auto mas cercano en cualquier direccion",
+  "fastf1": "3.10.0"
+}
