@@ -130,6 +130,15 @@ def gaps_inside_zones(session, zones: Dict[str, dict], threshold: float = 1.0) -
         if at.size == 0 or not np.isfinite(distance[at[-1]]):
             continue
         place = float(distance[at[-1]])
+        # add_distance on the whole session keeps growing. A zone window is
+        # one lap, so a coordinate past the first lap is not inside it.
+        length = None
+        for zone in zones.values():
+            if zone.get("track_length"):
+                length = float(zone["track_length"])
+                break
+        if length and length > 0 and place > length:
+            continue
         for zone in zones.values():
             length = zone.get("track_length")
             hit = False
@@ -182,7 +191,7 @@ def extract_zone_rows(session, zones: Dict[str, dict], race: str, circuit_config
             for row in rows:
                 name = row["corner"]
                 fragments = get_corner_fragments(telemetry, zones[name])
-                row["n_exit"] = int(len(fragments["exit"]))
+                row["n_exit"] = 0 if zones[name].get("salida_no_estimable") else int(len(fragments["exit"]))
                 row["n_samples"] = int(
                     len(fragments["braking"]) + len(fragments["apex"]) + len(fragments["exit"])
                 )

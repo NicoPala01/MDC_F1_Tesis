@@ -116,7 +116,10 @@ def zones_keeping_duplicate_numbers(corners, track_length: float | None = None) 
             "track_length": track_length,
             "yaml_zone_name": key,
         }
-    return clip_and_merge_zones(zones, track_length)
+    merged = clip_and_merge_zones(zones, track_length)
+    from ..features.zoi import repair_local_windows
+
+    return repair_local_windows(merged, track_length)
 
 
 def write_cache_failure(dest: Path, missing: List[str], repo: Path, cache_dir: Path) -> None:

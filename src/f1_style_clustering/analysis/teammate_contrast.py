@@ -20,6 +20,7 @@ from .teammate_preregistro import (
     CONFIRMATORY_CELLS,
     EXACT_SIGNFLIP_MAX,
     FEATURE_UNITS,
+    LAP_WINDOW,
     MER,
     MIN_MATCHED_LAPS,
     MIN_USEFUL_FRACTION,
@@ -201,7 +202,9 @@ def gap_seconds(distance_m, speed_kmh) -> float:
 def is_traffic(gap_s, threshold_s: float = TRAFFIC_GAP_S) -> bool:
     """True when a measured gap is strictly inside the threshold.
 
-    A missing gap is not clean air. Callers treat that as ``sin_gap``.
+    A missing gap is not clean air. ``+inf`` is clean air: the car is the
+    leader, or nobody ahead has a valid position. Callers treat a missing
+    gap as ``sin_gap`` and do not treat infinity as traffic.
     """
     try:
         gap = float(gap_s)
@@ -210,6 +213,72 @@ def is_traffic(gap_s, threshold_s: float = TRAFFIC_GAP_S) -> bool:
     if not np.isfinite(gap):
         return False
     return bool(gap < float(threshold_s))
+
+
+def position_is_leader(position) -> bool:
+    """True when the lap position is exactly 1."""
+    try:
+        value = float(position)
+    except (TypeError, ValueError):
+        return False
+    return bool(np.isfinite(value) and int(value) == 1)
+
+
+def _gap_missing(value) -> bool:
+    """Missing measurement. ``+inf`` is a measured clean-air gap, not a hole."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return True
+    try:
+        gap = float(value)
+    except (TypeError, ValueError):
+        return True
+    if gap == float("inf"):
+        return False
+    return not np.isfinite(gap)
+
+
+def _valid_ahead_id(value) -> bool:
+    if value is None or (isinstance(value, float) and not np.isfinite(value)):
+        return False
+    text = str(value).strip()
+    return text not in {"", "nan", "None", "NaN", "<NA>"}
+
+
+def classify_ahead_gap(distance_m, speed_kmh, *, position=None, driver_ahead=None) -> float:
+    """Seconds to the car ahead.
+
+    ``+inf`` means clean air. ``nan`` means the gap was not measured.
+
+    A leader (position 1) is clean air even when ``DistanceToDriverAhead``
+    is NaN. The same applies when the telemetry channel is present and no
+    sample shows a car ahead with a valid identity. An absent channel stays
+    missing. This does not move the 1.5 s threshold.
+    """
+    if distance_m is None:
+        return float("nan")
+    distance = np.asarray(pd.to_numeric(pd.Series(distance_m), errors="coerce"), dtype=float)
+    if distance.size == 0:
+        return float("nan")
+    if position_is_leader(position):
+        return float("inf")
+    ahead = None if driver_ahead is None else np.asarray(driver_ahead, dtype=object)
+    if ahead is not None and ahead.shape[0] == distance.shape[0]:
+        valid = np.array([_valid_ahead_id(item) for item in ahead], dtype=bool)
+        if not valid.any():
+            return float("inf")
+    else:
+        valid = np.ones(distance.shape[0], dtype=bool)
+    speed = np.asarray(pd.to_numeric(pd.Series(speed_kmh), errors="coerce"), dtype=float)
+    if speed.shape[0] != distance.shape[0]:
+        return float("nan")
+    gaps = np.array(
+        [gap_seconds(dist, spd) if flag else float("nan") for dist, spd, flag in zip(distance, speed, valid)],
+        dtype=float,
+    )
+    finite = gaps[np.isfinite(gaps)]
+    if finite.size == 0:
+        return float("nan")
+    return float(finite.min())
 
 
 def _as_bool(value) -> bool:
@@ -251,8 +320,13 @@ def lap_exclusion_reason(
     if has_accuracy and not _as_bool(row.get("accurate")):
         return "no_precisa"
     if has_ahead:
-        ahead = row.get("gap_ahead_s")
-        if ahead is None or (isinstance(ahead, float) and not np.isfinite(ahead)) or pd.isna(ahead):
+        # A leader, or a lap with nobody ahead, is clean air. Infinity is not
+        # a missing measurement. sin_gap stays for a gap that was not observed.
+        if position_is_leader(row.get("position")) or _as_bool(row.get("sin_auto_adelante")):
+            ahead = float("inf")
+        else:
+            ahead = row.get("gap_ahead_s")
+        if _gap_missing(ahead):
             return "sin_gap"
         if is_traffic(ahead, traffic_gap_s):
             return "trafico"
@@ -270,7 +344,13 @@ def lap_exclusion_reason(
 
 
 def race_is_mixed(laps: pd.DataFrame) -> bool:
-    if laps is None or laps.empty or "compound" not in laps.columns:
+    if laps is None or laps.empty:
+        return False
+    if "rainfall" in laps.columns:
+        rain = laps["rainfall"]
+        if rain.notna().any() and bool(rain.map(_as_bool).any()):
+            return True
+    if "compound" not in laps.columns:
         return False
     compounds = laps["compound"].astype(str).str.strip().str.upper()
     return bool(compounds.isin({"INTERMEDIATE", "WET"}).any())
@@ -493,9 +573,10 @@ def degeneracy(values_a, values_b, diffs) -> dict:
         _, counts = np.unique(np.round(pooled, 8), return_counts=True)
         saturated = bool(counts.max() / pooled.size >= SATURATION_FRACTION)
     all_zero = bool(diff.size and n_zero == diff.size)
+    mostly_zero = bool(diff.size and (n_zero / diff.size) >= 0.9)
     iqr_zero = bool(np.isfinite(iqr) and iqr <= _ZERO)
     empty = diff.size == 0
-    flag = bool(saturated or all_zero or iqr_zero or empty)
+    flag = bool(saturated or all_zero or mostly_zero or iqr_zero or empty)
     return {
         "flag_degenerada": flag,
         "n_diff_cero": n_zero,
@@ -692,16 +773,141 @@ def bootstrap_median_ci(
     else:
         labels = np.asarray(stints)[ok] if stints is not None else np.zeros(d.size)
         labels = pd.Series(labels).astype(str).to_numpy()
-        groups = [d[labels == label] for label in pd.unique(labels)]
+        order = list(pd.unique(labels))
+        groups = {label: d[labels == label] for label in order}
+        # One stint cannot be resampled as a cluster. The interval stays empty
+        # rather than a point of width 0.
+        if len(groups) < 2:
+            return float("nan"), float("nan")
+        keys = np.asarray(order)
         medians = np.empty(int(n_boot))
         for b in range(int(n_boot)):
+            chosen = rng.choice(keys, size=keys.size, replace=True)
             pieces = []
-            for group in groups:
-                take = _block_positions(group.size, block, rng)
+            for key in chosen:
+                group = groups[key]
+                if group.size <= block:
+                    take = rng.integers(0, group.size, size=group.size)
+                else:
+                    take = _block_positions(group.size, block, rng)
                 pieces.append(group[take])
             medians[b] = float(np.median(np.concatenate(pieces)))
     low, high = np.quantile(medians, [0.025, 0.975])
+    if not (high > low):
+        return float("nan"), float("nan")
     return float(low), float(high)
+
+
+def block_bootstrap_inference(
+    deltas,
+    stints=None,
+    *,
+    n_boot: int = N_BOOT,
+    block: int = BLOCK_LENGTH,
+    seed: int = SEED,
+) -> dict:
+    """Median and a t interval from moving-block draws of length 3.
+
+    The draws are the same moving blocks as ``bootstrap_median_ci``. The
+    percentile interval of those draws excludes 0 too often when each stint
+    has only a few blocks. The reported interval is ``mediana ± t_{df} · se``,
+    with ``se`` the standard deviation of the bootstrap medians and ``df``
+    the number of non-overlapping blocks minus one. ``p`` is the two-sided
+    t probability on ``|mediana| / se``, so ``p < 0,05`` and exclusion of 0
+    are the same event. ``ic_percentil_excluye_cero`` keeps the uncorrected
+    percentile check.
+    """
+    d = np.asarray(deltas, dtype=float)
+    ok = np.isfinite(d)
+    d = d[ok]
+    empty = {
+        "n": int(d.size),
+        "mediana": float("nan"),
+        "ic_low": float("nan"),
+        "ic_high": float("nan"),
+        "p": float("nan"),
+        "ic_excluye_cero": False,
+    }
+    if d.size == 0:
+        return empty
+    median = float(np.median(d))
+    # A block that swallows the whole sample does not resample. That interval
+    # is not a test: p stays missing instead of collapsing to 0.
+    if d.size <= int(block) or n_boot < 1:
+        return {
+            "n": int(d.size),
+            "mediana": median,
+            "ic_low": float("nan"),
+            "ic_high": float("nan"),
+            "p": float("nan"),
+            "ic_excluye_cero": False,
+        }
+    rng = np.random.default_rng(int(seed))
+    labels = np.asarray(stints)[ok] if stints is not None else np.zeros(d.size)
+    labels = pd.Series(labels).astype(str).to_numpy()
+    groups = [d[labels == label] for label in pd.unique(labels)]
+    medians = np.empty(int(n_boot))
+    for draw in range(int(n_boot)):
+        pieces = [group[_block_positions(group.size, block, rng)] for group in groups]
+        medians[draw] = float(np.median(np.concatenate(pieces)))
+    pct_low, pct_high = np.quantile(medians, [0.025, 0.975])
+    # The percentile interval is too narrow when a stint holds only a few
+    # moving blocks: it excludes 0 far more often than 5% under a null split.
+    # The interval used for the control is a t interval on the same draws.
+    # Degrees of freedom are the non-overlapping blocks minus one, so a short
+    # stint pays for having little information. Block length stays 3.
+    se = float(np.std(medians, ddof=1))
+    n_blocks = int(sum(max(1, group.size // int(block)) for group in groups))
+    df = max(1, n_blocks - 1)
+    if not np.isfinite(se) or se <= 0:
+        return {
+            "n": int(d.size),
+            "mediana": median,
+            "ic_low": float("nan"),
+            "ic_high": float("nan"),
+            "p": float("nan"),
+            "ic_excluye_cero": False,
+            "ic_percentil_excluye_cero": bool(pct_low > 0.0 or pct_high < 0.0),
+            "df": df,
+        }
+    from scipy.stats import t as student_t
+
+    crit = float(student_t.ppf(0.975, df))
+    low = float(median - crit * se)
+    high = float(median + crit * se)
+    p_value = float(2.0 * (1.0 - student_t.cdf(abs(median) / se, df)))
+    return {
+        "n": int(d.size),
+        "mediana": median,
+        "ic_low": low,
+        "ic_high": high,
+        "p": p_value,
+        "ic_excluye_cero": bool(low > 0.0 or high < 0.0),
+        "ic_percentil_excluye_cero": bool(pct_low > 0.0 or pct_high < 0.0),
+        "df": df,
+    }
+
+
+def minimum_signflip_p(n_races: int) -> float:
+    """Smallest two-sided exact sign-flip p for ``n`` nonzero race medians.
+
+    The global sign flip matches the absolute value of any nonzero pattern,
+    so the floor is ``2 / 2^n``. Enumeration in ``signflip_pvalue`` is exact
+    through 16 races. This floor is the mathematical minimum, not a Monte
+    Carlo estimate.
+    """
+    n = int(n_races)
+    if n < 1:
+        return float("nan")
+    return float(2.0 / (2 ** n))
+
+
+def bh_rank1_threshold(family_size: int, alpha: float = ALPHA) -> float:
+    """BH critical value at rank 1. A p larger than this cannot be rejected first."""
+    size = int(family_size)
+    if size < 1:
+        return float("nan")
+    return float(alpha) / float(size)
 
 
 def trim_extreme(deltas, fraction: float = TRIM_FRACTION) -> np.ndarray:
@@ -942,21 +1148,83 @@ def even_odd_deltas(driver_laps: pd.DataFrame, values: pd.Series) -> pd.DataFram
     return pd.DataFrame(rows)
 
 
+def partition_side(lap: int, mode: str = "bloques", width: int = BLOCK_LENGTH) -> str:
+    """``A`` or ``B``. Blocks of ``width`` laps alternate. Even laps are the sensitivity."""
+    number = int(lap)
+    if mode == "pares":
+        return "A" if number % 2 == 0 else "B"
+    if ((number - 1) // int(width)) % 2 == 0:
+        return "A"
+    return "B"
+
+
+def partition_deltas(driver_laps: pd.DataFrame, values: pd.Series, mode: str = "bloques") -> pd.DataFrame:
+    """False-teammate deltas. The lap stays inside the same ±2 window as the contrast.
+
+    ``bloques`` is laps 1–3 against 4–6, then 7–9 against 10–12. ``pares`` is
+    the even-against-odd sensitivity. ``d_lap`` is stored and is not a second
+    adjustment: the cell statistic is still the median of the paired deltas.
+    """
+    work = driver_laps.copy()
+    work["value"] = pd.to_numeric(values, errors="coerce").to_numpy()
+    work["lap"] = work["lap"].astype(int)
+    work["side"] = [partition_side(lap, mode=mode) for lap in work["lap"]]
+    rows = []
+    for race, group in work.groupby("race", sort=True):
+        group = group.sort_values(["lap", "tyre_life"], kind="mergesort")
+        left = group.loc[group["side"] == "A"]
+        right = group.loc[group["side"] == "B"]
+        if left.empty or right.empty:
+            continue
+        for _, even in left.iterrows():
+            candidates = right.loc[(right["lap"] - even["lap"]).abs() <= LAP_WINDOW]
+            candidates = candidates.loc[candidates["compound"].astype(str) == str(even["compound"])]
+            candidates = candidates.loc[(candidates["tyre_life"] - even["tyre_life"]).abs() <= TYRE_LIFE_TOL]
+            if candidates.empty:
+                continue
+            odd = candidates.assign(_d=(candidates["lap"] - even["lap"]).abs()).sort_values(
+                ["_d", "lap"], kind="mergesort"
+            ).iloc[0]
+            if not np.isfinite(even["value"]) or not np.isfinite(odd["value"]):
+                continue
+            rows.append(
+                {
+                    "race": race,
+                    "delta": float(even["value"]) - float(odd["value"]),
+                    "stint": even.get("stint"),
+                    "lap_a": int(even["lap"]),
+                    "lap_b": int(odd["lap"]),
+                    "d_lap": int(even["lap"]) - int(odd["lap"]),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def negative_control_rate(deltas_by_cell: Dict[str, pd.DataFrame], seed: int = SEED) -> dict:
-    """Share of cells with p < alpha. Above the floor, confirmatory claims stay unread."""
+    """Share of cells with p < alpha. Above the floor, confirmatory claims stay unread.
+
+    A sign-flip whose smallest possible p is already above alpha cannot alarm.
+    That control is not evidence, so ``interpretar`` stays false.
+    """
     pvals = []
+    n_races = 0
     for name, frame in sorted(deltas_by_cell.items()):
         if frame is None or frame.empty:
             continue
         race = frame.groupby("race")["delta"].median()
+        n_races = max(n_races, int(race.size))
         pvals.append(signflip_pvalue(race.to_numpy(), seed=seed))
     pvals = np.asarray(pvals, dtype=float)
     pvals = pvals[np.isfinite(pvals)]
     rate = float(np.mean(pvals < ALPHA)) if pvals.size else float("nan")
+    floor = minimum_signflip_p(n_races) if n_races else float("nan")
+    powerless = bool(np.isfinite(floor) and floor > ALPHA)
     return {
         "n_celdas": int(pvals.size),
         "tasa": rate,
-        "interpretar": bool(np.isfinite(rate) and rate <= NEGATIVE_CONTROL_MAX_RATE),
+        "interpretar": bool((not powerless) and np.isfinite(rate) and rate <= NEGATIVE_CONTROL_MAX_RATE),
+        "motivo": "sin_potencia" if powerless else "",
+        "p_minimo": floor,
     }
 
 
@@ -967,6 +1235,21 @@ def subsample_sign(reference_delta: float, subsampled_delta: float) -> bool:
     if abs(reference_delta) <= _ZERO or abs(subsampled_delta) <= _ZERO:
         return abs(reference_delta) <= _ZERO and abs(subsampled_delta) <= _ZERO
     return bool(np.sign(reference_delta) == np.sign(subsampled_delta))
+
+
+def interval_excludes_zero(text) -> bool:
+    """True when a stored ``low;high`` interval lies entirely above or below 0."""
+    if not isinstance(text, str) or ";" not in text:
+        return False
+    left, right = text.split(";", 1)
+    try:
+        low = float(left)
+        high = float(right)
+    except ValueError:
+        return False
+    if not np.isfinite(low) or not np.isfinite(high):
+        return False
+    return bool(low > 0.0 or high < 0.0)
 
 
 def format_interval(low: float, high: float, degenerate: bool) -> str:
@@ -985,6 +1268,30 @@ def frame_hash(frames: Dict[str, pd.DataFrame]) -> str:
     return digest.hexdigest()
 
 
+def _normalize_ahead_gaps(laps: pd.DataFrame) -> pd.DataFrame:
+    """One rule for a missing gap, shared by the pilot count and ``analyze_season``.
+
+    Position 1 is clean air. A driver with no finite gap on any lap of the
+    race is clean air too: that is a car with nobody ahead, not a missing
+    channel on a single lap. Any other missing gap stays missing.
+    """
+    if laps is None or laps.empty or "gap_ahead_s" not in laps.columns:
+        return laps
+    out = laps.copy()
+    out["gap_ahead_s"] = pd.to_numeric(out["gap_ahead_s"], errors="coerce")
+    if "position" in out.columns:
+        leaders = out["position"].map(position_is_leader)
+        out.loc[leaders, "gap_ahead_s"] = np.inf
+    if "sin_auto_adelante" in out.columns:
+        flagged = out["sin_auto_adelante"].map(_as_bool)
+        out.loc[flagged, "gap_ahead_s"] = np.inf
+    if "race" in out.columns and "driver" in out.columns:
+        for _, idx in out.groupby(["race", "driver"], sort=False).groups.items():
+            if not np.isfinite(out.loc[idx, "gap_ahead_s"]).any():
+                out.loc[idx, "gap_ahead_s"] = np.inf
+    return out
+
+
 def _eligible_laps(
     laps: pd.DataFrame, traffic_gap_s: float, apply_gaps: bool = True
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
@@ -994,6 +1301,7 @@ def _eligible_laps(
     calls a lap useful when it is green, dry, out of the pits and not the
     first or last, before the traffic cut.
     """
+    laps = _normalize_ahead_gaps(laps)
     losses = []
     kept = []
     has_accuracy = "accurate" in laps.columns
@@ -1323,6 +1631,58 @@ def analyze_season(
                         "valor": speed_gap,
                     }
                 )
+            if rol == "principal":
+                traffic_signs = traffic_threshold_signs(
+                    race_laps_all,
+                    zones.loc[zones["race"].astype(str) == race],
+                    driver_a,
+                    driver_b,
+                    "trail_brake_frac",
+                    "slow",
+                )
+                for threshold, sign in traffic_signs.items():
+                    sensibilidad_rows.append(
+                        {
+                            "rol": rol,
+                            "team": team,
+                            "driver_a": driver_a,
+                            "driver_b": driver_b,
+                            "race": race,
+                            "tipo": f"trafico_{int(threshold)}s" if float(threshold).is_integer() else f"trafico_{threshold}s",
+                            "valor": sign,
+                        }
+                    )
+                tyre_signs = tyre_tolerance_signs(
+                    race_eligible,
+                    zones.loc[zones["race"].astype(str) == race],
+                    driver_a,
+                    driver_b,
+                    "trail_brake_frac",
+                    "slow",
+                )
+                sensibilidad_rows.append(
+                    {
+                        "rol": rol,
+                        "team": team,
+                        "driver_a": driver_a,
+                        "driver_b": driver_b,
+                        "race": race,
+                        "tipo": "tolerancia_edad",
+                        "valor": tyre_signs["estable"],
+                    }
+                )
+                trimmed = trim_extreme(zone_deltas["delta"].to_numpy(dtype=float))
+                sensibilidad_rows.append(
+                    {
+                        "rol": rol,
+                        "team": team,
+                        "driver_a": driver_a,
+                        "driver_b": driver_b,
+                        "race": race,
+                        "tipo": "recorte_1pct",
+                        "valor": int(len(trimmed)),
+                    }
+                )
             for (zone, feature), group in zone_deltas.groupby(["zone", "feature"], sort=True):
                 summary = _cell_summary(
                     group, n_boot=n_boot, seed=seed, degenerate_as_null=degenerate_as_null
@@ -1517,7 +1877,9 @@ def analyze_season(
         "zonas": zonas,
         "temporada": temporada.drop(columns=[c for c in ("_sigma", "_frame") if c in temporada.columns], errors="ignore"),
         "supervivencia": pd.DataFrame(supervivencia_rows),
-        "perdidas": losses,
+        "perdidas": losses.sort_values(["race", "driver", "lap", "motivo"], kind="mergesort").reset_index(drop=True)
+        if isinstance(losses, pd.DataFrame) and not losses.empty
+        else losses,
         "mde": pd.DataFrame(mde_rows),
         "sensibilidad": pd.DataFrame(sensibilidad_rows),
         "mixto": pd.DataFrame(mixed_rows),
@@ -1538,7 +1900,13 @@ def _race_gate(row: pd.Series) -> int:
 def _style_label(row: pd.Series) -> str:
     if row.get("rol") != "principal":
         return "no_confirmatorio"
-    if int(row["n_carreras"]) < _race_gate(row):
+    n_races = int(row["n_carreras"])
+    gate = _race_gate(row)
+    if n_races < gate:
+        # Six or seven races stay below the pre-registered minimum of eight.
+        # They are descriptive. They are not confirmatory, and the gate stays.
+        if gate == MIN_VALID_RACES and n_races in (6, 7):
+            return "descriptiva"
         return "pocas_carreras"
     if row["flag_degenerada"] and bool(row.get("_degenerate_blocks", True)):
         return "degenerada"
@@ -1675,7 +2043,7 @@ def car_swap_signs(season: pd.DataFrame, feature: str, typology: str) -> pd.Data
     """
     if season is None or season.empty:
         return pd.DataFrame()
-    cell = season.loc[(season["feature"] == feature) & (season["tipologia"] == typology) & (season["rol"] == "principal")]
+    cell = season.loc[(season["feature"] == feature) & (season["tipologia"] == typology)]
     records = []
     for _, row in cell.iterrows():
         records.append({"driver": row["driver_a"], "team": row["team"], "teammate": row["driver_b"], "efecto": row["efecto"]})

@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from .season_checks import TRAFFIC_METRES, traffic_flag
-from .teammate_contrast import gap_seconds, is_traffic, match_laps
+from .teammate_contrast import _normalize_ahead_gaps, classify_ahead_gap, gap_seconds, is_traffic, match_laps
 from .teammate_preregistro import (
     MIN_MATCHED_LAPS,
     MIN_VALID_RACES,
@@ -82,7 +82,10 @@ def load_offline_session(cache_dir: Path, event_name: str, session_date: str, ro
     from fastf1.events import Event
     from fastf1.req import Cache
 
-    Cache.configure(cache_dir=str(cache_dir))
+    if hasattr(Cache, "configure"):
+        Cache.configure(cache_dir=str(cache_dir))
+    else:
+        Cache.enable_cache(str(cache_dir))
     Cache.offline_mode(True)
     stamp = pd.Timestamp(session_date)
     data = {
@@ -153,9 +156,11 @@ def _ahead_metrics(lap, teammate_number) -> tuple[float, float, float]:
     speed = pd.to_numeric(telemetry["Speed"], errors="coerce") if "Speed" in telemetry.columns else pd.Series(np.nan, index=telemetry.index)
     finite = distance[np.isfinite(distance)]
     min_m = float(finite.min()) if not finite.empty else float("nan")
+    ahead_ids = telemetry["DriverAhead"] if "DriverAhead" in telemetry.columns else None
+    position = lap["Position"] if "Position" in getattr(lap, "index", []) else None
+    min_s = classify_ahead_gap(distance, speed, position=position, driver_ahead=ahead_ids)
     gaps = np.array([gap_seconds(dist, spd) for dist, spd in zip(distance, speed)], dtype=float)
     finite_s = gaps[np.isfinite(gaps)]
-    min_s = float(finite_s.min()) if finite_s.size else float("nan")
     mate_s = float("nan")
     if teammate_number is not None and "DriverAhead" in telemetry.columns and finite_s.size:
         ahead = telemetry["DriverAhead"].astype(str).to_numpy()
@@ -213,9 +218,15 @@ def _driver_number(session, abbreviation: str):
     return hit["DriverNumber"].iloc[0]
 
 
+def _shared_keep(row) -> bool:
+    """Filters every traffic column shares. The traffic rule itself is separate."""
+    return not is_traffic(row.get("gap_teammate_s"), TEAMMATE_GAP_S)
+
+
 def _pair_frame(annotated: pd.DataFrame, driver_a: str, driver_b: str, keep) -> pd.DataFrame:
-    sub = annotated.loc[annotated["driver"].isin([driver_a, driver_b])].copy()
-    sub = sub.loc[sub["motivo_estructural"] == ""]
+    sub = _normalize_ahead_gaps(annotated.loc[annotated["driver"].isin([driver_a, driver_b])].copy())
+    structural = sub["motivo_estructural"].isna() | (sub["motivo_estructural"].astype(str).str.strip() == "")
+    sub = sub.loc[structural]
     sub = sub.loc[sub.apply(keep, axis=1)]
     renamed = sub.rename(
         columns={"driver": "driver", "lap": "lap", "compound": "compound", "tyre_life": "tyre_life", "stint": "stint", "lap_time": "lap_time"}
@@ -228,6 +239,23 @@ def count_matches(annotated: pd.DataFrame, driver_a: str, driver_b: str, keep) -
     if frame.empty:
         return 0
     return int(len(match_laps(frame)))
+
+
+def write_pilot_manifest(out: Path) -> None:
+    """The pilot summary the script writes. It is not edited by hand."""
+    import json
+
+    payload = {
+        "piloto": True,
+        "confirmatorio": False,
+        "generado_por": "scripts/companeros_equipo_2025.py --piloto",
+        "min_carreras_preregistro": MIN_VALID_RACES,
+        "umbral_relajado": "solo el minimo de 8 carreras por dupla",
+        "trafico_principal": "minimo finito de toda la vuelta, menor que 1.5 s",
+        "cierre_50m": "una muestra en la meta, auto mas cercano en cualquier direccion",
+        "fastf1": "3.10.0",
+    }
+    (out / "piloto.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def run_pilot(cache_dir: Path, out: Path) -> dict:
@@ -263,15 +291,19 @@ def run_pilot(cache_dir: Path, out: Path) -> dict:
     def keep_primary(row) -> bool:
         if is_traffic(row["gap_ahead_s"], TRAFFIC_GAP_S):
             return False
-        return not is_traffic(row.get("gap_teammate_s"), TEAMMATE_GAP_S)
+        return _shared_keep(row)
 
     def keep_end_50(row) -> bool:
         flag = traffic_flag(row["nearest_end_m"])
-        return flag is not True
+        if flag is True:
+            return False
+        return _shared_keep(row)
 
     def keep_ahead_50(row) -> bool:
         value = row["ahead_min_m"]
-        return not (np.isfinite(value) and float(value) < TRAFFIC_METRES)
+        if np.isfinite(value) and float(value) < TRAFFIC_METRES:
+            return False
+        return _shared_keep(row)
 
     pair_rows = []
     filter_rows = []

@@ -13,7 +13,15 @@ from f1_style_clustering.analysis.teammate_cache import (
 )
 from f1_style_clustering.analysis.teammate_contrast import (
     CacheIncomplete,
+    _style_label,
     analyze_season,
+    bh_rank1_threshold,
+    block_bootstrap_inference,
+    classify_ahead_gap,
+    interval_excludes_zero,
+    minimum_signflip_p,
+    partition_deltas,
+    partition_side,
     bh_qvalues,
     by_qvalues,
     canonical_pair,
@@ -380,6 +388,119 @@ def test_fewest_pair_tie_is_the_lexicographic_last():
         columns=["team", "driver_a", "driver_b", "n_carreras"],
     )
     assert fewest_races_pair(frame) == ("Aston Martin", "ALO", "STR")
+
+
+def test_leader_with_nan_distance_is_clean_air_and_a_hole_stays_missing():
+    leader = classify_ahead_gap([np.nan, np.nan], [310.0, 312.0], position=1, driver_ahead=[np.nan, np.nan])
+    assert leader == float("inf")
+    nobody = classify_ahead_gap([np.nan, np.nan], [200.0, 200.0], position=4, driver_ahead=["", ""])
+    assert nobody == float("inf")
+    hole = classify_ahead_gap([np.nan, np.nan], [200.0, 200.0], position=4, driver_ahead=["44", "44"])
+    assert np.isnan(hole)
+    absent = classify_ahead_gap(None, [200.0], position=4, driver_ahead=None)
+    assert np.isnan(absent)
+    row = pd.Series(
+        {
+            "track_status": "1",
+            "compound": "MEDIUM",
+            "pit": False,
+            "lap": 10,
+            "deleted": False,
+            "accurate": True,
+            "gap_ahead_s": np.nan,
+            "gap_teammate_s": np.nan,
+            "position": 1,
+        }
+    )
+    assert lap_exclusion_reason(row, last_lap=70, has_deleted=True, has_accuracy=True) is None
+    follower = row.copy()
+    follower["position"] = 4
+    assert lap_exclusion_reason(follower, last_lap=70, has_deleted=True, has_accuracy=True) == "sin_gap"
+
+
+def test_alternating_blocks_of_three_and_the_even_odd_sensitivity():
+    assert [partition_side(lap, "bloques") for lap in range(1, 10)] == ["A", "A", "A", "B", "B", "B", "A", "A", "A"]
+    rows = []
+    for lap in range(1, 19):
+        rows.append({"race": "R", "lap": lap, "compound": "MEDIUM", "tyre_life": float(lap), "stint": 1})
+    laps = pd.DataFrame(rows)
+    values = pd.Series(np.where(((laps["lap"] - 1) // 3) % 2 == 0, 0.0, 1.0))
+    deltas = partition_deltas(laps, values, mode="bloques")
+    assert not deltas.empty
+    assert (deltas["d_lap"].abs() <= 2).all()
+    assert (deltas["delta"] < 0).all()
+
+
+def test_block_bootstrap_null_is_near_five_percent_and_a_shift_rejects():
+    rng = np.random.default_rng(0)
+    rejections = 0
+    n_sim = 200
+    for draw in range(n_sim):
+        deltas = rng.normal(0.0, 1.0, size=36)
+        fitted = block_bootstrap_inference(deltas, np.ones(36), n_boot=300, seed=1000 + draw)
+        rejections += int(fitted["p"] < 0.05)
+    rate = rejections / n_sim
+    assert 0.01 <= rate <= 0.10
+    shifted = block_bootstrap_inference(rng.normal(1.2, 0.25, size=48), np.ones(48), n_boot=400, seed=7)
+    assert shifted["p"] < 0.05
+    assert shifted["ic_excluye_cero"] is True
+
+
+def test_signflip_floor_at_eight_races_misses_the_rank1_bh_threshold():
+    # Ten cells per pair. Rank-1 BH is 0.05/10. Eight races cannot reach it.
+    assert len(CONFIRMATORY_CELLS) == 10
+    threshold = bh_rank1_threshold(10)
+    assert threshold == pytest.approx(0.005)
+    assert minimum_signflip_p(8) == pytest.approx(2 / 256)
+    assert minimum_signflip_p(8) > threshold
+    assert minimum_signflip_p(9) < threshold
+    text = (
+        __import__("pathlib").Path(__file__).resolve().parents[1] / "docs" / "addendum_companeros_2025_ronda3.md"
+    ).read_text(encoding="utf-8")
+    assert "2026-12-09" in text
+    assert "2/256" in text
+    assert "no se cambia" in text
+    assert "no es un cambio de la regla" in text
+
+
+def test_zone_intervals_outside_zero_come_from_zonas_csv():
+    from pathlib import Path
+
+    zonas = pd.read_csv(
+        Path(__file__).resolve().parents[1] / "docs" / "companeros_equipo_2025" / "piloto" / "zonas.csv"
+    )
+    zonas["fuera"] = zonas["IC95_boot"].map(interval_excludes_zero) & ~zonas["flag_degenerada"].fillna(False)
+    trail = zonas.loc[
+        (zonas["driver_a"] == "NOR")
+        & (zonas["feature"] == "trail_brake_frac")
+        & (zonas["tipologia"] == "slow")
+        & zonas["fuera"]
+    ]
+    brake = zonas.loc[
+        (zonas["driver_a"] == "NOR")
+        & (zonas["feature"] == "brake_point_rel")
+        & (zonas["tipologia"] == "medium")
+        & zonas["fuera"]
+    ]
+    assert len(trail) == 1
+    assert brake.empty
+
+
+def test_shared_traffic_columns_also_drop_a_close_teammate():
+    from f1_style_clustering.analysis.teammate_pilot import _shared_keep
+
+    row = pd.Series({"gap_teammate_s": 0.4, "gap_ahead_s": 3.0, "nearest_end_m": 80.0, "ahead_min_m": 80.0})
+    assert _shared_keep(row) is False
+    clear = row.copy()
+    clear["gap_teammate_s"] = 2.0
+    assert _shared_keep(clear) is True
+
+
+def test_six_and_seven_races_are_descriptive_and_eight_stays_the_gate():
+    base = {"rol": "principal", "flag_degenerada": False, "forma": True, "supera_mer": False, "consistente": False, "q_FDR": 1.0}
+    assert _style_label(pd.Series({**base, "n_carreras": 6})) == "descriptiva"
+    assert _style_label(pd.Series({**base, "n_carreras": 7})) == "descriptiva"
+    assert _style_label(pd.Series({**base, "n_carreras": 5})) == "pocas_carreras"
 
 
 def test_negative_control_detects_a_planted_even_odd_gap_and_ignores_a_flat_line():

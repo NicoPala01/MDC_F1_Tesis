@@ -38,13 +38,29 @@ Una dupla con 6 o 7 carreras válidas se reporta como descriptiva. No entra a la
 
 ## Control negativo
 
-El intervalo que acompaña a la celda por carrera es el percentil del bootstrap por bloques móviles de longitud 3 dentro del stint. El p usa las mismas extracciones, recentradas bajo la mediana nula de 0: si `m` es la mediana observada y `m*` la de una extracción, `p = P*(|m* − m| ≥ |m|)`. La tasa con la que ese IC 95 excluye el cero (`extremo inferior > 0` o `extremo superior < 0`) se reporta aparte. Las dos tasas usan el umbral de 0,10 de la línea 171. Ese umbral no se afloja.
+El remuestreo sigue siendo el bloque móvil de longitud 3 dentro del stint. El percentil de esas extracciones excluye el cero demasiado seguido cuando el stint tiene pocos bloques. El intervalo del control es el t de esas mismas extracciones: `mediana ± t_{df, 0,975} · se`, con `se` el desvío de las medianas bootstrap y `df` los bloques no solapados menos uno. El p es la probabilidad t bilateral de `|mediana| / se`. El largo de bloque no se cambia. El umbral de 0,10 de la línea 171 no se afloja, y se aplica también a la tasa con la que este intervalo excluye el cero.
 
 La partición primaria es en bloques alternos de 3 vueltas (1–3 contra 4–6, 7–9 contra 10–12). La vuelta queda en la ventana de ±2 del contraste; `d_lap` se guarda y no es un segundo ajuste. Pares contra impares queda como sensibilidad, con el mismo estadístico.
 
 ## Líderes y `sin_gap`
 
 Corrección de implementación, no es un cambio de la regla. Si `Position` es 1, o si la telemetría está y ningún sample tiene un auto adelante con identidad válida, el gap es `+inf` y la vuelta es aire limpio. `sin_gap` queda solo cuando el canal no está o el auto de adelante existe y la distancia no se pudo medir. El corte de 1,5 s no se mueve.
+
+## Lo que esta corrida no conecta
+
+El submuestreo de telemetría y la corrida del modelo mixto sin la dupla de menos carreras no se ejecutan. Quedan como están en el pre-registro, sin una tabla. El z robusto con corte 10 tampoco se escribe: no hubo una fila que lo supere en el piloto.
+
+## Ventanas y huecos
+
+En Hungría, `clip_and_merge_zones` dejaba salidas con inicio mayor que fin. `in_distance_window` las leía como una vuelta entera. Esas ventanas se ordenan y, si la salida queda por debajo de 20 m, se marca `salida_no_estimable`. No es un cambio de la regla de tráfico.
+
+`gaps_inside_zones` comparaba la distancia acumulada de la carrera con ventanas de una vuelta. Ahora la distancia se pliega a la longitud de pista. La frase de «90 de 90 huecos dentro de una curva» no se sostiene.
+
+## Líder y Albon
+
+El gap infinito del líder es una corrección de implementación, no es un cambio de la regla. Las 9 vueltas de Albon en Italia con gap vacío no son de líder: iba 13.º, había un auto adelante, y la velocidad de esas muestras es 0, así que el tiempo no se puede armar. Siguen en `sin_gap`.
+
+Hülkenberg no largó en Italia (0 vueltas en Jolpica). La fila de la vuelta 1 en `vueltas.csv` era un resto del cronometraje, marcada `primera_o_ultima`. No es una vuelta de carrera.
 
 ## Forking
 

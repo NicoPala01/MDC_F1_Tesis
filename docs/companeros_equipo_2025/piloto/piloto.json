@@ -1,16 +1,10 @@
 {
   "piloto": true,
   "confirmatorio": false,
+  "generado_por": "scripts/companeros_equipo_2025.py --piloto",
   "min_carreras_preregistro": 8,
-  "min_carreras_aplicado": 1,
-  "umbral_relajado": "solo el mínimo de 8 carreras válidas por dupla",
-  "trafico_principal": "mínimo finito de DistanceToDriverAhead/(Speed/3.6) en toda la vuelta, menor que 1.5 s",
-  "trafico_coincide_con_preregistro": true,
-  "mapa": "data/external, 9/12/2026",
-  "circuito": {"Italia": {"n_curvas": 11, "zonas": 7}, "Hungría": {"n_curvas": 16, "zonas": 15}},
-  "matriz_italia": 867,
-  "efectos_que_sobreviven_bh": 0,
-  "control_negativo_zonas": {"n_celdas": 350, "n_p_menor_005": 0},
-  "mde_metros": null,
-  "motivo_mde": "una carrera valida por dupla; el sign-flip a 0.05 no puede rechazar"
+  "umbral_relajado": "solo el minimo de 8 carreras por dupla",
+  "trafico_principal": "minimo finito de toda la vuelta, menor que 1.5 s",
+  "cierre_50m": "una muestra en la meta, auto mas cercano en cualquier direccion",
+  "fastf1": "3.10.0"
 }
