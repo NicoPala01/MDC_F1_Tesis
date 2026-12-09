@@ -1,0 +1,1 @@
+rol,team,driver_a,driver_b,feature,tipologia,n_carreras,efecto,efecto_sd,p_signflip,consistencia_signo,consistencia_ponderada,consistente,IC95_boot,ic95_vuelta,ic95_carrera,mer,supera_mer,flag_degenerada,forma,q_FDR,q_BY,n_familia,q_FDR_global,_min_races,_degenerate_blocks,ritmo_mismo_signo,decision,estilo

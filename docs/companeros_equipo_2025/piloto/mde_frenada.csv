@@ -1,0 +1,11 @@
+team,driver_a,driver_b,race,tipologia,sigma_m,mde_stint_m,n_stints,mer_m
+Aston Martin,ALO,STR,Hungría,slow,15.875725605438292,,1,15.0
+Aston Martin,ALO,STR,Hungría,medium,11.460890988193949,,1,15.0
+Kick Sauber,BOR,HUL,Hungría,slow,16.608273819739352,,1,15.0
+Kick Sauber,BOR,HUL,Hungría,medium,7.3493309445587345,,1,15.0
+Ferrari,HAM,LEC,Italia,slow,20.974904073446158,,2,15.0
+Ferrari,HAM,LEC,Italia,medium,17.306005221057482,,2,15.0
+McLaren,NOR,PIA,Italia,slow,16.808008909949276,,2,15.0
+McLaren,NOR,PIA,Italia,medium,14.276297202427621,,2,15.0
+Mercedes,ANT,RUS,Italia,slow,7.202102380812341,,2,15.0
+Mercedes,ANT,RUS,Italia,medium,19.770965285175222,,2,15.0

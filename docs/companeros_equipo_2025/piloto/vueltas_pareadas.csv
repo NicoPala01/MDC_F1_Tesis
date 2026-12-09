@@ -1,21 +1,21 @@
-team,driver_a,driver_b,race,n_pareadas_1_5s,n_pareadas_fin_50m,n_pareadas_ahead_50m,max_lap_a,max_lap_b,motivo,supera_10
-Alpine,COL,GAS,Hungría,0,0,0,69.0,69.0,pocas_vueltas,False
-Aston Martin,ALO,STR,Hungría,5,55,34,70.0,70.0,pocas_vueltas,False
-Ferrari,HAM,LEC,Hungría,0,0,0,69.0,70.0,pocas_vueltas,False
-Haas F1 Team,BEA,OCO,Hungría,0,5,0,48.0,69.0,pocas_vueltas,False
-Kick Sauber,BOR,HUL,Hungría,4,19,6,70.0,69.0,pocas_vueltas,False
-McLaren,NOR,PIA,Hungría,0,13,0,70.0,70.0,pocas_vueltas,False
-Mercedes,ANT,RUS,Hungría,0,12,2,69.0,70.0,pocas_vueltas,False
-Racing Bulls,HAD,LAW,Hungría,0,6,0,69.0,70.0,pocas_vueltas,False
-Red Bull Racing,TSU,VER,Hungría,0,13,0,69.0,70.0,pocas_vueltas,False
-Williams,ALB,SAI,Hungría,0,3,0,69.0,69.0,pocas_vueltas,False
-Alpine,COL,GAS,Italia,0,0,0,52.0,52.0,pocas_vueltas,False
-Aston Martin,ALO,STR,Italia,0,0,0,24.0,52.0,dnf_proxy,False
-Ferrari,HAM,LEC,Italia,12,34,19,53.0,53.0,,True
-Haas F1 Team,BEA,OCO,Italia,0,0,0,53.0,52.0,pocas_vueltas,False
-Kick Sauber,BOR,HUL,Italia,0,0,0,53.0,1.0,dnf_proxy,False
-McLaren,NOR,PIA,Italia,34,43,36,53.0,53.0,,True
-Mercedes,ANT,RUS,Italia,4,27,12,53.0,53.0,pocas_vueltas,False
-Racing Bulls,HAD,LAW,Italia,0,0,0,53.0,53.0,pocas_vueltas,False
-Red Bull Racing,TSU,VER,Italia,0,9,0,53.0,53.0,pocas_vueltas,False
-Williams,ALB,SAI,Italia,0,0,0,53.0,53.0,pocas_vueltas,False
+team,driver_a,driver_b,race,n_pareadas_1_5s,n_pareadas_fin_50m,n_pareadas_ahead_50m,max_lap_a,max_lap_b,motivo,supera_10,status_fuente
+Alpine,COL,GAS,Hungría,0,0,0,69.0,69.0,pocas_vueltas,False,jolpica_2025_12_09
+Aston Martin,ALO,STR,Hungría,5,55,34,70.0,70.0,pocas_vueltas,False,jolpica_2025_12_09
+Ferrari,HAM,LEC,Hungría,0,0,0,69.0,70.0,pocas_vueltas,False,jolpica_2025_12_09
+Haas F1 Team,BEA,OCO,Hungría,0,5,0,48.0,69.0,dnf,False,jolpica_2025_12_09
+Kick Sauber,BOR,HUL,Hungría,4,19,6,70.0,69.0,pocas_vueltas,False,jolpica_2025_12_09
+McLaren,NOR,PIA,Hungría,0,13,0,70.0,70.0,pocas_vueltas,False,jolpica_2025_12_09
+Mercedes,ANT,RUS,Hungría,0,12,2,69.0,70.0,pocas_vueltas,False,jolpica_2025_12_09
+Racing Bulls,HAD,LAW,Hungría,0,6,0,69.0,70.0,pocas_vueltas,False,jolpica_2025_12_09
+Red Bull Racing,TSU,VER,Hungría,0,13,0,69.0,70.0,pocas_vueltas,False,jolpica_2025_12_09
+Williams,ALB,SAI,Hungría,0,3,0,69.0,69.0,pocas_vueltas,False,jolpica_2025_12_09
+Alpine,COL,GAS,Italia,0,0,0,52.0,52.0,pocas_vueltas,False,jolpica_2025_12_09
+Aston Martin,ALO,STR,Italia,0,0,0,24.0,52.0,dnf,False,jolpica_2025_12_09
+Ferrari,HAM,LEC,Italia,12,34,19,53.0,53.0,,True,jolpica_2025_12_09
+Haas F1 Team,BEA,OCO,Italia,0,0,0,53.0,52.0,pocas_vueltas,False,jolpica_2025_12_09
+Kick Sauber,BOR,HUL,Italia,0,0,0,53.0,1.0,dns,False,jolpica_2025_12_09
+McLaren,NOR,PIA,Italia,34,43,36,53.0,53.0,,True,jolpica_2025_12_09
+Mercedes,ANT,RUS,Italia,4,27,12,53.0,53.0,pocas_vueltas,False,jolpica_2025_12_09
+Racing Bulls,HAD,LAW,Italia,0,0,0,53.0,53.0,pocas_vueltas,False,jolpica_2025_12_09
+Red Bull Racing,TSU,VER,Italia,0,9,0,53.0,53.0,pocas_vueltas,False,jolpica_2025_12_09
+Williams,ALB,SAI,Italia,0,0,0,53.0,53.0,pocas_vueltas,False,jolpica_2025_12_09

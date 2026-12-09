@@ -96,6 +96,10 @@ def classify_status(status, n_laps: Optional[float] = None) -> str:
         return "dns"
     if any(token in low for token in ("did not start", "withdrew", "did not qualify")) or low == "dns":
         return "dns"
+    # Ergast marks a classified driver who finished a lap down as "Lapped".
+    # That is not a retirement.
+    if low == "lapped":
+        return "finish"
     if "disqualified" in low or "excluded" in low:
         return "dsq"
     if low == "finished" or (low.startswith("+") and "lap" in low):
@@ -981,14 +985,21 @@ def frame_hash(frames: Dict[str, pd.DataFrame]) -> str:
     return digest.hexdigest()
 
 
-def _eligible_laps(laps: pd.DataFrame, traffic_gap_s: float) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    """Return eligible laps and a loss table. One reason per excluded lap."""
+def _eligible_laps(
+    laps: pd.DataFrame, traffic_gap_s: float, apply_gaps: bool = True
+) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """Return eligible laps and a loss table. One reason per excluded lap.
+
+    ``apply_gaps=False`` stops after the structural rules. The pre-registration
+    calls a lap useful when it is green, dry, out of the pits and not the
+    first or last, before the traffic cut.
+    """
     losses = []
     kept = []
     has_accuracy = "accurate" in laps.columns
     has_deleted = "deleted" in laps.columns
-    has_ahead = "gap_ahead_s" in laps.columns
-    has_teammate = "gap_teammate_s" in laps.columns and bool(
+    has_ahead = apply_gaps and "gap_ahead_s" in laps.columns
+    has_teammate = apply_gaps and "gap_teammate_s" in laps.columns and bool(
         np.isfinite(pd.to_numeric(laps["gap_teammate_s"], errors="coerce")).any()
     )
     for race, group in laps.groupby("race", sort=True):
@@ -1056,11 +1067,11 @@ def _pair_zone_deltas(matched: pd.DataFrame, zones: pd.DataFrame, driver_a: str,
     return pd.DataFrame(rows)
 
 
-def _cell_summary(deltas: pd.DataFrame, n_boot: int, seed: int) -> dict:
+def _cell_summary(deltas: pd.DataFrame, n_boot: int, seed: int, degenerate_as_null: bool = True) -> dict:
     diff = deltas["delta"].to_numpy(dtype=float)
     flag = degeneracy(deltas["value_a"], deltas["value_b"], diff)
     median = float(np.median(diff)) if diff.size else float("nan")
-    if flag["flag_degenerada"]:
+    if flag["flag_degenerada"] and degenerate_as_null:
         return {
             **flag,
             "diff_mediana": median if diff.size else float("nan"),
@@ -1148,6 +1159,8 @@ def analyze_season(
     fit_mixed: bool = False,
     traffic_gap_s: float = TRAFFIC_GAP_S,
     tyre_tol: float = TYRE_LIFE_TOL,
+    min_valid_races: int = MIN_VALID_RACES,
+    degenerate_as_null: bool = True,
 ) -> Dict[str, pd.DataFrame]:
     """Full contrast. MDE is computed from residual SD before the effect table is read out.
 
@@ -1158,6 +1171,8 @@ def analyze_season(
     # Comparable-lap tie break needs every candidate matched first. Shared-start
     # counts above do not use these laps.
     eligible, losses = _eligible_laps(laps, traffic_gap_s)
+    # Useful laps, for the 50% gate and the survival share, ignore the gap.
+    structural, _ = _eligible_laps(laps, traffic_gap_s, apply_gaps=False)
     comparable_rows = []
     matched_by_key = {}
     candidate_keys = shared.loc[shared["shared_start"], ["team", "driver_a", "driver_b", "race"]].drop_duplicates()
@@ -1232,7 +1247,11 @@ def analyze_season(
             race_eligible = eligible.loc[
                 (eligible["race"].astype(str) == race) & (eligible["driver"].astype(str).isin([driver_a, driver_b]))
             ]
-            survival = survival_fractions(race_eligible, matched if motivo == "" else pd.DataFrame())
+            race_structural = structural.loc[
+                (structural["race"].astype(str) == race)
+                & (structural["driver"].astype(str).isin([driver_a, driver_b]))
+            ]
+            survival = survival_fractions(race_structural, matched if motivo == "" else pd.DataFrame())
             for _, srow in survival.iterrows():
                 registradas = race_laps_all.loc[race_laps_all["driver"].astype(str) == srow["driver"]]
                 supervivencia_rows.append(
@@ -1254,7 +1273,8 @@ def analyze_season(
                     }
                 )
             n_registradas = len(race_laps_all)
-            n_utiles = len(race_eligible)
+            # Útil is green, dry, no pit, not first or last. Traffic is a later cut.
+            n_utiles = len(race_structural)
             if motivo == "" and n_registradas and (n_utiles / n_registradas) < MIN_USEFUL_FRACTION:
                 motivo = "pocas_vueltas_carrera"
                 logger.info("motivo_NA %s %s %s", team, race, motivo)
@@ -1304,7 +1324,9 @@ def analyze_season(
                     }
                 )
             for (zone, feature), group in zone_deltas.groupby(["zone", "feature"], sort=True):
-                summary = _cell_summary(group, n_boot=n_boot, seed=seed)
+                summary = _cell_summary(
+                    group, n_boot=n_boot, seed=seed, degenerate_as_null=degenerate_as_null
+                )
                 zona_rows.append(
                     {
                         "team": team,
@@ -1316,9 +1338,9 @@ def analyze_season(
                         "tipologia": group["typology"].iloc[0],
                         "feature": feature,
                         "diff_mediana": summary["diff_mediana"],
-                        "IC95_boot": format_interval(*summary["ic_block"], summary["flag_degenerada"]),
-                        "ic95_vuelta": format_interval(*summary["ic_lap"], summary["flag_degenerada"]),
-                        "ic95_carrera": format_interval(*summary["ic_race"], summary["flag_degenerada"]),
+                        "IC95_boot": format_interval(*summary["ic_block"], summary["flag_degenerada"] and degenerate_as_null),
+                        "ic95_vuelta": format_interval(*summary["ic_lap"], summary["flag_degenerada"] and degenerate_as_null),
+                        "ic95_carrera": format_interval(*summary["ic_race"], summary["flag_degenerada"] and degenerate_as_null),
                         "p_perm": summary["p_perm"],
                         "flag_degenerada": bool(summary["flag_degenerada"]),
                         "n_diff_cero": int(summary["n_diff_cero"]),
@@ -1335,10 +1357,36 @@ def analyze_season(
             collapsed["race"] = race
             typology_store.append(collapsed)
             if rol == "principal":
-                for feature in PRIMARY_FEATURES:
-                    cell = collapsed.loc[collapsed["feature"] == feature, ["race", "delta", "stint"]]
-                    if not cell.empty:
-                        control_cells.setdefault(feature, []).append(cell)
+                # Even against odd laps of the same driver, on the zone features.
+                # That is the pre-registered negative control, not the teammate delta.
+                for driver in (driver_a, driver_b):
+                    driver_zones = zones.loc[
+                        (zones["race"].astype(str) == race) & (zones["driver"].astype(str) == driver)
+                    ]
+                    driver_laps = eligible.loc[
+                        (eligible["race"].astype(str) == race) & (eligible["driver"].astype(str) == driver)
+                    ]
+                    if driver_zones.empty or driver_laps.empty:
+                        continue
+                    for feature, typology_name in CONFIRMATORY_CELLS:
+                        if feature not in driver_zones.columns:
+                            continue
+                        piece = driver_zones.loc[
+                            driver_zones["typology"].astype(str) == typology_name, ["lap", feature]
+                        ]
+                        if piece.empty:
+                            continue
+                        per_lap = piece.groupby("lap", sort=True)[feature].median()
+                        work = driver_laps.merge(
+                            per_lap.rename("value"), left_on="lap", right_index=True, how="inner"
+                        )
+                        if work.empty:
+                            continue
+                        deltas = even_odd_deltas(work, work["value"])
+                        if deltas.empty:
+                            continue
+                        key = f"{driver}|{typology_name}|{feature}"
+                        control_cells.setdefault(key, []).append(deltas[["race", "delta", "stint"]])
         if not typology_store:
             return
         typology = pd.concat(typology_store, ignore_index=True)
@@ -1378,13 +1426,13 @@ def analyze_season(
                     "n_carreras": season["n_carreras"],
                     "efecto": season["efecto"],
                     "efecto_sd": (season["efecto"] / season["sigma"]) if season["sigma"] and np.isfinite(season["sigma"]) and season["sigma"] > 0 else float("nan"),
-                    "p_signflip": 1.0 if season["flag_degenerada"] else season["p"],
+                    "p_signflip": 1.0 if season["flag_degenerada"] and degenerate_as_null else season["p"],
                     "consistencia_signo": season["consistencia"]["sin_ponderar"],
                     "consistencia_ponderada": season["consistencia"]["ponderada"],
                     "consistente": season["consistencia"]["consistente"],
-                    "IC95_boot": format_interval(*season["ic_block"], season["flag_degenerada"]),
-                    "ic95_vuelta": format_interval(*season["ic_lap"], season["flag_degenerada"]),
-                    "ic95_carrera": format_interval(*season["ic_carrera"], season["flag_degenerada"]),
+                    "IC95_boot": format_interval(*season["ic_block"], season["flag_degenerada"] and degenerate_as_null),
+                    "ic95_vuelta": format_interval(*season["ic_lap"], season["flag_degenerada"] and degenerate_as_null),
+                    "ic95_carrera": format_interval(*season["ic_carrera"], season["flag_degenerada"] and degenerate_as_null),
                     "mer": MER[feature],
                     "supera_mer": bool(np.isfinite(season["efecto"]) and abs(season["efecto"]) >= MER[feature]),
                     "flag_degenerada": bool(season["flag_degenerada"]),
@@ -1415,9 +1463,11 @@ def analyze_season(
         global_p = temporada.loc[temporada["rol"] == "principal", "p_signflip"].to_numpy()
         if global_p.size:
             temporada.loc[temporada["rol"] == "principal", "q_FDR_global"] = bh_qvalues(global_p)
+        temporada["_min_races"] = int(min_valid_races)
+        temporada["_degenerate_blocks"] = bool(degenerate_as_null)
         temporada["ritmo_mismo_signo"] = False
         for idx, row in temporada.iterrows():
-            if row["forma"] or row["rol"] != "principal" or int(row["n_carreras"]) < MIN_VALID_RACES:
+            if row["forma"] or row["rol"] != "principal" or int(row["n_carreras"]) < _race_gate(row):
                 continue
             valid = [
                 item["race"]
@@ -1477,12 +1527,20 @@ def analyze_season(
     return tables
 
 
+def _race_gate(row: pd.Series) -> int:
+    value = row.get("_min_races", MIN_VALID_RACES)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return MIN_VALID_RACES
+
+
 def _style_label(row: pd.Series) -> str:
     if row.get("rol") != "principal":
         return "no_confirmatorio"
-    if int(row["n_carreras"]) < MIN_VALID_RACES:
+    if int(row["n_carreras"]) < _race_gate(row):
         return "pocas_carreras"
-    if row["flag_degenerada"]:
+    if row["flag_degenerada"] and bool(row.get("_degenerate_blocks", True)):
         return "degenerada"
     if not _decision(row):
         return "no"
@@ -1494,7 +1552,8 @@ def _style_label(row: pd.Series) -> str:
 def _decision(row: pd.Series) -> bool:
     if row.get("rol") != "principal":
         return False
-    if int(row["n_carreras"]) < MIN_VALID_RACES or row["flag_degenerada"]:
+    blocks = bool(row.get("_degenerate_blocks", True)) and bool(row["flag_degenerada"])
+    if int(row["n_carreras"]) < _race_gate(row) or blocks:
         return False
     q = row.get("q_FDR", np.nan)
     if not np.isfinite(q) or q >= Q_THRESHOLD:

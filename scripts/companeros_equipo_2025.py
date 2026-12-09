@@ -37,10 +37,15 @@ def main(argv=None) -> int:
     cache = Path(args.cache)
     out = Path(args.out)
     if args.piloto:
+        from f1_style_clustering.analysis.external_api import local_api
         from f1_style_clustering.analysis.teammate_pilot import run_pilot
+        from f1_style_clustering.analysis.teammate_zones import run_zone_pilot
 
         dest = out / "piloto" if out.name != "piloto" else out
-        run_pilot(cache, dest)
+        with local_api(ROOT):
+            if not (dest / "vueltas.csv").is_file():
+                run_pilot(cache, dest)
+            run_zone_pilot(cache, dest, repo=ROOT)
         print(f"piloto escrito en {dest}", file=sys.stderr)
         return 0
     install_network_guard()

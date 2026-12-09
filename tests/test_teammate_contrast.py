@@ -481,6 +481,67 @@ def _season_fixture():
     return entries, pd.DataFrame(lap_rows), pd.DataFrame(zone_rows)
 
 
+def test_useful_fraction_ignores_the_traffic_cut():
+    """Útil is green and dry, before the 1.5 s cut. Traffic does not empty the race."""
+    lap_rows = []
+    zone_rows = []
+    for driver in ("NOR", "PIA"):
+        for lap in range(1, 23):
+            clear = 4 <= lap <= 15
+            lap_rows.append(
+                {
+                    "race": "Italian Grand Prix",
+                    "driver": driver,
+                    "lap": lap,
+                    "compound": "MEDIUM",
+                    "tyre_life": float(lap),
+                    "stint": 1,
+                    "lap_time": 80.0,
+                    "gap_ahead_s": 4.0 if clear else 0.2,
+                    "gap_teammate_s": 3.0,
+                    "track_status": "1",
+                    "pit": False,
+                    "accurate": True,
+                    "deleted": False,
+                    "speed_trap": 320.0,
+                }
+            )
+            zone_rows.append(
+                {
+                    "race": "Italian Grand Prix",
+                    "driver": driver,
+                    "lap": lap,
+                    "zone": "T1",
+                    "typology": "slow",
+                    "n_samples": 4,
+                    "trail_brake_frac": 0.2,
+                    "coast_frac": 0.1,
+                    "brake_point_rel": 80.0,
+                    "throttle_attack": 30.0,
+                    "apex_speed_rel": 90.0,
+                    "full_throttle_frac": 0.4,
+                }
+            )
+    entries = pd.DataFrame(
+        [
+            ("Italian Grand Prix", "NOR", "McLaren", "Finished", 22),
+            ("Italian Grand Prix", "PIA", "McLaren", "Finished", 22),
+        ],
+        columns=["race", "driver", "team", "status", "n_laps"],
+    )
+    tables = analyze_season(
+        entries,
+        pd.DataFrame(lap_rows),
+        pd.DataFrame(zone_rows),
+        n_boot=5,
+        n_power=5,
+        min_valid_races=1,
+        fit_mixed=False,
+    )
+    motivo = tables["carrera"]["motivo_NA"].iloc[0]
+    assert motivo != "pocas_vueltas_carrera"
+
+
 def test_season_fixture_schema_decision_and_determinism(caplog):
     entries, laps, zones = _season_fixture()
     with caplog.at_level("INFO"):
