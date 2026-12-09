@@ -36,8 +36,14 @@ def main(argv=None) -> int:
         assert_cache_complete(cache)
     except CacheIncomplete as exc:
         write_cache_failure(out, list(exc.missing), ROOT, cache)
-        print(str(exc), file=sys.stderr)
-        return 2
+        from f1_style_clustering.analysis.teammate_published import run_published
+
+        run_published(ROOT, out)
+        print(
+            "caché ausente; la corrida usa los CSV versionados de docs/perfil_continuo_2025/",
+            file=sys.stderr,
+        )
+        return 0
     # Every race directory is present. Loading still goes through the guard:
     # a cache miss that reaches the network aborts instead of downloading.
     from f1_style_clustering.analysis.teammate_extract import analyze_cached_season

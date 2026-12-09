@@ -1,0 +1,556 @@
+team,driver_a,driver_b,race,rol,driver,n_matriz,compuestos,fraccion,motivo
+Alpine,COL,GAS,Abu Dabi,principal,COL,49,HARD:20;MEDIUM:29,,denominador_ausente
+Alpine,COL,GAS,Abu Dabi,principal,GAS,47,HARD:24;MEDIUM:23,,denominador_ausente
+Alpine,COL,GAS,Australia,principal,GAS,32,HARD:2;INTERMEDIATE:30,,denominador_ausente
+Alpine,COL,GAS,Austria,principal,COL,60,HARD:29;MEDIUM:22;SOFT:9,,denominador_ausente
+Alpine,COL,GAS,Austria,principal,GAS,61,HARD:23;MEDIUM:30;SOFT:8,,denominador_ausente
+Alpine,COL,GAS,Azerbaiyán,principal,COL,42,HARD:32;MEDIUM:10,,denominador_ausente
+Alpine,COL,GAS,Azerbaiyán,principal,GAS,41,HARD:27;MEDIUM:14,,denominador_ausente
+Alpine,COL,GAS,Baréin,principal,GAS,48,HARD:24;MEDIUM:16;SOFT:8,,denominador_ausente
+Alpine,COL,GAS,Bélgica,principal,COL,34,INTERMEDIATE:6;MEDIUM:13;missing:15,,denominador_ausente
+Alpine,COL,GAS,Bélgica,principal,GAS,37,INTERMEDIATE:5;MEDIUM:32,,denominador_ausente
+Alpine,COL,GAS,Canadá,principal,COL,55,HARD:43;MEDIUM:12,,denominador_ausente
+Alpine,COL,GAS,Canadá,principal,GAS,53,HARD:45;MEDIUM:8,,denominador_ausente
+Alpine,COL,GAS,Catar,principal,COL,48,HARD:5;MEDIUM:43,,denominador_ausente
+Alpine,COL,GAS,Catar,principal,GAS,48,HARD:21;MEDIUM:27,,denominador_ausente
+Alpine,COL,GAS,China,principal,GAS,16,HARD:13;MEDIUM:3,,denominador_ausente
+Alpine,COL,GAS,Ciudad de México,principal,COL,51,HARD:38;SOFT:13,,denominador_ausente
+Alpine,COL,GAS,Ciudad de México,principal,GAS,53,MEDIUM:24;SOFT:29,,denominador_ausente
+Alpine,COL,GAS,Emilia-Romaña,principal,COL,48,HARD:28;MEDIUM:20,,denominador_ausente
+Alpine,COL,GAS,Emilia-Romaña,principal,GAS,46,HARD:41;MEDIUM:5,,denominador_ausente
+Alpine,COL,GAS,España,principal,COL,52,MEDIUM:23;SOFT:29,,denominador_ausente
+Alpine,COL,GAS,España,principal,GAS,54,MEDIUM:21;SOFT:33,,denominador_ausente
+Alpine,COL,GAS,Estados Unidos,principal,COL,47,MEDIUM:26;SOFT:21,,denominador_ausente
+Alpine,COL,GAS,Estados Unidos,principal,GAS,47,MEDIUM:22;SOFT:25,,denominador_ausente
+Alpine,COL,GAS,Gran Bretaña,principal,GAS,27,INTERMEDIATE:19;MEDIUM:8,,denominador_ausente
+Alpine,COL,GAS,Hungría,principal,COL,62,HARD:51;MEDIUM:11,,denominador_ausente
+Alpine,COL,GAS,Hungría,principal,GAS,64,HARD:29;MEDIUM:35,,denominador_ausente
+Alpine,COL,GAS,Italia,principal,COL,45,HARD:16;MEDIUM:29,,denominador_ausente
+Alpine,COL,GAS,Italia,principal,GAS,45,HARD:43;SOFT:2,,denominador_ausente
+Alpine,COL,GAS,Japón,principal,GAS,49,HARD:27;MEDIUM:22,,denominador_ausente
+Alpine,COL,GAS,Las Vegas,principal,COL,4,HARD:2;MEDIUM:2,,denominador_ausente
+Alpine,COL,GAS,Las Vegas,principal,GAS,6,HARD:6,,denominador_ausente
+Alpine,COL,GAS,Mónaco,principal,COL,63,HARD:4;MEDIUM:59,,denominador_ausente
+Alpine,COL,GAS,Mónaco,principal,GAS,3,MEDIUM:3,,denominador_ausente
+Alpine,COL,GAS,Países Bajos,principal,COL,49,HARD:21;MEDIUM:7;SOFT:21,,denominador_ausente
+Alpine,COL,GAS,Países Bajos,principal,GAS,52,HARD:32;MEDIUM:20,,denominador_ausente
+Alpine,COL,GAS,Singapur,principal,COL,54,MEDIUM:43;SOFT:11,,denominador_ausente
+Alpine,COL,GAS,Singapur,principal,GAS,53,HARD:23;MEDIUM:21;SOFT:9,,denominador_ausente
+Alpine,COL,GAS,São Paulo,principal,COL,59,MEDIUM:47;SOFT:12,,denominador_ausente
+Alpine,COL,GAS,São Paulo,principal,GAS,59,MEDIUM:50;SOFT:9,,denominador_ausente
+Alpine,DOO,GAS,Abu Dabi,segunda,GAS,47,HARD:24;MEDIUM:23,,denominador_ausente
+Alpine,DOO,GAS,Arabia Saudita,segunda,DOO,44,HARD:44,,denominador_ausente
+Alpine,DOO,GAS,Australia,segunda,GAS,32,HARD:2;INTERMEDIATE:30,,denominador_ausente
+Alpine,DOO,GAS,Austria,segunda,GAS,61,HARD:23;MEDIUM:30;SOFT:8,,denominador_ausente
+Alpine,DOO,GAS,Azerbaiyán,segunda,GAS,41,HARD:27;MEDIUM:14,,denominador_ausente
+Alpine,DOO,GAS,Baréin,segunda,DOO,44,HARD:22;MEDIUM:15;SOFT:7,,denominador_ausente
+Alpine,DOO,GAS,Baréin,segunda,GAS,48,HARD:24;MEDIUM:16;SOFT:8,,denominador_ausente
+Alpine,DOO,GAS,Bélgica,segunda,GAS,37,INTERMEDIATE:5;MEDIUM:32,,denominador_ausente
+Alpine,DOO,GAS,Canadá,segunda,GAS,53,HARD:45;MEDIUM:8,,denominador_ausente
+Alpine,DOO,GAS,Catar,segunda,GAS,48,HARD:21;MEDIUM:27,,denominador_ausente
+Alpine,DOO,GAS,China,segunda,DOO,19,HARD:18;MEDIUM:1,,denominador_ausente
+Alpine,DOO,GAS,China,segunda,GAS,16,HARD:13;MEDIUM:3,,denominador_ausente
+Alpine,DOO,GAS,Ciudad de México,segunda,GAS,53,MEDIUM:24;SOFT:29,,denominador_ausente
+Alpine,DOO,GAS,Emilia-Romaña,segunda,GAS,46,HARD:41;MEDIUM:5,,denominador_ausente
+Alpine,DOO,GAS,España,segunda,GAS,54,MEDIUM:21;SOFT:33,,denominador_ausente
+Alpine,DOO,GAS,Estados Unidos,segunda,GAS,47,MEDIUM:22;SOFT:25,,denominador_ausente
+Alpine,DOO,GAS,Gran Bretaña,segunda,GAS,27,INTERMEDIATE:19;MEDIUM:8,,denominador_ausente
+Alpine,DOO,GAS,Hungría,segunda,GAS,64,HARD:29;MEDIUM:35,,denominador_ausente
+Alpine,DOO,GAS,Italia,segunda,GAS,45,HARD:43;SOFT:2,,denominador_ausente
+Alpine,DOO,GAS,Japón,segunda,DOO,50,HARD:37;SOFT:13,,denominador_ausente
+Alpine,DOO,GAS,Japón,segunda,GAS,49,HARD:27;MEDIUM:22,,denominador_ausente
+Alpine,DOO,GAS,Las Vegas,segunda,GAS,6,HARD:6,,denominador_ausente
+Alpine,DOO,GAS,Mónaco,segunda,GAS,3,MEDIUM:3,,denominador_ausente
+Alpine,DOO,GAS,Países Bajos,segunda,GAS,52,HARD:32;MEDIUM:20,,denominador_ausente
+Alpine,DOO,GAS,Singapur,segunda,GAS,53,HARD:23;MEDIUM:21;SOFT:9,,denominador_ausente
+Alpine,DOO,GAS,São Paulo,segunda,GAS,59,MEDIUM:50;SOFT:9,,denominador_ausente
+Aston Martin,ALO,STR,Abu Dabi,principal,ALO,54,HARD:41;MEDIUM:13,,denominador_ausente
+Aston Martin,ALO,STR,Abu Dabi,principal,STR,54,HARD:39;MEDIUM:15,,denominador_ausente
+Aston Martin,ALO,STR,Arabia Saudita,principal,ALO,44,HARD:29;MEDIUM:15,,denominador_ausente
+Aston Martin,ALO,STR,Arabia Saudita,principal,STR,43,HARD:34;MEDIUM:9,,denominador_ausente
+Aston Martin,ALO,STR,Australia,principal,ALO,25,INTERMEDIATE:25,,denominador_ausente
+Aston Martin,ALO,STR,Australia,principal,STR,34,HARD:2;INTERMEDIATE:32,,denominador_ausente
+Aston Martin,ALO,STR,Austria,principal,ALO,62,HARD:35;MEDIUM:27,,denominador_ausente
+Aston Martin,ALO,STR,Austria,principal,STR,60,HARD:24;MEDIUM:21;SOFT:15,,denominador_ausente
+Aston Martin,ALO,STR,Azerbaiyán,principal,ALO,42,HARD:29;MEDIUM:13,,denominador_ausente
+Aston Martin,ALO,STR,Azerbaiyán,principal,STR,42,HARD:13;MEDIUM:29,,denominador_ausente
+Aston Martin,ALO,STR,Baréin,principal,ALO,49,HARD:21;MEDIUM:28,,denominador_ausente
+Aston Martin,ALO,STR,Baréin,principal,STR,49,HARD:21;MEDIUM:18;SOFT:10,,denominador_ausente
+Aston Martin,ALO,STR,Bélgica,principal,ALO,35,INTERMEDIATE:6;MEDIUM:15;missing:14,,denominador_ausente
+Aston Martin,ALO,STR,Bélgica,principal,STR,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Aston Martin,ALO,STR,Canadá,principal,ALO,51,HARD:39;MEDIUM:12,,denominador_ausente
+Aston Martin,ALO,STR,Canadá,principal,STR,53,HARD:43;MEDIUM:10,,denominador_ausente
+Aston Martin,ALO,STR,Catar,principal,ALO,50,HARD:24;MEDIUM:26,,denominador_ausente
+Aston Martin,ALO,STR,Catar,principal,STR,45,MEDIUM:41;SOFT:4,,denominador_ausente
+Aston Martin,ALO,STR,China,principal,STR,22,HARD:12;MEDIUM:10,,denominador_ausente
+Aston Martin,ALO,STR,Ciudad de México,principal,ALO,28,MEDIUM:12;SOFT:16,,denominador_ausente
+Aston Martin,ALO,STR,Ciudad de México,principal,STR,53,MEDIUM:12;SOFT:41,,denominador_ausente
+Aston Martin,ALO,STR,Emilia-Romaña,principal,ALO,47,HARD:27;MEDIUM:20,,denominador_ausente
+Aston Martin,ALO,STR,Emilia-Romaña,principal,STR,47,HARD:25;MEDIUM:22,,denominador_ausente
+Aston Martin,ALO,STR,España,principal,ALO,53,MEDIUM:25;SOFT:28,,denominador_ausente
+Aston Martin,ALO,STR,Estados Unidos,principal,ALO,48,MEDIUM:24;SOFT:24,,denominador_ausente
+Aston Martin,ALO,STR,Estados Unidos,principal,STR,48,MEDIUM:25;SOFT:23,,denominador_ausente
+Aston Martin,ALO,STR,Gran Bretaña,principal,ALO,28,INTERMEDIATE:17;MEDIUM:11,,denominador_ausente
+Aston Martin,ALO,STR,Gran Bretaña,principal,STR,27,INTERMEDIATE:17;SOFT:10,,denominador_ausente
+Aston Martin,ALO,STR,Hungría,principal,ALO,67,HARD:30;MEDIUM:37,,denominador_ausente
+Aston Martin,ALO,STR,Hungría,principal,STR,67,HARD:33;MEDIUM:34,,denominador_ausente
+Aston Martin,ALO,STR,Italia,principal,ALO,20,HARD:2;MEDIUM:18,,denominador_ausente
+Aston Martin,ALO,STR,Italia,principal,STR,47,HARD:45;SOFT:2,,denominador_ausente
+Aston Martin,ALO,STR,Japón,principal,ALO,50,HARD:28;MEDIUM:22,,denominador_ausente
+Aston Martin,ALO,STR,Japón,principal,STR,47,HARD:19;MEDIUM:21;SOFT:7,,denominador_ausente
+Aston Martin,ALO,STR,Las Vegas,principal,ALO,28,HARD:23;MEDIUM:5,,denominador_ausente
+Aston Martin,ALO,STR,Mónaco,principal,ALO,26,HARD:26,,denominador_ausente
+Aston Martin,ALO,STR,Mónaco,principal,STR,62,HARD:52;MEDIUM:10,,denominador_ausente
+Aston Martin,ALO,STR,Países Bajos,principal,ALO,47,HARD:31;MEDIUM:16,,denominador_ausente
+Aston Martin,ALO,STR,Países Bajos,principal,STR,50,HARD:44;MEDIUM:6,,denominador_ausente
+Aston Martin,ALO,STR,Singapur,principal,ALO,57,MEDIUM:33;SOFT:24,,denominador_ausente
+Aston Martin,ALO,STR,Singapur,principal,STR,55,MEDIUM:20;SOFT:35,,denominador_ausente
+Aston Martin,ALO,STR,São Paulo,principal,ALO,58,HARD:19;MEDIUM:39,,denominador_ausente
+Aston Martin,ALO,STR,São Paulo,principal,STR,59,HARD:20;MEDIUM:39,,denominador_ausente
+Ferrari,HAM,LEC,Abu Dabi,principal,HAM,50,HARD:19;MEDIUM:26;SOFT:5,,denominador_ausente
+Ferrari,HAM,LEC,Abu Dabi,principal,LEC,51,HARD:21;MEDIUM:30,,denominador_ausente
+Ferrari,HAM,LEC,Arabia Saudita,principal,HAM,44,HARD:25;MEDIUM:19,,denominador_ausente
+Ferrari,HAM,LEC,Arabia Saudita,principal,LEC,45,HARD:20;MEDIUM:25,,denominador_ausente
+Ferrari,HAM,LEC,Australia,principal,HAM,34,HARD:3;INTERMEDIATE:31,,denominador_ausente
+Ferrari,HAM,LEC,Australia,principal,LEC,34,HARD:3;INTERMEDIATE:31,,denominador_ausente
+Ferrari,HAM,LEC,Austria,principal,HAM,61,HARD:20;MEDIUM:41,,denominador_ausente
+Ferrari,HAM,LEC,Austria,principal,LEC,61,HARD:21;MEDIUM:40,,denominador_ausente
+Ferrari,HAM,LEC,Azerbaiyán,principal,HAM,42,HARD:28;MEDIUM:14,,denominador_ausente
+Ferrari,HAM,LEC,Azerbaiyán,principal,LEC,42,HARD:31;MEDIUM:11,,denominador_ausente
+Ferrari,HAM,LEC,Baréin,principal,HAM,49,HARD:21;MEDIUM:28,,denominador_ausente
+Ferrari,HAM,LEC,Baréin,principal,LEC,49,HARD:21;MEDIUM:28,,denominador_ausente
+Ferrari,HAM,LEC,Bélgica,principal,HAM,38,INTERMEDIATE:6;MEDIUM:32,,denominador_ausente
+Ferrari,HAM,LEC,Bélgica,principal,LEC,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Ferrari,HAM,LEC,Canadá,principal,HAM,58,HARD:45;MEDIUM:13,,denominador_ausente
+Ferrari,HAM,LEC,Canadá,principal,LEC,55,HARD:45;MEDIUM:10,,denominador_ausente
+Ferrari,HAM,LEC,Catar,principal,HAM,49,MEDIUM:44;SOFT:5,,denominador_ausente
+Ferrari,HAM,LEC,Catar,principal,LEC,49,HARD:23;MEDIUM:26,,denominador_ausente
+Ferrari,HAM,LEC,China,principal,HAM,21,HARD:16;MEDIUM:5,,denominador_ausente
+Ferrari,HAM,LEC,China,principal,LEC,20,HARD:15;MEDIUM:5,,denominador_ausente
+Ferrari,HAM,LEC,Ciudad de México,principal,HAM,50,MEDIUM:20;SOFT:30,,denominador_ausente
+Ferrari,HAM,LEC,Ciudad de México,principal,LEC,50,MEDIUM:27;SOFT:23,,denominador_ausente
+Ferrari,HAM,LEC,Emilia-Romaña,principal,HAM,50,HARD:37;MEDIUM:13,,denominador_ausente
+Ferrari,HAM,LEC,Emilia-Romaña,principal,LEC,48,HARD:40;MEDIUM:8,,denominador_ausente
+Ferrari,HAM,LEC,España,principal,HAM,55,MEDIUM:28;SOFT:27,,denominador_ausente
+Ferrari,HAM,LEC,España,principal,LEC,55,MEDIUM:34;SOFT:21,,denominador_ausente
+Ferrari,HAM,LEC,Estados Unidos,principal,HAM,44,MEDIUM:24;SOFT:20,,denominador_ausente
+Ferrari,HAM,LEC,Estados Unidos,principal,LEC,47,MEDIUM:32;SOFT:15,,denominador_ausente
+Ferrari,HAM,LEC,Gran Bretaña,principal,HAM,27,INTERMEDIATE:19;SOFT:8,,denominador_ausente
+Ferrari,HAM,LEC,Gran Bretaña,principal,LEC,29,INTERMEDIATE:18;MEDIUM:2;SOFT:9,,denominador_ausente
+Ferrari,HAM,LEC,Hungría,principal,HAM,65,HARD:39;MEDIUM:26,,denominador_ausente
+Ferrari,HAM,LEC,Hungría,principal,LEC,65,HARD:48;MEDIUM:17,,denominador_ausente
+Ferrari,HAM,LEC,Italia,principal,HAM,49,HARD:13;MEDIUM:36,,denominador_ausente
+Ferrari,HAM,LEC,Italia,principal,LEC,48,HARD:18;MEDIUM:30,,denominador_ausente
+Ferrari,HAM,LEC,Japón,principal,HAM,50,HARD:28;MEDIUM:22,,denominador_ausente
+Ferrari,HAM,LEC,Japón,principal,LEC,50,HARD:31;MEDIUM:19,,denominador_ausente
+Ferrari,HAM,LEC,Las Vegas,principal,HAM,42,HARD:23;MEDIUM:19,,denominador_ausente
+Ferrari,HAM,LEC,Las Vegas,principal,LEC,30,HARD:15;MEDIUM:15,,denominador_ausente
+Ferrari,HAM,LEC,Miami,principal,HAM,18,HARD:5;MEDIUM:7;missing:6,,denominador_ausente
+Ferrari,HAM,LEC,Miami,principal,LEC,9,HARD:5;MEDIUM:2;missing:2,,denominador_ausente
+Ferrari,HAM,LEC,Mónaco,principal,HAM,64,HARD:43;MEDIUM:21,,denominador_ausente
+Ferrari,HAM,LEC,Mónaco,principal,LEC,64,HARD:24;MEDIUM:40,,denominador_ausente
+Ferrari,HAM,LEC,Países Bajos,principal,HAM,21,MEDIUM:21,,denominador_ausente
+Ferrari,HAM,LEC,Países Bajos,principal,LEC,40,HARD:21;MEDIUM:19,,denominador_ausente
+Ferrari,HAM,LEC,Singapur,principal,HAM,53,HARD:19;MEDIUM:21;SOFT:13,,denominador_ausente
+Ferrari,HAM,LEC,Singapur,principal,LEC,56,HARD:38;MEDIUM:18,,denominador_ausente
+Ferrari,HAM,LEC,São Paulo,principal,HAM,24,HARD:5;MEDIUM:19,,denominador_ausente
+Haas F1 Team,BEA,OCO,Abu Dabi,principal,BEA,52,HARD:42;MEDIUM:10,,denominador_ausente
+Haas F1 Team,BEA,OCO,Abu Dabi,principal,OCO,52,HARD:35;MEDIUM:17,,denominador_ausente
+Haas F1 Team,BEA,OCO,Arabia Saudita,principal,BEA,45,HARD:31;MEDIUM:14,,denominador_ausente
+Haas F1 Team,BEA,OCO,Arabia Saudita,principal,OCO,47,HARD:47,,denominador_ausente
+Haas F1 Team,BEA,OCO,Australia,principal,BEA,32,INTERMEDIATE:30;MEDIUM:2,,denominador_ausente
+Haas F1 Team,BEA,OCO,Australia,principal,OCO,32,INTERMEDIATE:30;MEDIUM:2,,denominador_ausente
+Haas F1 Team,BEA,OCO,Austria,principal,BEA,59,HARD:24;MEDIUM:29;SOFT:6,,denominador_ausente
+Haas F1 Team,BEA,OCO,Austria,principal,OCO,60,HARD:45;MEDIUM:15,,denominador_ausente
+Haas F1 Team,BEA,OCO,Azerbaiyán,principal,BEA,42,HARD:20;MEDIUM:22,,denominador_ausente
+Haas F1 Team,BEA,OCO,Azerbaiyán,principal,OCO,44,HARD:44,,denominador_ausente
+Haas F1 Team,BEA,OCO,Baréin,principal,BEA,48,HARD:16;SOFT:32,,denominador_ausente
+Haas F1 Team,BEA,OCO,Baréin,principal,OCO,48,HARD:25;MEDIUM:17;SOFT:6,,denominador_ausente
+Haas F1 Team,BEA,OCO,Bélgica,principal,BEA,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Haas F1 Team,BEA,OCO,Bélgica,principal,OCO,38,INTERMEDIATE:8;MEDIUM:30,,denominador_ausente
+Haas F1 Team,BEA,OCO,Canadá,principal,BEA,54,HARD:39;MEDIUM:15,,denominador_ausente
+Haas F1 Team,BEA,OCO,Canadá,principal,OCO,58,HARD:52;MEDIUM:6,,denominador_ausente
+Haas F1 Team,BEA,OCO,Catar,principal,BEA,32,HARD:6;MEDIUM:26,,denominador_ausente
+Haas F1 Team,BEA,OCO,Catar,principal,OCO,49,HARD:21;MEDIUM:28,,denominador_ausente
+Haas F1 Team,BEA,OCO,China,principal,BEA,26,HARD:11;MEDIUM:15,,denominador_ausente
+Haas F1 Team,BEA,OCO,China,principal,OCO,18,HARD:16;MEDIUM:2,,denominador_ausente
+Haas F1 Team,BEA,OCO,Ciudad de México,principal,BEA,55,MEDIUM:20;SOFT:35,,denominador_ausente
+Haas F1 Team,BEA,OCO,Ciudad de México,principal,OCO,62,MEDIUM:39;SOFT:23,,denominador_ausente
+Haas F1 Team,BEA,OCO,Emilia-Romaña,principal,BEA,48,HARD:48,,denominador_ausente
+Haas F1 Team,BEA,OCO,Emilia-Romaña,principal,OCO,25,HARD:25,,denominador_ausente
+Haas F1 Team,BEA,OCO,España,principal,BEA,52,MEDIUM:40;SOFT:12,,denominador_ausente
+Haas F1 Team,BEA,OCO,España,principal,OCO,54,MEDIUM:36;SOFT:18,,denominador_ausente
+Haas F1 Team,BEA,OCO,Estados Unidos,principal,BEA,48,MEDIUM:24;SOFT:24,,denominador_ausente
+Haas F1 Team,BEA,OCO,Estados Unidos,principal,OCO,48,HARD:18;MEDIUM:30,,denominador_ausente
+Haas F1 Team,BEA,OCO,Gran Bretaña,principal,BEA,28,HARD:2;INTERMEDIATE:17;MEDIUM:9,,denominador_ausente
+Haas F1 Team,BEA,OCO,Gran Bretaña,principal,OCO,32,INTERMEDIATE:23;MEDIUM:9,,denominador_ausente
+Haas F1 Team,BEA,OCO,Hungría,principal,BEA,43,HARD:16;MEDIUM:27,,denominador_ausente
+Haas F1 Team,BEA,OCO,Hungría,principal,OCO,66,HARD:54;MEDIUM:12,,denominador_ausente
+Haas F1 Team,BEA,OCO,Italia,principal,BEA,49,HARD:33;MEDIUM:16,,denominador_ausente
+Haas F1 Team,BEA,OCO,Italia,principal,OCO,48,HARD:48,,denominador_ausente
+Haas F1 Team,BEA,OCO,Japón,principal,BEA,50,HARD:29;MEDIUM:21,,denominador_ausente
+Haas F1 Team,BEA,OCO,Japón,principal,OCO,50,HARD:30;MEDIUM:20,,denominador_ausente
+Haas F1 Team,BEA,OCO,Las Vegas,principal,BEA,35,HARD:26;MEDIUM:9,,denominador_ausente
+Haas F1 Team,BEA,OCO,Las Vegas,principal,OCO,42,HARD:22;MEDIUM:20,,denominador_ausente
+Haas F1 Team,BEA,OCO,Miami,principal,BEA,7,HARD:2;missing:5,,denominador_ausente
+Haas F1 Team,BEA,OCO,Miami,principal,OCO,15,HARD:12;MEDIUM:3,,denominador_ausente
+Haas F1 Team,BEA,OCO,Mónaco,principal,BEA,63,HARD:8;MEDIUM:55,,denominador_ausente
+Haas F1 Team,BEA,OCO,Mónaco,principal,OCO,64,HARD:47;MEDIUM:17,,denominador_ausente
+Haas F1 Team,BEA,OCO,Países Bajos,principal,BEA,53,HARD:42;MEDIUM:11,,denominador_ausente
+Haas F1 Team,BEA,OCO,Países Bajos,principal,OCO,53,HARD:42;MEDIUM:11,,denominador_ausente
+Haas F1 Team,BEA,OCO,Singapur,principal,BEA,55,HARD:36;MEDIUM:19,,denominador_ausente
+Haas F1 Team,BEA,OCO,Singapur,principal,OCO,54,HARD:27;MEDIUM:27,,denominador_ausente
+Haas F1 Team,BEA,OCO,São Paulo,principal,BEA,59,MEDIUM:51;SOFT:8,,denominador_ausente
+Haas F1 Team,BEA,OCO,São Paulo,principal,OCO,60,MEDIUM:60,,denominador_ausente
+Kick Sauber,BOR,HUL,Abu Dabi,principal,BOR,53,HARD:40;MEDIUM:13,,denominador_ausente
+Kick Sauber,BOR,HUL,Abu Dabi,principal,HUL,49,HARD:30;MEDIUM:15;SOFT:4,,denominador_ausente
+Kick Sauber,BOR,HUL,Arabia Saudita,principal,BOR,44,HARD:44,,denominador_ausente
+Kick Sauber,BOR,HUL,Arabia Saudita,principal,HUL,44,HARD:29;MEDIUM:15,,denominador_ausente
+Kick Sauber,BOR,HUL,Australia,principal,BOR,27,INTERMEDIATE:25;MEDIUM:2,,denominador_ausente
+Kick Sauber,BOR,HUL,Australia,principal,HUL,34,INTERMEDIATE:32;MEDIUM:2,,denominador_ausente
+Kick Sauber,BOR,HUL,Austria,principal,BOR,61,HARD:19;MEDIUM:42,,denominador_ausente
+Kick Sauber,BOR,HUL,Austria,principal,HUL,61,MEDIUM:53;SOFT:8,,denominador_ausente
+Kick Sauber,BOR,HUL,Azerbaiyán,principal,BOR,42,HARD:18;MEDIUM:24,,denominador_ausente
+Kick Sauber,BOR,HUL,Azerbaiyán,principal,HUL,42,HARD:28;MEDIUM:14,,denominador_ausente
+Kick Sauber,BOR,HUL,Baréin,principal,BOR,50,HARD:17;MEDIUM:33,,denominador_ausente
+Kick Sauber,BOR,HUL,Baréin,principal,HUL,47,MEDIUM:44;SOFT:3,,denominador_ausente
+Kick Sauber,BOR,HUL,Bélgica,principal,BOR,37,INTERMEDIATE:6;MEDIUM:31,,denominador_ausente
+Kick Sauber,BOR,HUL,Bélgica,principal,HUL,36,INTERMEDIATE:6;MEDIUM:19;missing:11,,denominador_ausente
+Kick Sauber,BOR,HUL,Canadá,principal,BOR,59,HARD:46;MEDIUM:13,,denominador_ausente
+Kick Sauber,BOR,HUL,Canadá,principal,HUL,57,HARD:41;MEDIUM:16,,denominador_ausente
+Kick Sauber,BOR,HUL,Catar,principal,BOR,50,MEDIUM:26;SOFT:24,,denominador_ausente
+Kick Sauber,BOR,HUL,Catar,principal,HUL,5,SOFT:5,,denominador_ausente
+Kick Sauber,BOR,HUL,China,principal,BOR,28,HARD:28,,denominador_ausente
+Kick Sauber,BOR,HUL,China,principal,HUL,19,HARD:14;MEDIUM:5,,denominador_ausente
+Kick Sauber,BOR,HUL,Ciudad de México,principal,BOR,51,MEDIUM:27;SOFT:24,,denominador_ausente
+Kick Sauber,BOR,HUL,Ciudad de México,principal,HUL,16,SOFT:16,,denominador_ausente
+Kick Sauber,BOR,HUL,Emilia-Romaña,principal,BOR,48,HARD:28;MEDIUM:20,,denominador_ausente
+Kick Sauber,BOR,HUL,Emilia-Romaña,principal,HUL,49,HARD:26;MEDIUM:23,,denominador_ausente
+Kick Sauber,BOR,HUL,España,principal,BOR,54,MEDIUM:28;SOFT:26,,denominador_ausente
+Kick Sauber,BOR,HUL,España,principal,HUL,54,MEDIUM:34;SOFT:20,,denominador_ausente
+Kick Sauber,BOR,HUL,Estados Unidos,principal,BOR,43,MEDIUM:17;SOFT:26,,denominador_ausente
+Kick Sauber,BOR,HUL,Estados Unidos,principal,HUL,50,MEDIUM:28;SOFT:22,,denominador_ausente
+Kick Sauber,BOR,HUL,Gran Bretaña,principal,HUL,28,INTERMEDIATE:20;MEDIUM:8,,denominador_ausente
+Kick Sauber,BOR,HUL,Hungría,principal,BOR,67,HARD:29;MEDIUM:38,,denominador_ausente
+Kick Sauber,BOR,HUL,Hungría,principal,HUL,61,MEDIUM:59;SOFT:2,,denominador_ausente
+Kick Sauber,BOR,HUL,Italia,principal,BOR,48,HARD:30;MEDIUM:18,,denominador_ausente
+Kick Sauber,BOR,HUL,Japón,principal,BOR,50,HARD:29;MEDIUM:21,,denominador_ausente
+Kick Sauber,BOR,HUL,Japón,principal,HUL,50,HARD:30;MEDIUM:20,,denominador_ausente
+Kick Sauber,BOR,HUL,Las Vegas,principal,HUL,37,HARD:22;MEDIUM:15,,denominador_ausente
+Kick Sauber,BOR,HUL,Miami,principal,BOR,4,HARD:3;MEDIUM:1,,denominador_ausente
+Kick Sauber,BOR,HUL,Miami,principal,HUL,11,HARD:5;MEDIUM:1;missing:5,,denominador_ausente
+Kick Sauber,BOR,HUL,Mónaco,principal,BOR,63,HARD:17;MEDIUM:39;SOFT:7,,denominador_ausente
+Kick Sauber,BOR,HUL,Mónaco,principal,HUL,61,HARD:29;MEDIUM:3;SOFT:29,,denominador_ausente
+Kick Sauber,BOR,HUL,Países Bajos,principal,BOR,49,HARD:23;MEDIUM:20;SOFT:6,,denominador_ausente
+Kick Sauber,BOR,HUL,Países Bajos,principal,HUL,49,HARD:22;MEDIUM:10;SOFT:17,,denominador_ausente
+Kick Sauber,BOR,HUL,Singapur,principal,BOR,56,HARD:46;MEDIUM:10,,denominador_ausente
+Kick Sauber,BOR,HUL,Singapur,principal,HUL,55,HARD:17;MEDIUM:22;SOFT:16,,denominador_ausente
+Kick Sauber,BOR,HUL,São Paulo,principal,HUL,61,MEDIUM:27;SOFT:34,,denominador_ausente
+McLaren,NOR,PIA,Abu Dabi,principal,NOR,52,HARD:38;MEDIUM:14,,denominador_ausente
+McLaren,NOR,PIA,Abu Dabi,principal,PIA,54,HARD:38;MEDIUM:16,,denominador_ausente
+McLaren,NOR,PIA,Arabia Saudita,principal,NOR,44,HARD:29;MEDIUM:15,,denominador_ausente
+McLaren,NOR,PIA,Arabia Saudita,principal,PIA,45,HARD:30;MEDIUM:15,,denominador_ausente
+McLaren,NOR,PIA,Australia,principal,NOR,35,HARD:2;INTERMEDIATE:33,,denominador_ausente
+McLaren,NOR,PIA,Australia,principal,PIA,33,HARD:2;INTERMEDIATE:31,,denominador_ausente
+McLaren,NOR,PIA,Austria,principal,NOR,61,HARD:29;MEDIUM:32,,denominador_ausente
+McLaren,NOR,PIA,Austria,principal,PIA,60,HARD:25;MEDIUM:35,,denominador_ausente
+McLaren,NOR,PIA,Azerbaiyán,principal,NOR,42,HARD:13;MEDIUM:29,,denominador_ausente
+McLaren,NOR,PIA,Baréin,principal,NOR,48,MEDIUM:40;SOFT:8,,denominador_ausente
+McLaren,NOR,PIA,Baréin,principal,PIA,49,MEDIUM:37;SOFT:12,,denominador_ausente
+McLaren,NOR,PIA,Bélgica,principal,NOR,37,HARD:29;INTERMEDIATE:8,,denominador_ausente
+McLaren,NOR,PIA,Bélgica,principal,PIA,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+McLaren,NOR,PIA,Canadá,principal,NOR,58,HARD:43;MEDIUM:15,,denominador_ausente
+McLaren,NOR,PIA,Canadá,principal,PIA,57,HARD:43;MEDIUM:14,,denominador_ausente
+McLaren,NOR,PIA,Catar,principal,NOR,46,HARD:12;MEDIUM:34,,denominador_ausente
+McLaren,NOR,PIA,Catar,principal,PIA,47,HARD:13;MEDIUM:34,,denominador_ausente
+McLaren,NOR,PIA,China,principal,NOR,21,HARD:18;MEDIUM:3,,denominador_ausente
+McLaren,NOR,PIA,China,principal,PIA,26,HARD:20;MEDIUM:6,,denominador_ausente
+McLaren,NOR,PIA,Ciudad de México,principal,NOR,58,MEDIUM:31;SOFT:27,,denominador_ausente
+McLaren,NOR,PIA,Ciudad de México,principal,PIA,57,MEDIUM:20;SOFT:37,,denominador_ausente
+McLaren,NOR,PIA,Emilia-Romaña,principal,NOR,50,HARD:24;MEDIUM:26,,denominador_ausente
+McLaren,NOR,PIA,Emilia-Romaña,principal,PIA,49,HARD:38;MEDIUM:11,,denominador_ausente
+McLaren,NOR,PIA,España,principal,NOR,55,MEDIUM:25;SOFT:30,,denominador_ausente
+McLaren,NOR,PIA,España,principal,PIA,55,MEDIUM:25;SOFT:30,,denominador_ausente
+McLaren,NOR,PIA,Estados Unidos,principal,NOR,45,MEDIUM:23;SOFT:22,,denominador_ausente
+McLaren,NOR,PIA,Estados Unidos,principal,PIA,44,MEDIUM:20;SOFT:24,,denominador_ausente
+McLaren,NOR,PIA,Gran Bretaña,principal,NOR,29,INTERMEDIATE:22;MEDIUM:7,,denominador_ausente
+McLaren,NOR,PIA,Gran Bretaña,principal,PIA,25,INTERMEDIATE:19;MEDIUM:6,,denominador_ausente
+McLaren,NOR,PIA,Hungría,principal,NOR,66,HARD:38;MEDIUM:28,,denominador_ausente
+McLaren,NOR,PIA,Hungría,principal,PIA,65,HARD:49;MEDIUM:16,,denominador_ausente
+McLaren,NOR,PIA,Italia,principal,NOR,49,MEDIUM:43;SOFT:6,,denominador_ausente
+McLaren,NOR,PIA,Italia,principal,PIA,49,MEDIUM:42;SOFT:7,,denominador_ausente
+McLaren,NOR,PIA,Japón,principal,NOR,49,HARD:30;MEDIUM:19,,denominador_ausente
+McLaren,NOR,PIA,Japón,principal,PIA,50,HARD:32;MEDIUM:18,,denominador_ausente
+McLaren,NOR,PIA,Las Vegas,principal,PIA,4,HARD:1;MEDIUM:3,,denominador_ausente
+McLaren,NOR,PIA,Miami,principal,PIA,30,HARD:14;MEDIUM:6;missing:10,,denominador_ausente
+McLaren,NOR,PIA,Mónaco,principal,NOR,65,HARD:55;MEDIUM:10,,denominador_ausente
+McLaren,NOR,PIA,Mónaco,principal,PIA,65,HARD:54;MEDIUM:11,,denominador_ausente
+McLaren,NOR,PIA,Países Bajos,principal,NOR,50,HARD:29;MEDIUM:21,,denominador_ausente
+McLaren,NOR,PIA,Países Bajos,principal,PIA,51,HARD:30;MEDIUM:21,,denominador_ausente
+McLaren,NOR,PIA,Singapur,principal,NOR,56,HARD:33;MEDIUM:23,,denominador_ausente
+McLaren,NOR,PIA,Singapur,principal,PIA,57,HARD:33;MEDIUM:24,,denominador_ausente
+McLaren,NOR,PIA,São Paulo,principal,NOR,59,MEDIUM:41;SOFT:18,,denominador_ausente
+McLaren,NOR,PIA,São Paulo,principal,PIA,59,MEDIUM:48;SOFT:11,,denominador_ausente
+Mercedes,ANT,RUS,Abu Dabi,principal,ANT,52,HARD:27;MEDIUM:25,,denominador_ausente
+Mercedes,ANT,RUS,Abu Dabi,principal,RUS,55,HARD:43;MEDIUM:12,,denominador_ausente
+Mercedes,ANT,RUS,Arabia Saudita,principal,ANT,44,HARD:29;MEDIUM:15,,denominador_ausente
+Mercedes,ANT,RUS,Arabia Saudita,principal,RUS,45,HARD:29;MEDIUM:16,,denominador_ausente
+Mercedes,ANT,RUS,Australia,principal,ANT,33,HARD:2;INTERMEDIATE:31,,denominador_ausente
+Mercedes,ANT,RUS,Australia,principal,RUS,34,HARD:2;INTERMEDIATE:32,,denominador_ausente
+Mercedes,ANT,RUS,Austria,principal,RUS,62,HARD:24;MEDIUM:38,,denominador_ausente
+Mercedes,ANT,RUS,Azerbaiyán,principal,ANT,43,HARD:32;MEDIUM:11,,denominador_ausente
+Mercedes,ANT,RUS,Azerbaiyán,principal,RUS,41,HARD:30;MEDIUM:11,,denominador_ausente
+Mercedes,ANT,RUS,Baréin,principal,ANT,45,MEDIUM:13;SOFT:32,,denominador_ausente
+Mercedes,ANT,RUS,Baréin,principal,RUS,30,MEDIUM:17;SOFT:13,,denominador_ausente
+Mercedes,ANT,RUS,Bélgica,principal,ANT,35,INTERMEDIATE:6;MEDIUM:16;missing:13,,denominador_ausente
+Mercedes,ANT,RUS,Bélgica,principal,RUS,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Mercedes,ANT,RUS,Canadá,principal,ANT,56,HARD:46;MEDIUM:10,,denominador_ausente
+Mercedes,ANT,RUS,Canadá,principal,RUS,56,HARD:45;MEDIUM:11,,denominador_ausente
+Mercedes,ANT,RUS,Catar,principal,ANT,48,HARD:23;MEDIUM:25,,denominador_ausente
+Mercedes,ANT,RUS,Catar,principal,RUS,46,HARD:21;MEDIUM:25,,denominador_ausente
+Mercedes,ANT,RUS,China,principal,ANT,18,HARD:16;MEDIUM:2,,denominador_ausente
+Mercedes,ANT,RUS,China,principal,RUS,23,HARD:20;MEDIUM:3,,denominador_ausente
+Mercedes,ANT,RUS,Ciudad de México,principal,ANT,57,MEDIUM:22;SOFT:35,,denominador_ausente
+Mercedes,ANT,RUS,Ciudad de México,principal,RUS,57,MEDIUM:19;SOFT:38,,denominador_ausente
+Mercedes,ANT,RUS,Emilia-Romaña,principal,ANT,40,HARD:27;MEDIUM:13,,denominador_ausente
+Mercedes,ANT,RUS,Emilia-Romaña,principal,RUS,48,HARD:39;MEDIUM:9,,denominador_ausente
+Mercedes,ANT,RUS,España,principal,ANT,46,MEDIUM:25;SOFT:21,,denominador_ausente
+Mercedes,ANT,RUS,España,principal,RUS,55,MEDIUM:19;SOFT:36,,denominador_ausente
+Mercedes,ANT,RUS,Estados Unidos,principal,ANT,46,MEDIUM:24;SOFT:22,,denominador_ausente
+Mercedes,ANT,RUS,Estados Unidos,principal,RUS,49,MEDIUM:27;SOFT:22,,denominador_ausente
+Mercedes,ANT,RUS,Gran Bretaña,principal,ANT,3,HARD:1;INTERMEDIATE:2,,denominador_ausente
+Mercedes,ANT,RUS,Gran Bretaña,principal,RUS,29,HARD:13;INTERMEDIATE:16,,denominador_ausente
+Mercedes,ANT,RUS,Hungría,principal,ANT,65,HARD:46;MEDIUM:19,,denominador_ausente
+Mercedes,ANT,RUS,Hungría,principal,RUS,64,HARD:47;MEDIUM:17,,denominador_ausente
+Mercedes,ANT,RUS,Italia,principal,ANT,45,HARD:22;MEDIUM:23,,denominador_ausente
+Mercedes,ANT,RUS,Italia,principal,RUS,48,HARD:23;MEDIUM:25,,denominador_ausente
+Mercedes,ANT,RUS,Japón,principal,ANT,48,HARD:20;MEDIUM:28,,denominador_ausente
+Mercedes,ANT,RUS,Japón,principal,RUS,49,HARD:32;MEDIUM:17,,denominador_ausente
+Mercedes,ANT,RUS,Miami,principal,ANT,3,HARD:1;MEDIUM:1;missing:1,,denominador_ausente
+Mercedes,ANT,RUS,Miami,principal,RUS,3,HARD:1;MEDIUM:1;missing:1,,denominador_ausente
+Mercedes,ANT,RUS,Mónaco,principal,ANT,60,HARD:60,,denominador_ausente
+Mercedes,ANT,RUS,Mónaco,principal,RUS,59,HARD:48;MEDIUM:11,,denominador_ausente
+Mercedes,ANT,RUS,Países Bajos,principal,ANT,53,HARD:21;MEDIUM:21;SOFT:11,,denominador_ausente
+Mercedes,ANT,RUS,Países Bajos,principal,RUS,53,HARD:23;MEDIUM:20;SOFT:10,,denominador_ausente
+Mercedes,ANT,RUS,Singapur,principal,ANT,55,HARD:34;MEDIUM:21,,denominador_ausente
+Mercedes,ANT,RUS,Singapur,principal,RUS,57,HARD:35;MEDIUM:22,,denominador_ausente
+Mercedes,ANT,RUS,São Paulo,principal,ANT,59,MEDIUM:47;SOFT:12,,denominador_ausente
+Mercedes,ANT,RUS,São Paulo,principal,RUS,59,MEDIUM:47;SOFT:12,,denominador_ausente
+Racing Bulls,HAD,LAW,Abu Dabi,principal,HAD,50,HARD:39;MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,LAW,Abu Dabi,principal,LAW,51,HARD:35;MEDIUM:16,,denominador_ausente
+Racing Bulls,HAD,LAW,Arabia Saudita,principal,HAD,43,HARD:28;MEDIUM:15,,denominador_ausente
+Racing Bulls,HAD,LAW,Arabia Saudita,principal,LAW,43,HARD:28;MEDIUM:15,,denominador_ausente
+Racing Bulls,HAD,LAW,Australia,principal,LAW,27,INTERMEDIATE:24;MEDIUM:3,,denominador_ausente
+Racing Bulls,HAD,LAW,Austria,principal,HAD,63,HARD:39;MEDIUM:24,,denominador_ausente
+Racing Bulls,HAD,LAW,Austria,principal,LAW,64,HARD:37;MEDIUM:27,,denominador_ausente
+Racing Bulls,HAD,LAW,Azerbaiyán,principal,HAD,42,HARD:21;MEDIUM:21,,denominador_ausente
+Racing Bulls,HAD,LAW,Azerbaiyán,principal,LAW,41,HARD:30;MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,LAW,Baréin,principal,HAD,45,HARD:24;MEDIUM:18;SOFT:3,,denominador_ausente
+Racing Bulls,HAD,LAW,Baréin,principal,LAW,49,HARD:15;MEDIUM:12;SOFT:22,,denominador_ausente
+Racing Bulls,HAD,LAW,Bélgica,principal,HAD,33,HARD:22;INTERMEDIATE:6;MEDIUM:5,,denominador_ausente
+Racing Bulls,HAD,LAW,Bélgica,principal,LAW,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Racing Bulls,HAD,LAW,Canadá,principal,HAD,58,HARD:47;MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,LAW,Canadá,principal,LAW,43,HARD:34;MEDIUM:9,,denominador_ausente
+Racing Bulls,HAD,LAW,Catar,principal,HAD,46,HARD:20;MEDIUM:26,,denominador_ausente
+Racing Bulls,HAD,LAW,Catar,principal,LAW,49,HARD:24;MEDIUM:25,,denominador_ausente
+Racing Bulls,HAD,LAW,China,principal,HAD,22,HARD:19;MEDIUM:3,,denominador_ausente
+Racing Bulls,HAD,LAW,China,principal,LAW,19,HARD:16;MEDIUM:3,,denominador_ausente
+Racing Bulls,HAD,LAW,Ciudad de México,principal,HAD,59,MEDIUM:30;SOFT:29,,denominador_ausente
+Racing Bulls,HAD,LAW,Emilia-Romaña,principal,HAD,50,HARD:23;MEDIUM:27,,denominador_ausente
+Racing Bulls,HAD,LAW,Emilia-Romaña,principal,LAW,48,HARD:40;MEDIUM:8,,denominador_ausente
+Racing Bulls,HAD,LAW,España,principal,HAD,54,MEDIUM:27;SOFT:27,,denominador_ausente
+Racing Bulls,HAD,LAW,España,principal,LAW,53,MEDIUM:24;SOFT:29,,denominador_ausente
+Racing Bulls,HAD,LAW,Estados Unidos,principal,HAD,47,HARD:21;SOFT:26,,denominador_ausente
+Racing Bulls,HAD,LAW,Estados Unidos,principal,LAW,49,MEDIUM:25;SOFT:24,,denominador_ausente
+Racing Bulls,HAD,LAW,Gran Bretaña,principal,HAD,3,INTERMEDIATE:1;MEDIUM:2,,denominador_ausente
+Racing Bulls,HAD,LAW,Hungría,principal,HAD,66,HARD:35;MEDIUM:31,,denominador_ausente
+Racing Bulls,HAD,LAW,Hungría,principal,LAW,67,HARD:29;MEDIUM:38,,denominador_ausente
+Racing Bulls,HAD,LAW,Italia,principal,HAD,48,HARD:29;MEDIUM:19,,denominador_ausente
+Racing Bulls,HAD,LAW,Italia,principal,LAW,48,HARD:41;SOFT:7,,denominador_ausente
+Racing Bulls,HAD,LAW,Japón,principal,HAD,50,HARD:27;MEDIUM:23,,denominador_ausente
+Racing Bulls,HAD,LAW,Japón,principal,LAW,50,MEDIUM:31;SOFT:19,,denominador_ausente
+Racing Bulls,HAD,LAW,Las Vegas,principal,HAD,11,MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,LAW,Las Vegas,principal,LAW,10,HARD:10,,denominador_ausente
+Racing Bulls,HAD,LAW,Miami,principal,LAW,4,MEDIUM:1;missing:3,,denominador_ausente
+Racing Bulls,HAD,LAW,Mónaco,principal,HAD,64,HARD:56;MEDIUM:5;SOFT:3,,denominador_ausente
+Racing Bulls,HAD,LAW,Mónaco,principal,LAW,64,HARD:36;MEDIUM:22;SOFT:6,,denominador_ausente
+Racing Bulls,HAD,LAW,Países Bajos,principal,HAD,55,HARD:23;MEDIUM:21;SOFT:11,,denominador_ausente
+Racing Bulls,HAD,LAW,Países Bajos,principal,LAW,52,MEDIUM:21;SOFT:31,,denominador_ausente
+Racing Bulls,HAD,LAW,Singapur,principal,HAD,56,HARD:39;SOFT:17,,denominador_ausente
+Racing Bulls,HAD,LAW,Singapur,principal,LAW,56,MEDIUM:44;SOFT:12,,denominador_ausente
+Racing Bulls,HAD,LAW,São Paulo,principal,HAD,59,MEDIUM:50;SOFT:9,,denominador_ausente
+Racing Bulls,HAD,LAW,São Paulo,principal,LAW,61,MEDIUM:51;SOFT:10,,denominador_ausente
+Racing Bulls,HAD,TSU,Abu Dabi,segunda,HAD,50,HARD:39;MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,TSU,Abu Dabi,segunda,TSU,53,HARD:28;MEDIUM:25,,denominador_ausente
+Racing Bulls,HAD,TSU,Arabia Saudita,segunda,HAD,43,HARD:28;MEDIUM:15,,denominador_ausente
+Racing Bulls,HAD,TSU,Australia,segunda,TSU,34,INTERMEDIATE:31;MEDIUM:3,,denominador_ausente
+Racing Bulls,HAD,TSU,Austria,segunda,HAD,63,HARD:39;MEDIUM:24,,denominador_ausente
+Racing Bulls,HAD,TSU,Austria,segunda,TSU,59,HARD:10;MEDIUM:42;SOFT:7,,denominador_ausente
+Racing Bulls,HAD,TSU,Azerbaiyán,segunda,HAD,42,HARD:21;MEDIUM:21,,denominador_ausente
+Racing Bulls,HAD,TSU,Azerbaiyán,segunda,TSU,41,HARD:29;MEDIUM:12,,denominador_ausente
+Racing Bulls,HAD,TSU,Baréin,segunda,HAD,45,HARD:24;MEDIUM:18;SOFT:3,,denominador_ausente
+Racing Bulls,HAD,TSU,Baréin,segunda,TSU,47,MEDIUM:19;SOFT:28,,denominador_ausente
+Racing Bulls,HAD,TSU,Bélgica,segunda,HAD,33,HARD:22;INTERMEDIATE:6;MEDIUM:5,,denominador_ausente
+Racing Bulls,HAD,TSU,Bélgica,segunda,TSU,37,INTERMEDIATE:8;MEDIUM:29,,denominador_ausente
+Racing Bulls,HAD,TSU,Canadá,segunda,HAD,58,HARD:47;MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,TSU,Canadá,segunda,TSU,59,HARD:52;MEDIUM:7,,denominador_ausente
+Racing Bulls,HAD,TSU,Catar,segunda,HAD,46,HARD:20;MEDIUM:26,,denominador_ausente
+Racing Bulls,HAD,TSU,Catar,segunda,TSU,48,HARD:24;MEDIUM:24,,denominador_ausente
+Racing Bulls,HAD,TSU,China,segunda,HAD,22,HARD:19;MEDIUM:3,,denominador_ausente
+Racing Bulls,HAD,TSU,China,segunda,TSU,24,HARD:17;MEDIUM:7,,denominador_ausente
+Racing Bulls,HAD,TSU,Ciudad de México,segunda,HAD,59,MEDIUM:30;SOFT:29,,denominador_ausente
+Racing Bulls,HAD,TSU,Ciudad de México,segunda,TSU,55,MEDIUM:25;SOFT:30,,denominador_ausente
+Racing Bulls,HAD,TSU,Emilia-Romaña,segunda,HAD,50,HARD:23;MEDIUM:27,,denominador_ausente
+Racing Bulls,HAD,TSU,Emilia-Romaña,segunda,TSU,50,HARD:26;MEDIUM:24,,denominador_ausente
+Racing Bulls,HAD,TSU,España,segunda,HAD,54,MEDIUM:27;SOFT:27,,denominador_ausente
+Racing Bulls,HAD,TSU,España,segunda,TSU,52,MEDIUM:6;SOFT:46,,denominador_ausente
+Racing Bulls,HAD,TSU,Estados Unidos,segunda,HAD,47,HARD:21;SOFT:26,,denominador_ausente
+Racing Bulls,HAD,TSU,Estados Unidos,segunda,TSU,48,MEDIUM:24;SOFT:24,,denominador_ausente
+Racing Bulls,HAD,TSU,Gran Bretaña,segunda,HAD,3,INTERMEDIATE:1;MEDIUM:2,,denominador_ausente
+Racing Bulls,HAD,TSU,Gran Bretaña,segunda,TSU,28,INTERMEDIATE:20;MEDIUM:8,,denominador_ausente
+Racing Bulls,HAD,TSU,Hungría,segunda,HAD,66,HARD:35;MEDIUM:31,,denominador_ausente
+Racing Bulls,HAD,TSU,Hungría,segunda,TSU,64,HARD:31;MEDIUM:18;SOFT:15,,denominador_ausente
+Racing Bulls,HAD,TSU,Italia,segunda,HAD,48,HARD:29;MEDIUM:19,,denominador_ausente
+Racing Bulls,HAD,TSU,Italia,segunda,TSU,48,HARD:31;MEDIUM:17,,denominador_ausente
+Racing Bulls,HAD,TSU,Japón,segunda,HAD,50,HARD:27;MEDIUM:23,,denominador_ausente
+Racing Bulls,HAD,TSU,Japón,segunda,TSU,49,HARD:28;MEDIUM:21,,denominador_ausente
+Racing Bulls,HAD,TSU,Las Vegas,segunda,HAD,11,MEDIUM:11,,denominador_ausente
+Racing Bulls,HAD,TSU,Las Vegas,segunda,TSU,15,HARD:11;MEDIUM:4,,denominador_ausente
+Racing Bulls,HAD,TSU,Mónaco,segunda,HAD,64,HARD:56;MEDIUM:5;SOFT:3,,denominador_ausente
+Racing Bulls,HAD,TSU,Mónaco,segunda,TSU,65,HARD:63;MEDIUM:2,,denominador_ausente
+Racing Bulls,HAD,TSU,Países Bajos,segunda,HAD,55,HARD:23;MEDIUM:21;SOFT:11,,denominador_ausente
+Racing Bulls,HAD,TSU,Países Bajos,segunda,TSU,51,HARD:23;SOFT:28,,denominador_ausente
+Racing Bulls,HAD,TSU,Singapur,segunda,HAD,56,HARD:39;SOFT:17,,denominador_ausente
+Racing Bulls,HAD,TSU,Singapur,segunda,TSU,56,HARD:46;SOFT:10,,denominador_ausente
+Racing Bulls,HAD,TSU,São Paulo,segunda,HAD,59,MEDIUM:50;SOFT:9,,denominador_ausente
+Racing Bulls,HAD,TSU,São Paulo,segunda,TSU,59,MEDIUM:59,,denominador_ausente
+Red Bull Racing,TSU,VER,Abu Dabi,principal,TSU,53,HARD:28;MEDIUM:25,,denominador_ausente
+Red Bull Racing,TSU,VER,Abu Dabi,principal,VER,51,HARD:31;MEDIUM:20,,denominador_ausente
+Red Bull Racing,TSU,VER,Arabia Saudita,principal,VER,45,HARD:28;MEDIUM:17,,denominador_ausente
+Red Bull Racing,TSU,VER,Australia,principal,TSU,34,INTERMEDIATE:31;MEDIUM:3,,denominador_ausente
+Red Bull Racing,TSU,VER,Australia,principal,VER,33,INTERMEDIATE:31;MEDIUM:2,,denominador_ausente
+Red Bull Racing,TSU,VER,Austria,principal,TSU,59,HARD:10;MEDIUM:42;SOFT:7,,denominador_ausente
+Red Bull Racing,TSU,VER,Azerbaiyán,principal,TSU,41,HARD:29;MEDIUM:12,,denominador_ausente
+Red Bull Racing,TSU,VER,Azerbaiyán,principal,VER,42,HARD:32;MEDIUM:10,,denominador_ausente
+Red Bull Racing,TSU,VER,Baréin,principal,TSU,47,MEDIUM:19;SOFT:28,,denominador_ausente
+Red Bull Racing,TSU,VER,Baréin,principal,VER,45,HARD:14;MEDIUM:23;SOFT:8,,denominador_ausente
+Red Bull Racing,TSU,VER,Bélgica,principal,TSU,37,INTERMEDIATE:8;MEDIUM:29,,denominador_ausente
+Red Bull Racing,TSU,VER,Bélgica,principal,VER,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Red Bull Racing,TSU,VER,Canadá,principal,TSU,59,HARD:52;MEDIUM:7,,denominador_ausente
+Red Bull Racing,TSU,VER,Canadá,principal,VER,55,HARD:45;MEDIUM:10,,denominador_ausente
+Red Bull Racing,TSU,VER,Catar,principal,TSU,48,HARD:24;MEDIUM:24,,denominador_ausente
+Red Bull Racing,TSU,VER,Catar,principal,VER,50,HARD:24;MEDIUM:26,,denominador_ausente
+Red Bull Racing,TSU,VER,China,principal,TSU,24,HARD:17;MEDIUM:7,,denominador_ausente
+Red Bull Racing,TSU,VER,China,principal,VER,20,HARD:16;MEDIUM:4,,denominador_ausente
+Red Bull Racing,TSU,VER,Ciudad de México,principal,TSU,55,MEDIUM:25;SOFT:30,,denominador_ausente
+Red Bull Racing,TSU,VER,Ciudad de México,principal,VER,53,MEDIUM:28;SOFT:25,,denominador_ausente
+Red Bull Racing,TSU,VER,Emilia-Romaña,principal,TSU,50,HARD:26;MEDIUM:24,,denominador_ausente
+Red Bull Racing,TSU,VER,Emilia-Romaña,principal,VER,51,HARD:24;MEDIUM:27,,denominador_ausente
+Red Bull Racing,TSU,VER,España,principal,TSU,52,MEDIUM:6;SOFT:46,,denominador_ausente
+Red Bull Racing,TSU,VER,España,principal,VER,52,HARD:5;MEDIUM:16;SOFT:31,,denominador_ausente
+Red Bull Racing,TSU,VER,Estados Unidos,principal,TSU,48,MEDIUM:24;SOFT:24,,denominador_ausente
+Red Bull Racing,TSU,VER,Estados Unidos,principal,VER,48,MEDIUM:27;SOFT:21,,denominador_ausente
+Red Bull Racing,TSU,VER,Gran Bretaña,principal,TSU,28,INTERMEDIATE:20;MEDIUM:8,,denominador_ausente
+Red Bull Racing,TSU,VER,Gran Bretaña,principal,VER,28,INTERMEDIATE:20;MEDIUM:8,,denominador_ausente
+Red Bull Racing,TSU,VER,Hungría,principal,TSU,64,HARD:31;MEDIUM:18;SOFT:15,,denominador_ausente
+Red Bull Racing,TSU,VER,Hungría,principal,VER,65,HARD:50;MEDIUM:15,,denominador_ausente
+Red Bull Racing,TSU,VER,Italia,principal,TSU,48,HARD:31;MEDIUM:17,,denominador_ausente
+Red Bull Racing,TSU,VER,Italia,principal,VER,48,HARD:13;MEDIUM:35,,denominador_ausente
+Red Bull Racing,TSU,VER,Japón,principal,TSU,49,HARD:28;MEDIUM:21,,denominador_ausente
+Red Bull Racing,TSU,VER,Japón,principal,VER,50,HARD:31;MEDIUM:19,,denominador_ausente
+Red Bull Racing,TSU,VER,Las Vegas,principal,TSU,15,HARD:11;MEDIUM:4,,denominador_ausente
+Red Bull Racing,TSU,VER,Mónaco,principal,TSU,65,HARD:63;MEDIUM:2,,denominador_ausente
+Red Bull Racing,TSU,VER,Mónaco,principal,VER,64,HARD:19;MEDIUM:45,,denominador_ausente
+Red Bull Racing,TSU,VER,Países Bajos,principal,TSU,51,HARD:23;SOFT:28,,denominador_ausente
+Red Bull Racing,TSU,VER,Países Bajos,principal,VER,55,MEDIUM:23;SOFT:32,,denominador_ausente
+Red Bull Racing,TSU,VER,Singapur,principal,TSU,56,HARD:46;SOFT:10,,denominador_ausente
+Red Bull Racing,TSU,VER,Singapur,principal,VER,55,HARD:39;SOFT:16,,denominador_ausente
+Red Bull Racing,TSU,VER,São Paulo,principal,TSU,59,MEDIUM:59,,denominador_ausente
+Red Bull Racing,TSU,VER,São Paulo,principal,VER,59,MEDIUM:43;SOFT:16,,denominador_ausente
+Red Bull Racing,LAW,VER,Abu Dabi,segunda,LAW,51,HARD:35;MEDIUM:16,,denominador_ausente
+Red Bull Racing,LAW,VER,Abu Dabi,segunda,VER,51,HARD:31;MEDIUM:20,,denominador_ausente
+Red Bull Racing,LAW,VER,Arabia Saudita,segunda,LAW,43,HARD:28;MEDIUM:15,,denominador_ausente
+Red Bull Racing,LAW,VER,Arabia Saudita,segunda,VER,45,HARD:28;MEDIUM:17,,denominador_ausente
+Red Bull Racing,LAW,VER,Australia,segunda,LAW,27,INTERMEDIATE:24;MEDIUM:3,,denominador_ausente
+Red Bull Racing,LAW,VER,Australia,segunda,VER,33,INTERMEDIATE:31;MEDIUM:2,,denominador_ausente
+Red Bull Racing,LAW,VER,Austria,segunda,LAW,64,HARD:37;MEDIUM:27,,denominador_ausente
+Red Bull Racing,LAW,VER,Azerbaiyán,segunda,LAW,41,HARD:30;MEDIUM:11,,denominador_ausente
+Red Bull Racing,LAW,VER,Azerbaiyán,segunda,VER,42,HARD:32;MEDIUM:10,,denominador_ausente
+Red Bull Racing,LAW,VER,Baréin,segunda,LAW,49,HARD:15;MEDIUM:12;SOFT:22,,denominador_ausente
+Red Bull Racing,LAW,VER,Baréin,segunda,VER,45,HARD:14;MEDIUM:23;SOFT:8,,denominador_ausente
+Red Bull Racing,LAW,VER,Bélgica,segunda,LAW,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Red Bull Racing,LAW,VER,Bélgica,segunda,VER,38,INTERMEDIATE:7;MEDIUM:31,,denominador_ausente
+Red Bull Racing,LAW,VER,Canadá,segunda,LAW,43,HARD:34;MEDIUM:9,,denominador_ausente
+Red Bull Racing,LAW,VER,Canadá,segunda,VER,55,HARD:45;MEDIUM:10,,denominador_ausente
+Red Bull Racing,LAW,VER,Catar,segunda,LAW,49,HARD:24;MEDIUM:25,,denominador_ausente
+Red Bull Racing,LAW,VER,Catar,segunda,VER,50,HARD:24;MEDIUM:26,,denominador_ausente
+Red Bull Racing,LAW,VER,China,segunda,LAW,19,HARD:16;MEDIUM:3,,denominador_ausente
+Red Bull Racing,LAW,VER,China,segunda,VER,20,HARD:16;MEDIUM:4,,denominador_ausente
+Red Bull Racing,LAW,VER,Ciudad de México,segunda,VER,53,MEDIUM:28;SOFT:25,,denominador_ausente
+Red Bull Racing,LAW,VER,Emilia-Romaña,segunda,LAW,48,HARD:40;MEDIUM:8,,denominador_ausente
+Red Bull Racing,LAW,VER,Emilia-Romaña,segunda,VER,51,HARD:24;MEDIUM:27,,denominador_ausente
+Red Bull Racing,LAW,VER,España,segunda,LAW,53,MEDIUM:24;SOFT:29,,denominador_ausente
+Red Bull Racing,LAW,VER,España,segunda,VER,52,HARD:5;MEDIUM:16;SOFT:31,,denominador_ausente
+Red Bull Racing,LAW,VER,Estados Unidos,segunda,LAW,49,MEDIUM:25;SOFT:24,,denominador_ausente
+Red Bull Racing,LAW,VER,Estados Unidos,segunda,VER,48,MEDIUM:27;SOFT:21,,denominador_ausente
+Red Bull Racing,LAW,VER,Gran Bretaña,segunda,VER,28,INTERMEDIATE:20;MEDIUM:8,,denominador_ausente
+Red Bull Racing,LAW,VER,Hungría,segunda,LAW,67,HARD:29;MEDIUM:38,,denominador_ausente
+Red Bull Racing,LAW,VER,Hungría,segunda,VER,65,HARD:50;MEDIUM:15,,denominador_ausente
+Red Bull Racing,LAW,VER,Italia,segunda,LAW,48,HARD:41;SOFT:7,,denominador_ausente
+Red Bull Racing,LAW,VER,Italia,segunda,VER,48,HARD:13;MEDIUM:35,,denominador_ausente
+Red Bull Racing,LAW,VER,Japón,segunda,LAW,50,MEDIUM:31;SOFT:19,,denominador_ausente
+Red Bull Racing,LAW,VER,Japón,segunda,VER,50,HARD:31;MEDIUM:19,,denominador_ausente
+Red Bull Racing,LAW,VER,Las Vegas,segunda,LAW,10,HARD:10,,denominador_ausente
+Red Bull Racing,LAW,VER,Miami,segunda,LAW,4,MEDIUM:1;missing:3,,denominador_ausente
+Red Bull Racing,LAW,VER,Mónaco,segunda,LAW,64,HARD:36;MEDIUM:22;SOFT:6,,denominador_ausente
+Red Bull Racing,LAW,VER,Mónaco,segunda,VER,64,HARD:19;MEDIUM:45,,denominador_ausente
+Red Bull Racing,LAW,VER,Países Bajos,segunda,LAW,52,MEDIUM:21;SOFT:31,,denominador_ausente
+Red Bull Racing,LAW,VER,Países Bajos,segunda,VER,55,MEDIUM:23;SOFT:32,,denominador_ausente
+Red Bull Racing,LAW,VER,Singapur,segunda,LAW,56,MEDIUM:44;SOFT:12,,denominador_ausente
+Red Bull Racing,LAW,VER,Singapur,segunda,VER,55,HARD:39;SOFT:16,,denominador_ausente
+Red Bull Racing,LAW,VER,São Paulo,segunda,LAW,61,MEDIUM:51;SOFT:10,,denominador_ausente
+Red Bull Racing,LAW,VER,São Paulo,segunda,VER,59,MEDIUM:43;SOFT:16,,denominador_ausente
+Williams,ALB,SAI,Abu Dabi,principal,ALB,50,HARD:21;MEDIUM:23;SOFT:6,,denominador_ausente
+Williams,ALB,SAI,Abu Dabi,principal,SAI,54,HARD:39;MEDIUM:15,,denominador_ausente
+Williams,ALB,SAI,Arabia Saudita,principal,ALB,44,HARD:27;MEDIUM:17,,denominador_ausente
+Williams,ALB,SAI,Arabia Saudita,principal,SAI,45,HARD:28;MEDIUM:17,,denominador_ausente
+Williams,ALB,SAI,Australia,principal,ALB,34,INTERMEDIATE:32;MEDIUM:2,,denominador_ausente
+Williams,ALB,SAI,Austria,principal,ALB,9,MEDIUM:9,,denominador_ausente
+Williams,ALB,SAI,Azerbaiyán,principal,ALB,42,HARD:33;MEDIUM:9,,denominador_ausente
+Williams,ALB,SAI,Azerbaiyán,principal,SAI,41,HARD:23;MEDIUM:18,,denominador_ausente
+Williams,ALB,SAI,Baréin,principal,ALB,50,HARD:14;MEDIUM:22;SOFT:14,,denominador_ausente
+Williams,ALB,SAI,Baréin,principal,SAI,35,HARD:7;MEDIUM:16;SOFT:12,,denominador_ausente
+Williams,ALB,SAI,Bélgica,principal,ALB,37,INTERMEDIATE:7;MEDIUM:30,,denominador_ausente
+Williams,ALB,SAI,Bélgica,principal,SAI,34,HARD:17;INTERMEDIATE:5;MEDIUM:12,,denominador_ausente
+Williams,ALB,SAI,Canadá,principal,ALB,43,HARD:22;MEDIUM:21,,denominador_ausente
+Williams,ALB,SAI,Canadá,principal,SAI,57,HARD:51;MEDIUM:6,,denominador_ausente
+Williams,ALB,SAI,Catar,principal,ALB,47,HARD:5;MEDIUM:42,,denominador_ausente
+Williams,ALB,SAI,Catar,principal,SAI,50,HARD:24;MEDIUM:26,,denominador_ausente
+Williams,ALB,SAI,China,principal,ALB,20,HARD:13;MEDIUM:7,,denominador_ausente
+Williams,ALB,SAI,China,principal,SAI,28,HARD:21;MEDIUM:7,,denominador_ausente
+Williams,ALB,SAI,Ciudad de México,principal,ALB,62,HARD:37;SOFT:25,,denominador_ausente
+Williams,ALB,SAI,Ciudad de México,principal,SAI,13,MEDIUM:10;SOFT:3,,denominador_ausente
+Williams,ALB,SAI,Emilia-Romaña,principal,ALB,49,HARD:22;MEDIUM:27,,denominador_ausente
+Williams,ALB,SAI,Emilia-Romaña,principal,SAI,48,HARD:39;MEDIUM:9,,denominador_ausente
+Williams,ALB,SAI,España,principal,ALB,21,SOFT:21,,denominador_ausente
+Williams,ALB,SAI,España,principal,SAI,54,MEDIUM:18;SOFT:36,,denominador_ausente
+Williams,ALB,SAI,Estados Unidos,principal,ALB,47,HARD:4;MEDIUM:24;SOFT:19,,denominador_ausente
+Williams,ALB,SAI,Estados Unidos,principal,SAI,4,MEDIUM:4,,denominador_ausente
+Williams,ALB,SAI,Gran Bretaña,principal,ALB,31,INTERMEDIATE:22;MEDIUM:9,,denominador_ausente
+Williams,ALB,SAI,Gran Bretaña,principal,SAI,28,INTERMEDIATE:20;MEDIUM:8,,denominador_ausente
+Williams,ALB,SAI,Hungría,principal,ALB,63,HARD:30;MEDIUM:21;SOFT:12,,denominador_ausente
+Williams,ALB,SAI,Hungría,principal,SAI,63,HARD:34;MEDIUM:16;SOFT:13,,denominador_ausente
+Williams,ALB,SAI,Italia,principal,ALB,38,HARD:27;MEDIUM:11,,denominador_ausente
+Williams,ALB,SAI,Italia,principal,SAI,47,HARD:21;MEDIUM:26,,denominador_ausente
+Williams,ALB,SAI,Japón,principal,ALB,50,HARD:28;MEDIUM:22,,denominador_ausente
+Williams,ALB,SAI,Japón,principal,SAI,48,MEDIUM:29;SOFT:19,,denominador_ausente
+Williams,ALB,SAI,Las Vegas,principal,ALB,25,HARD:25,,denominador_ausente
+Williams,ALB,SAI,Las Vegas,principal,SAI,43,HARD:27;MEDIUM:16,,denominador_ausente
+Williams,ALB,SAI,Mónaco,principal,ALB,63,HARD:35;MEDIUM:28,,denominador_ausente
+Williams,ALB,SAI,Mónaco,principal,SAI,63,HARD:38;MEDIUM:25,,denominador_ausente
+Williams,ALB,SAI,Países Bajos,principal,ALB,55,HARD:23;MEDIUM:21;SOFT:11,,denominador_ausente
+Williams,ALB,SAI,Países Bajos,principal,SAI,50,MEDIUM:21;SOFT:29,,denominador_ausente
+Williams,ALB,SAI,Singapur,principal,ALB,55,MEDIUM:39;SOFT:16,,denominador_ausente
+Williams,ALB,SAI,Singapur,principal,SAI,55,MEDIUM:45;SOFT:10,,denominador_ausente
+Williams,ALB,SAI,São Paulo,principal,ALB,58,MEDIUM:40;SOFT:18,,denominador_ausente
+Williams,ALB,SAI,São Paulo,principal,SAI,59,MEDIUM:51;SOFT:8,,denominador_ausente

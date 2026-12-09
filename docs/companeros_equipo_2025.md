@@ -34,31 +34,43 @@ Una feature con IQR 0, saturada al 95 %, o con todas las diferencias en cero, en
 
 La potencia usa la estructura de stints y la SD residual, con la mediana de la carrera ya restada, y se calcula antes de armar la tabla de efectos. 200 simulaciones, semilla 42, potencia 0,80.
 
-## Corrida
+## Addendum y corrida
 
-`python3 scripts/companeros_equipo_2025.py` salió con código 2. Faltan las 24 carreras. No hubo descarga. `livetiming.formula1.com/static` no se tocó.
+El addendum es `docs/addendum_companeros_2025.md`, commit `b14c2e6a6b850b3bea8b48a6addd5d0858df637a`, anterior a las tablas de esta sección. `cache/` sigue vacía. La corrida lee `docs/perfil_continuo_2025/companeros.csv` y `perfiles.csv` en `c4f5e1f`. No lee `distance` ni las medianas de los componentes.
 
-No hay tabla de duplas elegidas. No hay carreras compartidas de Red Bull, Racing Bulls ni Alpine calculadas desde `TeamName` de cada GP. No hay tabla de supervivencia de vueltas. No hay efecto, intervalo, q-valor ni consistencia de signo de la temporada. No hay efecto mínimo detectable: la simulación pide las vueltas por stint de la telemetría, y esa estructura no está en el repo.
+`python3 scripts/companeros_equipo_2025.py` termina en 0 por ese camino. Las tablas están en `docs/companeros_equipo_2025/`.
 
-Lo que sí queda fijo, y los tests cubren con datos sintéticos:
+### Duplas
 
-- Verstappen no forma dupla con Tsunoda en un Australia donde Lawson es el compañero de Red Bull.
-- El empate de duplas no depende del orden de las filas.
-- Un DNF deja la carrera en NA y no se imputa. Una descalificación se conserva.
-- No se emparejan compuestos distintos. La tolerancia de edad 3, 5 y 8 no cambia el signo cuando los pares extra van para el mismo lado.
-- Tráfico a 1,5 s, y las sensibilidades a 1 s y 2 s. El compañero a menos de 1 s sale. Gasly 59 y Colapinto 38 siguen clasificados por la regla publicada de 50 m.
-- Una columna de diferencias cero no produce un intervalo [0, 0].
-- El nulo de dentro de la carrera no permuta vueltas sueltas.
-- Las dos curvas con el mismo Number de Hungría siguen siendo dos zonas. Una ventana con una sola muestra no es válida.
-- Bajar la telemetría a la mitad no da vuelta el signo de una fracción espacial.
-- El modelo mixto, en un caso con intercepto 2, converge y el signo coincide entre optimizadores.
-- Dos corridas del mismo cuadro dan el mismo hash.
-- Si falta una carrera, el proceso nombra las 24 y termina.
+La cuenta sale de `TeamName` por carrera en `companeros.csv`. Coincide con la tabla de la ronda 2. No es el calendario de largadas anterior al filtro: el archivo solo tiene duplas en las que los dos quedaron en la matriz, y esa matriz ya pide 3 vueltas limpias. `n` en `perfiles.csv` empieza en 3. No hay filas de quien no llegó.
 
-`python3 -m pytest -q`: 258 passed.
+| equipo | dupla | carreras en la matriz | segunda dupla |
+| --- | --- | ---: | --- |
+| Haas | BEA–OCO | 24 | |
+| Ferrari | HAM–LEC | 23 | |
+| Mercedes | ANT–RUS | 22 | |
+| McLaren | NOR–PIA | 21 | |
+| Williams | ALB–SAI | 21 | |
+| Aston Martin | ALO–STR | 20 | |
+| Kick Sauber | BOR–HUL | 20 | |
+| Racing Bulls | HAD–LAW | 19 | HAD–TSU, 1 carrera (China) |
+| Red Bull | TSU–VER | 18 | LAW–VER, 2 (Australia y China) |
+| Alpine | COL–GAS | 17 | DOO–GAS, 3 (China, Japón y Baréin) |
+
+Carreras en las que la dupla principal no está en la matriz: Alpine, Arabia Saudita, Baréin, China, Japón y Miami. Aston Martin, China, España, Las Vegas y Miami. Ferrari, São Paulo. Kick Sauber, Italia, Las Vegas y São Paulo. McLaren, Azerbaiyán, Las Vegas y Miami. Mercedes, Austria y Las Vegas. Racing Bulls, China, Ciudad de México y Miami. Red Bull, Arabia Saudita, Austria, China, Las Vegas y Miami. Williams, Austria y Miami. Haas está en las 24.
+
+### Lluvia
+
+Si el histograma de algún piloto tiene `INTERMEDIATE` o `WET`, la carrera sale. Australia: 511 de 547 vueltas de la matriz (0,934). Gran Bretaña: 292 de 430 (0,679). Bélgica: 132 de 734 (0,180). Las tres quedan `lluvia_o_mixta` para todas las duplas.
+
+### Supervivencia, efecto, potencia, control
+
+`supervivencia.csv` trae `n_matriz` y el histograma de compuesto por piloto y carrera. La fracción no está: no hay denominador de vueltas registradas antes del filtro canónico. `TyreLife`, stint, número de vuelta, gap, TrackStatus y SpeedST no están en el archivo, así que no hay emparejamiento, ni bootstrap por bloques, ni permutación por stint, ni modelo mixto, ni control de pares contra impares.
+
+`temporada.csv` y `mde.csv` van con motivo `sin_matriz_de_vueltas`. Efecto, intervalo, q de BH, q de BY y consistencia de signo quedan vacíos. No se los sustituye por la distancia ya publicada del perfil continuo.
+
+Los tests sintéticos del contraste, con vueltas inventadas, siguen cubriendo el empate, el DNF, el compuesto, el tráfico, la feature degenerada, el nulo por stint y el modelo mixto. `python3 -m pytest -q`: 259 passed, incluido el censo de esta tabla.
 
 ## Qué no se pudo hacer
 
-La telemetría de 2025 no está en `main` ni en esta máquina. Sin ella no se elige la dupla, no se mide la supervivencia, no se estima el efecto y no se simula la potencia con la estructura real. No se cambió de fuente. OpenF1 y TracingInsights, que usan los PR 13 y 14, no entran.
-
-Tampoco hay una fuente citada de órdenes de equipo en este pre-registro, así que esa exclusión no se aplicó. El oráculo de Hungría bajo la regla de 1,5 s, la vuelta 62 de Hadjar en Canadá, la ventana de 42,7 m y el canal DRS quedan para cuando la caché de `main` esté en `cache/` y el mismo comando pueda correr sin red.
+La matriz por vuelta con features de zona no está versionada. `docs/season_2025/runs/` la escribiría y está en `.gitignore`. Sin esa matriz no hay efecto mínimo detectable ni resultados por dupla. No se cambió de fuente. Las órdenes de equipo siguen sin lista citada. El oráculo de Gasly 59 y Colapinto 38 bajo 1,5 s, la vuelta 62 de Hadjar y la ventana de 42,7 m siguen sin la telemetría.

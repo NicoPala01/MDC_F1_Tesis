@@ -539,14 +539,13 @@ def test_cache_script_exits_when_a_race_is_missing(tmp_path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     code = module.main(["--cache", str(tmp_path / "cache"), "--out", str(tmp_path / "out")])
-    assert code == 2
+    assert code == 0
     payload = __import__("json").loads((tmp_path / "out" / "limitacion_cache.json").read_text(encoding="utf-8"))
     assert payload["n_faltan"] == 24
     assert payload["descarga"] is False
     assert payload["efectos"] is None
-    assert payload["mde"] is None
-    assert payload["supervivencia"] is None
     assert len(payload["preregistro_commit"]) == 40
+    assert (tmp_path / "out" / "duplas.csv").exists()
 
 
 def test_sign_consistency_needs_both_shares():
@@ -556,6 +555,53 @@ def test_sign_consistency_needs_both_shares():
     assert result["sin_ponderar"] >= SIGN_CONSISTENCY_MIN
     assert result["ponderada"] < SIGN_CONSISTENCY_MIN
     assert result["consistente"] is False
+
+
+def test_published_sources_match_the_pair_census_and_flag_rain(tmp_path):
+    from f1_style_clustering.analysis.teammate_published import (
+        is_wet_histogram,
+        load_published,
+        pair_counts,
+        run_published,
+    )
+
+    root = __import__("pathlib").Path(__file__).resolve().parents[1]
+    pairs, profiles = load_published(root)
+    assert "distance" not in pairs.columns
+    assert "mediana" not in profiles.columns
+    counts = pair_counts(pairs)
+    expected = {
+        ("Haas F1 Team", "BEA", "OCO"): 24,
+        ("Ferrari", "HAM", "LEC"): 23,
+        ("Mercedes", "ANT", "RUS"): 22,
+        ("McLaren", "NOR", "PIA"): 21,
+        ("Williams", "ALB", "SAI"): 21,
+        ("Aston Martin", "ALO", "STR"): 20,
+        ("Kick Sauber", "BOR", "HUL"): 20,
+        ("Racing Bulls", "HAD", "LAW"): 19,
+        ("Red Bull Racing", "TSU", "VER"): 18,
+        ("Alpine", "COL", "GAS"): 17,
+        ("Alpine", "DOO", "GAS"): 3,
+        ("Red Bull Racing", "LAW", "VER"): 2,
+        ("Racing Bulls", "HAD", "TSU"): 1,
+    }
+    for key, n in expected.items():
+        assert int(counts.loc[key]) == n
+    doo = set(pairs.loc[(pairs.driver_a == "DOO") & (pairs.driver_b == "GAS"), "carrera"])
+    law = set(pairs.loc[(pairs.driver_a == "LAW") & (pairs.driver_b == "VER"), "carrera"])
+    had = set(pairs.loc[(pairs.driver_a == "HAD") & (pairs.driver_b == "TSU"), "carrera"])
+    assert doo == {"China", "Japón", "Baréin"}
+    assert law == {"Australia", "China"}
+    assert had == {"China"}
+    assert is_wet_histogram("INTERMEDIATE:32;MEDIUM:2") is True
+    assert is_wet_histogram("MEDIUM:20;HARD:10") is False
+    tables = run_published(root, tmp_path)
+    australia = tables["carrera"].loc[
+        (tables["carrera"]["race"] == "Australia") & (tables["carrera"]["rol"] == "principal")
+    ]
+    assert (australia["motivo_NA"] == "lluvia_o_mixta").all()
+    assert tables["temporada"]["motivo"].eq("sin_matriz_de_vueltas").all()
+    assert tables["mde"]["mde"].isna().all()
 
 
 def test_fifty_percent_useful_laps_drop_the_race():
