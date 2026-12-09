@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from f1_style_clustering.analysis.season_checks import traffic_flag
+from f1_style_clustering.data.filters import filter_canonical_laps
 from f1_style_clustering.analysis.teammate_cache import (
     field_inventory,
     missing_races,
@@ -173,6 +174,59 @@ def test_teammate_gap_stays_missing_when_they_are_not_the_car_ahead():
     assert mate == pytest.approx(gap_seconds(20.0, 160.0))
     _, missing = ahead_and_teammate_gaps(telemetry, teammate_number="63")
     assert not np.isfinite(missing)
+
+
+def test_session_gaps_are_counted_once_and_retirement_uses_half_the_leader():
+    from f1_style_clustering.analysis.teammate_pilot import retirement_proxy, unique_session_gaps
+    from f1_style_clustering.analysis.teammate_preregistro import MIN_VALID_RACES
+
+    clock = pd.to_timedelta(np.array([0.0, 0.2, 2.0, 2.2]), unit="s")
+    frame = pd.DataFrame({"SessionTime": clock})
+    assert unique_session_gaps({"1": frame, "2": frame}) == 1
+    assert retirement_proxy(24, 53) == "dnf"
+    assert retirement_proxy(52, 53) == "finish"
+    assert MIN_VALID_RACES == 8
+
+
+def test_deleted_flag_with_missing_values_does_not_crash():
+    class _Laps:
+        def __init__(self, df):
+            self._df = df.reset_index(drop=True)
+            self.columns = self._df.columns
+            self.empty = self._df.empty
+
+        def copy(self):
+            return _Laps(self._df.copy())
+
+        def __getitem__(self, key):
+            return self._df[key]
+
+        def __setitem__(self, key, value):
+            self._df[key] = value
+            self.columns = self._df.columns
+
+        def pick_accurate(self):
+            return self
+
+        def pick_wo_box(self):
+            return self
+
+        def pick_not_deleted(self):
+            return _Laps(self._df.loc[~self._df["Deleted"]].copy())
+
+        def pick_track_status(self, status, how="equals"):
+            return self
+
+    frame = pd.DataFrame(
+        {
+            "Driver": ["A", "A", "A"],
+            "Deleted": [None, True, False],
+            "IsAccurate": [True, True, True],
+        }
+    )
+    kept = filter_canonical_laps(_Laps(frame), green_only=False)
+    assert list(kept["Driver"]) == ["A", "A"]
+    assert bool(kept["Deleted"].iloc[0]) is False
 
 
 def test_traffic_thresholds_and_published_hungary_metres():

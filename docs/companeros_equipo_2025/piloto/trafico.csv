@@ -1,0 +1,3 @@
+race,n_pareadas_1_5s,n_pareadas_fin_50m,n_pareadas_ahead_50m,definicion_principal,fin_50m,ahead_50m
+Hungría,9,126,42,gap al auto de adelante < 1.5 s (preregistro),auto más cercano al cierre < 50.0 m (repo),DistanceToDriverAhead < 50.0 m en algún punto
+Italia,50,113,67,gap al auto de adelante < 1.5 s (preregistro),auto más cercano al cierre < 50.0 m (repo),DistanceToDriverAhead < 50.0 m en algún punto

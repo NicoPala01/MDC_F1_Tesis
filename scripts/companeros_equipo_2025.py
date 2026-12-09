@@ -28,10 +28,22 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Contraste entre compañeros, temporada 2025")
     parser.add_argument("--cache", default=str(ROOT / "cache"))
     parser.add_argument("--out", default=str(ROOT / "docs" / "companeros_equipo_2025"))
+    parser.add_argument(
+        "--piloto",
+        action="store_true",
+        help="Dos carreras en caché. No aplica el mínimo de 8 carreras. No es confirmatorio.",
+    )
     args = parser.parse_args(argv)
-    install_network_guard()
     cache = Path(args.cache)
     out = Path(args.out)
+    if args.piloto:
+        from f1_style_clustering.analysis.teammate_pilot import run_pilot
+
+        dest = out / "piloto" if out.name != "piloto" else out
+        run_pilot(cache, dest)
+        print(f"piloto escrito en {dest}", file=sys.stderr)
+        return 0
+    install_network_guard()
     try:
         assert_cache_complete(cache)
     except CacheIncomplete as exc:

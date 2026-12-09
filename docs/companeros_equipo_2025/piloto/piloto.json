@@ -1,0 +1,29 @@
+{
+  "piloto": true,
+  "confirmatorio": false,
+  "min_carreras_preregistro": 8,
+  "min_carreras_aplicado": null,
+  "umbral_relajado": "solo el mínimo de 8 carreras válidas por dupla",
+  "trafico_principal": "gap < 1.5 s",
+  "gap_companero_s": 1.0,
+  "gap_companero": "no medido: el canal dice el auto de adelante, no la distancia al compañero salvo que sea ese auto",
+  "circuito": {
+    "Italia": {
+      "ok": false,
+      "error": "AttributeError: 'NoneType' object has no attribute 'decode'"
+    },
+    "Hungría": {
+      "ok": false,
+      "error": "AttributeError: 'NoneType' object has no attribute 'decode'"
+    }
+  },
+  "offline_bloqueado": [
+    "https://api.jolpi.ca/ergast/f1/",
+    "https://api.multiviewer.app/api/v1/circuits/"
+  ],
+  "huecos_en_ventana": "no medido: sin mapa de curvas en la caché",
+  "matriz_867": "no reconstruida: get_circuit_info pide api.multiviewer.app y el modo offline no tiene esa respuesta",
+  "efectos_por_zona": null,
+  "control_negativo_features": null,
+  "mde_metros": null
+}
