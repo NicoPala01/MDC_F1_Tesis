@@ -105,6 +105,13 @@ python experiments/telemetry_candidates/integrated/run.py     # comparación de 
 
 Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, normalización, granularidad y consistencia) están en `experiments/telemetry_candidates/<familia>/REPORT.md`.
 
+## Temporada 2025: ventanas por circuito, equipo y compañeros
+
+- `docs/circuitos_2025/indice.md`: fichas de las ventanas ZOI de cada circuito. El diagnóstico que las propone está en `docs/zoi_diagnostico_2025/`. Hungría conserva el fallback, y las salidas de T3_T4 y T5 de Canadá siguen por debajo de tres muestras de telemetría (decisión pendiente).
+- `docs/clasificacion_pilotos_zoi_2025.md`: clasificación de pilotos de la temporada con esas ventanas.
+- `docs/peso_equipo_2025/README.md`: peso del equipo frente al piloto en Arabia Saudita, Canadá y China.
+- `docs/companeros_equipo_2025.md`: contraste pareado entre compañeros, con pre-registro en `docs/preregistro_companeros_2025.md`. Las tablas de temporada no traen efectos, porque falta la matriz por vuelta. El piloto de Hungría e Italia (`docs/companeros_equipo_2025/piloto/README.md`) no es confirmatorio.
+
 ## Notebooks
 
 Ejecutar en orden con cache FastF1 local. El 04 solo lee resultados del CLI de temporada.
