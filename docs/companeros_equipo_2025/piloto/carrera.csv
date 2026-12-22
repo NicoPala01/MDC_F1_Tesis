@@ -1,0 +1,21 @@
+team,driver_a,driver_b,race,rol,n_comparables,motivo_NA,compuesto,tolerancia_edad,n_zonas_validas
+Alpine,COL,GAS,Hungría,principal,0,sin_pares,,3,0
+Alpine,COL,GAS,Italia,principal,0,sin_pares,,3,0
+Aston Martin,ALO,STR,Hungría,principal,5,pocas_vueltas,MEDIUM,3,0
+Aston Martin,ALO,STR,Italia,principal,0,dnf,,3,0
+Ferrari,HAM,LEC,Hungría,principal,0,sin_pares,,3,0
+Ferrari,HAM,LEC,Italia,principal,12,,HARD+MEDIUM,3,7
+Haas F1 Team,BEA,OCO,Hungría,principal,0,dnf,,3,0
+Haas F1 Team,BEA,OCO,Italia,principal,0,sin_pares,,3,0
+Kick Sauber,BOR,HUL,Hungría,principal,4,pocas_vueltas,MEDIUM,3,0
+Kick Sauber,BOR,HUL,Italia,principal,0,dns,,3,0
+McLaren,NOR,PIA,Hungría,principal,0,sin_pares,,3,0
+McLaren,NOR,PIA,Italia,principal,27,,MEDIUM+SOFT,3,7
+Mercedes,ANT,RUS,Hungría,principal,0,sin_pares,,3,0
+Mercedes,ANT,RUS,Italia,principal,4,pocas_vueltas,HARD+MEDIUM,3,0
+Racing Bulls,HAD,LAW,Hungría,principal,0,sin_pares,,3,0
+Racing Bulls,HAD,LAW,Italia,principal,0,sin_pares,,3,0
+Red Bull Racing,TSU,VER,Hungría,principal,0,sin_pares,,3,0
+Red Bull Racing,TSU,VER,Italia,principal,0,sin_pares,,3,0
+Williams,ALB,SAI,Hungría,principal,0,sin_pares,,3,0
+Williams,ALB,SAI,Italia,principal,0,sin_pares,,3,0

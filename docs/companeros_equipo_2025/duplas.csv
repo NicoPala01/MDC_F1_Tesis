@@ -1,0 +1,14 @@
+team,driver_a,driver_b,n_shared,n_comparable_laps,rank,elegida,descartada,carreras
+Alpine,COL,GAS,17,0,1,True,False,Abu Dabi;Austria;Azerbaiyán;Bélgica;Canadá;Catar;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Hungría;Italia;Las Vegas;Mónaco;Países Bajos;Singapur;São Paulo
+Alpine,DOO,GAS,3,0,2,False,True,Baréin;China;Japón
+Aston Martin,ALO,STR,20,0,1,True,False,Abu Dabi;Arabia Saudita;Australia;Austria;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;Ciudad de México;Emilia-Romaña;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Mónaco;Países Bajos;Singapur;São Paulo
+Ferrari,HAM,LEC,23,0,1,True,False,Abu Dabi;Arabia Saudita;Australia;Austria;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;China;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Las Vegas;Miami;Mónaco;Países Bajos;Singapur
+Haas F1 Team,BEA,OCO,24,0,1,True,False,Abu Dabi;Arabia Saudita;Australia;Austria;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;China;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Las Vegas;Miami;Mónaco;Países Bajos;Singapur;São Paulo
+Kick Sauber,BOR,HUL,20,0,1,True,False,Abu Dabi;Arabia Saudita;Australia;Austria;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;China;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Hungría;Japón;Miami;Mónaco;Países Bajos;Singapur
+McLaren,NOR,PIA,21,0,1,True,False,Abu Dabi;Arabia Saudita;Australia;Austria;Baréin;Bélgica;Canadá;Catar;China;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Mónaco;Países Bajos;Singapur;São Paulo
+Mercedes,ANT,RUS,22,0,1,True,False,Abu Dabi;Arabia Saudita;Australia;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;China;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Miami;Mónaco;Países Bajos;Singapur;São Paulo
+Racing Bulls,HAD,LAW,19,0,1,True,False,Abu Dabi;Arabia Saudita;Austria;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;Emilia-Romaña;España;Estados Unidos;Hungría;Italia;Japón;Las Vegas;Mónaco;Países Bajos;Singapur;São Paulo
+Racing Bulls,HAD,TSU,1,0,2,False,True,China
+Red Bull Racing,TSU,VER,18,0,1,True,False,Abu Dabi;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Mónaco;Países Bajos;Singapur;São Paulo
+Red Bull Racing,LAW,VER,2,0,2,False,True,Australia;China
+Williams,ALB,SAI,21,0,1,True,False,Abu Dabi;Arabia Saudita;Azerbaiyán;Baréin;Bélgica;Canadá;Catar;China;Ciudad de México;Emilia-Romaña;España;Estados Unidos;Gran Bretaña;Hungría;Italia;Japón;Las Vegas;Mónaco;Países Bajos;Singapur;São Paulo

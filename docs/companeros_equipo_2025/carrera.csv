@@ -1,0 +1,313 @@
+team,driver_a,driver_b,race,rol,n_comparables,motivo_NA,compuesto,tolerancia_edad,n_zonas_validas,en_matriz
+Alpine,COL,GAS,Abu Dabi,principal,,sin_matriz_de_vueltas,COL=HARD:20;MEDIUM:29;GAS=HARD:24;MEDIUM:23,,,True
+Alpine,COL,GAS,Arabia Saudita,principal,,ausente_en_matriz,,,,False
+Alpine,COL,GAS,Australia,principal,,lluvia_o_mixta,GAS=HARD:2;INTERMEDIATE:30,,,False
+Alpine,COL,GAS,Austria,principal,,sin_matriz_de_vueltas,COL=HARD:29;MEDIUM:22;SOFT:9;GAS=HARD:23;MEDIUM:30;SOFT:8,,,True
+Alpine,COL,GAS,Azerbaiyán,principal,,sin_matriz_de_vueltas,COL=HARD:32;MEDIUM:10;GAS=HARD:27;MEDIUM:14,,,True
+Alpine,COL,GAS,Baréin,principal,,ausente_en_matriz,GAS=HARD:24;MEDIUM:16;SOFT:8,,,False
+Alpine,COL,GAS,Bélgica,principal,,lluvia_o_mixta,COL=INTERMEDIATE:6;MEDIUM:13;missing:15;GAS=INTERMEDIATE:5;MEDIUM:32,,,True
+Alpine,COL,GAS,Canadá,principal,,sin_matriz_de_vueltas,COL=HARD:43;MEDIUM:12;GAS=HARD:45;MEDIUM:8,,,True
+Alpine,COL,GAS,Catar,principal,,sin_matriz_de_vueltas,COL=HARD:5;MEDIUM:43;GAS=HARD:21;MEDIUM:27,,,True
+Alpine,COL,GAS,China,principal,,ausente_en_matriz,GAS=HARD:13;MEDIUM:3,,,False
+Alpine,COL,GAS,Ciudad de México,principal,,sin_matriz_de_vueltas,COL=HARD:38;SOFT:13;GAS=MEDIUM:24;SOFT:29,,,True
+Alpine,COL,GAS,Emilia-Romaña,principal,,sin_matriz_de_vueltas,COL=HARD:28;MEDIUM:20;GAS=HARD:41;MEDIUM:5,,,True
+Alpine,COL,GAS,España,principal,,sin_matriz_de_vueltas,COL=MEDIUM:23;SOFT:29;GAS=MEDIUM:21;SOFT:33,,,True
+Alpine,COL,GAS,Estados Unidos,principal,,sin_matriz_de_vueltas,COL=MEDIUM:26;SOFT:21;GAS=MEDIUM:22;SOFT:25,,,True
+Alpine,COL,GAS,Gran Bretaña,principal,,lluvia_o_mixta,GAS=INTERMEDIATE:19;MEDIUM:8,,,False
+Alpine,COL,GAS,Hungría,principal,,sin_matriz_de_vueltas,COL=HARD:51;MEDIUM:11;GAS=HARD:29;MEDIUM:35,,,True
+Alpine,COL,GAS,Italia,principal,,sin_matriz_de_vueltas,COL=HARD:16;MEDIUM:29;GAS=HARD:43;SOFT:2,,,True
+Alpine,COL,GAS,Japón,principal,,ausente_en_matriz,GAS=HARD:27;MEDIUM:22,,,False
+Alpine,COL,GAS,Las Vegas,principal,,sin_matriz_de_vueltas,COL=HARD:2;MEDIUM:2;GAS=HARD:6,,,True
+Alpine,COL,GAS,Miami,principal,,ausente_en_matriz,,,,False
+Alpine,COL,GAS,Mónaco,principal,,sin_matriz_de_vueltas,COL=HARD:4;MEDIUM:59;GAS=MEDIUM:3,,,True
+Alpine,COL,GAS,Países Bajos,principal,,sin_matriz_de_vueltas,COL=HARD:21;MEDIUM:7;SOFT:21;GAS=HARD:32;MEDIUM:20,,,True
+Alpine,COL,GAS,Singapur,principal,,sin_matriz_de_vueltas,COL=MEDIUM:43;SOFT:11;GAS=HARD:23;MEDIUM:21;SOFT:9,,,True
+Alpine,COL,GAS,São Paulo,principal,,sin_matriz_de_vueltas,COL=MEDIUM:47;SOFT:12;GAS=MEDIUM:50;SOFT:9,,,True
+Alpine,DOO,GAS,Abu Dabi,segunda,,ausente_en_matriz,GAS=HARD:24;MEDIUM:23,,,False
+Alpine,DOO,GAS,Arabia Saudita,segunda,,ausente_en_matriz,DOO=HARD:44,,,False
+Alpine,DOO,GAS,Australia,segunda,,lluvia_o_mixta,GAS=HARD:2;INTERMEDIATE:30,,,False
+Alpine,DOO,GAS,Austria,segunda,,ausente_en_matriz,GAS=HARD:23;MEDIUM:30;SOFT:8,,,False
+Alpine,DOO,GAS,Azerbaiyán,segunda,,ausente_en_matriz,GAS=HARD:27;MEDIUM:14,,,False
+Alpine,DOO,GAS,Baréin,segunda,,sin_matriz_de_vueltas,DOO=HARD:22;MEDIUM:15;SOFT:7;GAS=HARD:24;MEDIUM:16;SOFT:8,,,True
+Alpine,DOO,GAS,Bélgica,segunda,,lluvia_o_mixta,GAS=INTERMEDIATE:5;MEDIUM:32,,,False
+Alpine,DOO,GAS,Canadá,segunda,,ausente_en_matriz,GAS=HARD:45;MEDIUM:8,,,False
+Alpine,DOO,GAS,Catar,segunda,,ausente_en_matriz,GAS=HARD:21;MEDIUM:27,,,False
+Alpine,DOO,GAS,China,segunda,,sin_matriz_de_vueltas,DOO=HARD:18;MEDIUM:1;GAS=HARD:13;MEDIUM:3,,,True
+Alpine,DOO,GAS,Ciudad de México,segunda,,ausente_en_matriz,GAS=MEDIUM:24;SOFT:29,,,False
+Alpine,DOO,GAS,Emilia-Romaña,segunda,,ausente_en_matriz,GAS=HARD:41;MEDIUM:5,,,False
+Alpine,DOO,GAS,España,segunda,,ausente_en_matriz,GAS=MEDIUM:21;SOFT:33,,,False
+Alpine,DOO,GAS,Estados Unidos,segunda,,ausente_en_matriz,GAS=MEDIUM:22;SOFT:25,,,False
+Alpine,DOO,GAS,Gran Bretaña,segunda,,lluvia_o_mixta,GAS=INTERMEDIATE:19;MEDIUM:8,,,False
+Alpine,DOO,GAS,Hungría,segunda,,ausente_en_matriz,GAS=HARD:29;MEDIUM:35,,,False
+Alpine,DOO,GAS,Italia,segunda,,ausente_en_matriz,GAS=HARD:43;SOFT:2,,,False
+Alpine,DOO,GAS,Japón,segunda,,sin_matriz_de_vueltas,DOO=HARD:37;SOFT:13;GAS=HARD:27;MEDIUM:22,,,True
+Alpine,DOO,GAS,Las Vegas,segunda,,ausente_en_matriz,GAS=HARD:6,,,False
+Alpine,DOO,GAS,Miami,segunda,,ausente_en_matriz,,,,False
+Alpine,DOO,GAS,Mónaco,segunda,,ausente_en_matriz,GAS=MEDIUM:3,,,False
+Alpine,DOO,GAS,Países Bajos,segunda,,ausente_en_matriz,GAS=HARD:32;MEDIUM:20,,,False
+Alpine,DOO,GAS,Singapur,segunda,,ausente_en_matriz,GAS=HARD:23;MEDIUM:21;SOFT:9,,,False
+Alpine,DOO,GAS,São Paulo,segunda,,ausente_en_matriz,GAS=MEDIUM:50;SOFT:9,,,False
+Aston Martin,ALO,STR,Abu Dabi,principal,,sin_matriz_de_vueltas,ALO=HARD:41;MEDIUM:13;STR=HARD:39;MEDIUM:15,,,True
+Aston Martin,ALO,STR,Arabia Saudita,principal,,sin_matriz_de_vueltas,ALO=HARD:29;MEDIUM:15;STR=HARD:34;MEDIUM:9,,,True
+Aston Martin,ALO,STR,Australia,principal,,lluvia_o_mixta,ALO=INTERMEDIATE:25;STR=HARD:2;INTERMEDIATE:32,,,True
+Aston Martin,ALO,STR,Austria,principal,,sin_matriz_de_vueltas,ALO=HARD:35;MEDIUM:27;STR=HARD:24;MEDIUM:21;SOFT:15,,,True
+Aston Martin,ALO,STR,Azerbaiyán,principal,,sin_matriz_de_vueltas,ALO=HARD:29;MEDIUM:13;STR=HARD:13;MEDIUM:29,,,True
+Aston Martin,ALO,STR,Baréin,principal,,sin_matriz_de_vueltas,ALO=HARD:21;MEDIUM:28;STR=HARD:21;MEDIUM:18;SOFT:10,,,True
+Aston Martin,ALO,STR,Bélgica,principal,,lluvia_o_mixta,ALO=INTERMEDIATE:6;MEDIUM:15;missing:14;STR=INTERMEDIATE:7;MEDIUM:31,,,True
+Aston Martin,ALO,STR,Canadá,principal,,sin_matriz_de_vueltas,ALO=HARD:39;MEDIUM:12;STR=HARD:43;MEDIUM:10,,,True
+Aston Martin,ALO,STR,Catar,principal,,sin_matriz_de_vueltas,ALO=HARD:24;MEDIUM:26;STR=MEDIUM:41;SOFT:4,,,True
+Aston Martin,ALO,STR,China,principal,,ausente_en_matriz,STR=HARD:12;MEDIUM:10,,,False
+Aston Martin,ALO,STR,Ciudad de México,principal,,sin_matriz_de_vueltas,ALO=MEDIUM:12;SOFT:16;STR=MEDIUM:12;SOFT:41,,,True
+Aston Martin,ALO,STR,Emilia-Romaña,principal,,sin_matriz_de_vueltas,ALO=HARD:27;MEDIUM:20;STR=HARD:25;MEDIUM:22,,,True
+Aston Martin,ALO,STR,España,principal,,ausente_en_matriz,ALO=MEDIUM:25;SOFT:28,,,False
+Aston Martin,ALO,STR,Estados Unidos,principal,,sin_matriz_de_vueltas,ALO=MEDIUM:24;SOFT:24;STR=MEDIUM:25;SOFT:23,,,True
+Aston Martin,ALO,STR,Gran Bretaña,principal,,lluvia_o_mixta,ALO=INTERMEDIATE:17;MEDIUM:11;STR=INTERMEDIATE:17;SOFT:10,,,True
+Aston Martin,ALO,STR,Hungría,principal,,sin_matriz_de_vueltas,ALO=HARD:30;MEDIUM:37;STR=HARD:33;MEDIUM:34,,,True
+Aston Martin,ALO,STR,Italia,principal,,sin_matriz_de_vueltas,ALO=HARD:2;MEDIUM:18;STR=HARD:45;SOFT:2,,,True
+Aston Martin,ALO,STR,Japón,principal,,sin_matriz_de_vueltas,ALO=HARD:28;MEDIUM:22;STR=HARD:19;MEDIUM:21;SOFT:7,,,True
+Aston Martin,ALO,STR,Las Vegas,principal,,ausente_en_matriz,ALO=HARD:23;MEDIUM:5,,,False
+Aston Martin,ALO,STR,Miami,principal,,ausente_en_matriz,,,,False
+Aston Martin,ALO,STR,Mónaco,principal,,sin_matriz_de_vueltas,ALO=HARD:26;STR=HARD:52;MEDIUM:10,,,True
+Aston Martin,ALO,STR,Países Bajos,principal,,sin_matriz_de_vueltas,ALO=HARD:31;MEDIUM:16;STR=HARD:44;MEDIUM:6,,,True
+Aston Martin,ALO,STR,Singapur,principal,,sin_matriz_de_vueltas,ALO=MEDIUM:33;SOFT:24;STR=MEDIUM:20;SOFT:35,,,True
+Aston Martin,ALO,STR,São Paulo,principal,,sin_matriz_de_vueltas,ALO=HARD:19;MEDIUM:39;STR=HARD:20;MEDIUM:39,,,True
+Ferrari,HAM,LEC,Abu Dabi,principal,,sin_matriz_de_vueltas,HAM=HARD:19;MEDIUM:26;SOFT:5;LEC=HARD:21;MEDIUM:30,,,True
+Ferrari,HAM,LEC,Arabia Saudita,principal,,sin_matriz_de_vueltas,HAM=HARD:25;MEDIUM:19;LEC=HARD:20;MEDIUM:25,,,True
+Ferrari,HAM,LEC,Australia,principal,,lluvia_o_mixta,HAM=HARD:3;INTERMEDIATE:31;LEC=HARD:3;INTERMEDIATE:31,,,True
+Ferrari,HAM,LEC,Austria,principal,,sin_matriz_de_vueltas,HAM=HARD:20;MEDIUM:41;LEC=HARD:21;MEDIUM:40,,,True
+Ferrari,HAM,LEC,Azerbaiyán,principal,,sin_matriz_de_vueltas,HAM=HARD:28;MEDIUM:14;LEC=HARD:31;MEDIUM:11,,,True
+Ferrari,HAM,LEC,Baréin,principal,,sin_matriz_de_vueltas,HAM=HARD:21;MEDIUM:28;LEC=HARD:21;MEDIUM:28,,,True
+Ferrari,HAM,LEC,Bélgica,principal,,lluvia_o_mixta,HAM=INTERMEDIATE:6;MEDIUM:32;LEC=INTERMEDIATE:7;MEDIUM:31,,,True
+Ferrari,HAM,LEC,Canadá,principal,,sin_matriz_de_vueltas,HAM=HARD:45;MEDIUM:13;LEC=HARD:45;MEDIUM:10,,,True
+Ferrari,HAM,LEC,Catar,principal,,sin_matriz_de_vueltas,HAM=MEDIUM:44;SOFT:5;LEC=HARD:23;MEDIUM:26,,,True
+Ferrari,HAM,LEC,China,principal,,sin_matriz_de_vueltas,HAM=HARD:16;MEDIUM:5;LEC=HARD:15;MEDIUM:5,,,True
+Ferrari,HAM,LEC,Ciudad de México,principal,,sin_matriz_de_vueltas,HAM=MEDIUM:20;SOFT:30;LEC=MEDIUM:27;SOFT:23,,,True
+Ferrari,HAM,LEC,Emilia-Romaña,principal,,sin_matriz_de_vueltas,HAM=HARD:37;MEDIUM:13;LEC=HARD:40;MEDIUM:8,,,True
+Ferrari,HAM,LEC,España,principal,,sin_matriz_de_vueltas,HAM=MEDIUM:28;SOFT:27;LEC=MEDIUM:34;SOFT:21,,,True
+Ferrari,HAM,LEC,Estados Unidos,principal,,sin_matriz_de_vueltas,HAM=MEDIUM:24;SOFT:20;LEC=MEDIUM:32;SOFT:15,,,True
+Ferrari,HAM,LEC,Gran Bretaña,principal,,lluvia_o_mixta,HAM=INTERMEDIATE:19;SOFT:8;LEC=INTERMEDIATE:18;MEDIUM:2;SOFT:9,,,True
+Ferrari,HAM,LEC,Hungría,principal,,sin_matriz_de_vueltas,HAM=HARD:39;MEDIUM:26;LEC=HARD:48;MEDIUM:17,,,True
+Ferrari,HAM,LEC,Italia,principal,,sin_matriz_de_vueltas,HAM=HARD:13;MEDIUM:36;LEC=HARD:18;MEDIUM:30,,,True
+Ferrari,HAM,LEC,Japón,principal,,sin_matriz_de_vueltas,HAM=HARD:28;MEDIUM:22;LEC=HARD:31;MEDIUM:19,,,True
+Ferrari,HAM,LEC,Las Vegas,principal,,sin_matriz_de_vueltas,HAM=HARD:23;MEDIUM:19;LEC=HARD:15;MEDIUM:15,,,True
+Ferrari,HAM,LEC,Miami,principal,,sin_matriz_de_vueltas,HAM=HARD:5;MEDIUM:7;missing:6;LEC=HARD:5;MEDIUM:2;missing:2,,,True
+Ferrari,HAM,LEC,Mónaco,principal,,sin_matriz_de_vueltas,HAM=HARD:43;MEDIUM:21;LEC=HARD:24;MEDIUM:40,,,True
+Ferrari,HAM,LEC,Países Bajos,principal,,sin_matriz_de_vueltas,HAM=MEDIUM:21;LEC=HARD:21;MEDIUM:19,,,True
+Ferrari,HAM,LEC,Singapur,principal,,sin_matriz_de_vueltas,HAM=HARD:19;MEDIUM:21;SOFT:13;LEC=HARD:38;MEDIUM:18,,,True
+Ferrari,HAM,LEC,São Paulo,principal,,ausente_en_matriz,HAM=HARD:5;MEDIUM:19,,,False
+Haas F1 Team,BEA,OCO,Abu Dabi,principal,,sin_matriz_de_vueltas,BEA=HARD:42;MEDIUM:10;OCO=HARD:35;MEDIUM:17,,,True
+Haas F1 Team,BEA,OCO,Arabia Saudita,principal,,sin_matriz_de_vueltas,BEA=HARD:31;MEDIUM:14;OCO=HARD:47,,,True
+Haas F1 Team,BEA,OCO,Australia,principal,,lluvia_o_mixta,BEA=INTERMEDIATE:30;MEDIUM:2;OCO=INTERMEDIATE:30;MEDIUM:2,,,True
+Haas F1 Team,BEA,OCO,Austria,principal,,sin_matriz_de_vueltas,BEA=HARD:24;MEDIUM:29;SOFT:6;OCO=HARD:45;MEDIUM:15,,,True
+Haas F1 Team,BEA,OCO,Azerbaiyán,principal,,sin_matriz_de_vueltas,BEA=HARD:20;MEDIUM:22;OCO=HARD:44,,,True
+Haas F1 Team,BEA,OCO,Baréin,principal,,sin_matriz_de_vueltas,BEA=HARD:16;SOFT:32;OCO=HARD:25;MEDIUM:17;SOFT:6,,,True
+Haas F1 Team,BEA,OCO,Bélgica,principal,,lluvia_o_mixta,BEA=INTERMEDIATE:7;MEDIUM:31;OCO=INTERMEDIATE:8;MEDIUM:30,,,True
+Haas F1 Team,BEA,OCO,Canadá,principal,,sin_matriz_de_vueltas,BEA=HARD:39;MEDIUM:15;OCO=HARD:52;MEDIUM:6,,,True
+Haas F1 Team,BEA,OCO,Catar,principal,,sin_matriz_de_vueltas,BEA=HARD:6;MEDIUM:26;OCO=HARD:21;MEDIUM:28,,,True
+Haas F1 Team,BEA,OCO,China,principal,,sin_matriz_de_vueltas,BEA=HARD:11;MEDIUM:15;OCO=HARD:16;MEDIUM:2,,,True
+Haas F1 Team,BEA,OCO,Ciudad de México,principal,,sin_matriz_de_vueltas,BEA=MEDIUM:20;SOFT:35;OCO=MEDIUM:39;SOFT:23,,,True
+Haas F1 Team,BEA,OCO,Emilia-Romaña,principal,,sin_matriz_de_vueltas,BEA=HARD:48;OCO=HARD:25,,,True
+Haas F1 Team,BEA,OCO,España,principal,,sin_matriz_de_vueltas,BEA=MEDIUM:40;SOFT:12;OCO=MEDIUM:36;SOFT:18,,,True
+Haas F1 Team,BEA,OCO,Estados Unidos,principal,,sin_matriz_de_vueltas,BEA=MEDIUM:24;SOFT:24;OCO=HARD:18;MEDIUM:30,,,True
+Haas F1 Team,BEA,OCO,Gran Bretaña,principal,,lluvia_o_mixta,BEA=HARD:2;INTERMEDIATE:17;MEDIUM:9;OCO=INTERMEDIATE:23;MEDIUM:9,,,True
+Haas F1 Team,BEA,OCO,Hungría,principal,,sin_matriz_de_vueltas,BEA=HARD:16;MEDIUM:27;OCO=HARD:54;MEDIUM:12,,,True
+Haas F1 Team,BEA,OCO,Italia,principal,,sin_matriz_de_vueltas,BEA=HARD:33;MEDIUM:16;OCO=HARD:48,,,True
+Haas F1 Team,BEA,OCO,Japón,principal,,sin_matriz_de_vueltas,BEA=HARD:29;MEDIUM:21;OCO=HARD:30;MEDIUM:20,,,True
+Haas F1 Team,BEA,OCO,Las Vegas,principal,,sin_matriz_de_vueltas,BEA=HARD:26;MEDIUM:9;OCO=HARD:22;MEDIUM:20,,,True
+Haas F1 Team,BEA,OCO,Miami,principal,,sin_matriz_de_vueltas,BEA=HARD:2;missing:5;OCO=HARD:12;MEDIUM:3,,,True
+Haas F1 Team,BEA,OCO,Mónaco,principal,,sin_matriz_de_vueltas,BEA=HARD:8;MEDIUM:55;OCO=HARD:47;MEDIUM:17,,,True
+Haas F1 Team,BEA,OCO,Países Bajos,principal,,sin_matriz_de_vueltas,BEA=HARD:42;MEDIUM:11;OCO=HARD:42;MEDIUM:11,,,True
+Haas F1 Team,BEA,OCO,Singapur,principal,,sin_matriz_de_vueltas,BEA=HARD:36;MEDIUM:19;OCO=HARD:27;MEDIUM:27,,,True
+Haas F1 Team,BEA,OCO,São Paulo,principal,,sin_matriz_de_vueltas,BEA=MEDIUM:51;SOFT:8;OCO=MEDIUM:60,,,True
+Kick Sauber,BOR,HUL,Abu Dabi,principal,,sin_matriz_de_vueltas,BOR=HARD:40;MEDIUM:13;HUL=HARD:30;MEDIUM:15;SOFT:4,,,True
+Kick Sauber,BOR,HUL,Arabia Saudita,principal,,sin_matriz_de_vueltas,BOR=HARD:44;HUL=HARD:29;MEDIUM:15,,,True
+Kick Sauber,BOR,HUL,Australia,principal,,lluvia_o_mixta,BOR=INTERMEDIATE:25;MEDIUM:2;HUL=INTERMEDIATE:32;MEDIUM:2,,,True
+Kick Sauber,BOR,HUL,Austria,principal,,sin_matriz_de_vueltas,BOR=HARD:19;MEDIUM:42;HUL=MEDIUM:53;SOFT:8,,,True
+Kick Sauber,BOR,HUL,Azerbaiyán,principal,,sin_matriz_de_vueltas,BOR=HARD:18;MEDIUM:24;HUL=HARD:28;MEDIUM:14,,,True
+Kick Sauber,BOR,HUL,Baréin,principal,,sin_matriz_de_vueltas,BOR=HARD:17;MEDIUM:33;HUL=MEDIUM:44;SOFT:3,,,True
+Kick Sauber,BOR,HUL,Bélgica,principal,,lluvia_o_mixta,BOR=INTERMEDIATE:6;MEDIUM:31;HUL=INTERMEDIATE:6;MEDIUM:19;missing:11,,,True
+Kick Sauber,BOR,HUL,Canadá,principal,,sin_matriz_de_vueltas,BOR=HARD:46;MEDIUM:13;HUL=HARD:41;MEDIUM:16,,,True
+Kick Sauber,BOR,HUL,Catar,principal,,sin_matriz_de_vueltas,BOR=MEDIUM:26;SOFT:24;HUL=SOFT:5,,,True
+Kick Sauber,BOR,HUL,China,principal,,sin_matriz_de_vueltas,BOR=HARD:28;HUL=HARD:14;MEDIUM:5,,,True
+Kick Sauber,BOR,HUL,Ciudad de México,principal,,sin_matriz_de_vueltas,BOR=MEDIUM:27;SOFT:24;HUL=SOFT:16,,,True
+Kick Sauber,BOR,HUL,Emilia-Romaña,principal,,sin_matriz_de_vueltas,BOR=HARD:28;MEDIUM:20;HUL=HARD:26;MEDIUM:23,,,True
+Kick Sauber,BOR,HUL,España,principal,,sin_matriz_de_vueltas,BOR=MEDIUM:28;SOFT:26;HUL=MEDIUM:34;SOFT:20,,,True
+Kick Sauber,BOR,HUL,Estados Unidos,principal,,sin_matriz_de_vueltas,BOR=MEDIUM:17;SOFT:26;HUL=MEDIUM:28;SOFT:22,,,True
+Kick Sauber,BOR,HUL,Gran Bretaña,principal,,lluvia_o_mixta,HUL=INTERMEDIATE:20;MEDIUM:8,,,False
+Kick Sauber,BOR,HUL,Hungría,principal,,sin_matriz_de_vueltas,BOR=HARD:29;MEDIUM:38;HUL=MEDIUM:59;SOFT:2,,,True
+Kick Sauber,BOR,HUL,Italia,principal,,ausente_en_matriz,BOR=HARD:30;MEDIUM:18,,,False
+Kick Sauber,BOR,HUL,Japón,principal,,sin_matriz_de_vueltas,BOR=HARD:29;MEDIUM:21;HUL=HARD:30;MEDIUM:20,,,True
+Kick Sauber,BOR,HUL,Las Vegas,principal,,ausente_en_matriz,HUL=HARD:22;MEDIUM:15,,,False
+Kick Sauber,BOR,HUL,Miami,principal,,sin_matriz_de_vueltas,BOR=HARD:3;MEDIUM:1;HUL=HARD:5;MEDIUM:1;missing:5,,,True
+Kick Sauber,BOR,HUL,Mónaco,principal,,sin_matriz_de_vueltas,BOR=HARD:17;MEDIUM:39;SOFT:7;HUL=HARD:29;MEDIUM:3;SOFT:29,,,True
+Kick Sauber,BOR,HUL,Países Bajos,principal,,sin_matriz_de_vueltas,BOR=HARD:23;MEDIUM:20;SOFT:6;HUL=HARD:22;MEDIUM:10;SOFT:17,,,True
+Kick Sauber,BOR,HUL,Singapur,principal,,sin_matriz_de_vueltas,BOR=HARD:46;MEDIUM:10;HUL=HARD:17;MEDIUM:22;SOFT:16,,,True
+Kick Sauber,BOR,HUL,São Paulo,principal,,ausente_en_matriz,HUL=MEDIUM:27;SOFT:34,,,False
+McLaren,NOR,PIA,Abu Dabi,principal,,sin_matriz_de_vueltas,NOR=HARD:38;MEDIUM:14;PIA=HARD:38;MEDIUM:16,,,True
+McLaren,NOR,PIA,Arabia Saudita,principal,,sin_matriz_de_vueltas,NOR=HARD:29;MEDIUM:15;PIA=HARD:30;MEDIUM:15,,,True
+McLaren,NOR,PIA,Australia,principal,,lluvia_o_mixta,NOR=HARD:2;INTERMEDIATE:33;PIA=HARD:2;INTERMEDIATE:31,,,True
+McLaren,NOR,PIA,Austria,principal,,sin_matriz_de_vueltas,NOR=HARD:29;MEDIUM:32;PIA=HARD:25;MEDIUM:35,,,True
+McLaren,NOR,PIA,Azerbaiyán,principal,,ausente_en_matriz,NOR=HARD:13;MEDIUM:29,,,False
+McLaren,NOR,PIA,Baréin,principal,,sin_matriz_de_vueltas,NOR=MEDIUM:40;SOFT:8;PIA=MEDIUM:37;SOFT:12,,,True
+McLaren,NOR,PIA,Bélgica,principal,,lluvia_o_mixta,NOR=HARD:29;INTERMEDIATE:8;PIA=INTERMEDIATE:7;MEDIUM:31,,,True
+McLaren,NOR,PIA,Canadá,principal,,sin_matriz_de_vueltas,NOR=HARD:43;MEDIUM:15;PIA=HARD:43;MEDIUM:14,,,True
+McLaren,NOR,PIA,Catar,principal,,sin_matriz_de_vueltas,NOR=HARD:12;MEDIUM:34;PIA=HARD:13;MEDIUM:34,,,True
+McLaren,NOR,PIA,China,principal,,sin_matriz_de_vueltas,NOR=HARD:18;MEDIUM:3;PIA=HARD:20;MEDIUM:6,,,True
+McLaren,NOR,PIA,Ciudad de México,principal,,sin_matriz_de_vueltas,NOR=MEDIUM:31;SOFT:27;PIA=MEDIUM:20;SOFT:37,,,True
+McLaren,NOR,PIA,Emilia-Romaña,principal,,sin_matriz_de_vueltas,NOR=HARD:24;MEDIUM:26;PIA=HARD:38;MEDIUM:11,,,True
+McLaren,NOR,PIA,España,principal,,sin_matriz_de_vueltas,NOR=MEDIUM:25;SOFT:30;PIA=MEDIUM:25;SOFT:30,,,True
+McLaren,NOR,PIA,Estados Unidos,principal,,sin_matriz_de_vueltas,NOR=MEDIUM:23;SOFT:22;PIA=MEDIUM:20;SOFT:24,,,True
+McLaren,NOR,PIA,Gran Bretaña,principal,,lluvia_o_mixta,NOR=INTERMEDIATE:22;MEDIUM:7;PIA=INTERMEDIATE:19;MEDIUM:6,,,True
+McLaren,NOR,PIA,Hungría,principal,,sin_matriz_de_vueltas,NOR=HARD:38;MEDIUM:28;PIA=HARD:49;MEDIUM:16,,,True
+McLaren,NOR,PIA,Italia,principal,,sin_matriz_de_vueltas,NOR=MEDIUM:43;SOFT:6;PIA=MEDIUM:42;SOFT:7,,,True
+McLaren,NOR,PIA,Japón,principal,,sin_matriz_de_vueltas,NOR=HARD:30;MEDIUM:19;PIA=HARD:32;MEDIUM:18,,,True
+McLaren,NOR,PIA,Las Vegas,principal,,ausente_en_matriz,PIA=HARD:1;MEDIUM:3,,,False
+McLaren,NOR,PIA,Miami,principal,,ausente_en_matriz,PIA=HARD:14;MEDIUM:6;missing:10,,,False
+McLaren,NOR,PIA,Mónaco,principal,,sin_matriz_de_vueltas,NOR=HARD:55;MEDIUM:10;PIA=HARD:54;MEDIUM:11,,,True
+McLaren,NOR,PIA,Países Bajos,principal,,sin_matriz_de_vueltas,NOR=HARD:29;MEDIUM:21;PIA=HARD:30;MEDIUM:21,,,True
+McLaren,NOR,PIA,Singapur,principal,,sin_matriz_de_vueltas,NOR=HARD:33;MEDIUM:23;PIA=HARD:33;MEDIUM:24,,,True
+McLaren,NOR,PIA,São Paulo,principal,,sin_matriz_de_vueltas,NOR=MEDIUM:41;SOFT:18;PIA=MEDIUM:48;SOFT:11,,,True
+Mercedes,ANT,RUS,Abu Dabi,principal,,sin_matriz_de_vueltas,ANT=HARD:27;MEDIUM:25;RUS=HARD:43;MEDIUM:12,,,True
+Mercedes,ANT,RUS,Arabia Saudita,principal,,sin_matriz_de_vueltas,ANT=HARD:29;MEDIUM:15;RUS=HARD:29;MEDIUM:16,,,True
+Mercedes,ANT,RUS,Australia,principal,,lluvia_o_mixta,ANT=HARD:2;INTERMEDIATE:31;RUS=HARD:2;INTERMEDIATE:32,,,True
+Mercedes,ANT,RUS,Austria,principal,,ausente_en_matriz,RUS=HARD:24;MEDIUM:38,,,False
+Mercedes,ANT,RUS,Azerbaiyán,principal,,sin_matriz_de_vueltas,ANT=HARD:32;MEDIUM:11;RUS=HARD:30;MEDIUM:11,,,True
+Mercedes,ANT,RUS,Baréin,principal,,sin_matriz_de_vueltas,ANT=MEDIUM:13;SOFT:32;RUS=MEDIUM:17;SOFT:13,,,True
+Mercedes,ANT,RUS,Bélgica,principal,,lluvia_o_mixta,ANT=INTERMEDIATE:6;MEDIUM:16;missing:13;RUS=INTERMEDIATE:7;MEDIUM:31,,,True
+Mercedes,ANT,RUS,Canadá,principal,,sin_matriz_de_vueltas,ANT=HARD:46;MEDIUM:10;RUS=HARD:45;MEDIUM:11,,,True
+Mercedes,ANT,RUS,Catar,principal,,sin_matriz_de_vueltas,ANT=HARD:23;MEDIUM:25;RUS=HARD:21;MEDIUM:25,,,True
+Mercedes,ANT,RUS,China,principal,,sin_matriz_de_vueltas,ANT=HARD:16;MEDIUM:2;RUS=HARD:20;MEDIUM:3,,,True
+Mercedes,ANT,RUS,Ciudad de México,principal,,sin_matriz_de_vueltas,ANT=MEDIUM:22;SOFT:35;RUS=MEDIUM:19;SOFT:38,,,True
+Mercedes,ANT,RUS,Emilia-Romaña,principal,,sin_matriz_de_vueltas,ANT=HARD:27;MEDIUM:13;RUS=HARD:39;MEDIUM:9,,,True
+Mercedes,ANT,RUS,España,principal,,sin_matriz_de_vueltas,ANT=MEDIUM:25;SOFT:21;RUS=MEDIUM:19;SOFT:36,,,True
+Mercedes,ANT,RUS,Estados Unidos,principal,,sin_matriz_de_vueltas,ANT=MEDIUM:24;SOFT:22;RUS=MEDIUM:27;SOFT:22,,,True
+Mercedes,ANT,RUS,Gran Bretaña,principal,,lluvia_o_mixta,ANT=HARD:1;INTERMEDIATE:2;RUS=HARD:13;INTERMEDIATE:16,,,True
+Mercedes,ANT,RUS,Hungría,principal,,sin_matriz_de_vueltas,ANT=HARD:46;MEDIUM:19;RUS=HARD:47;MEDIUM:17,,,True
+Mercedes,ANT,RUS,Italia,principal,,sin_matriz_de_vueltas,ANT=HARD:22;MEDIUM:23;RUS=HARD:23;MEDIUM:25,,,True
+Mercedes,ANT,RUS,Japón,principal,,sin_matriz_de_vueltas,ANT=HARD:20;MEDIUM:28;RUS=HARD:32;MEDIUM:17,,,True
+Mercedes,ANT,RUS,Las Vegas,principal,,ausente_en_matriz,,,,False
+Mercedes,ANT,RUS,Miami,principal,,sin_matriz_de_vueltas,ANT=HARD:1;MEDIUM:1;missing:1;RUS=HARD:1;MEDIUM:1;missing:1,,,True
+Mercedes,ANT,RUS,Mónaco,principal,,sin_matriz_de_vueltas,ANT=HARD:60;RUS=HARD:48;MEDIUM:11,,,True
+Mercedes,ANT,RUS,Países Bajos,principal,,sin_matriz_de_vueltas,ANT=HARD:21;MEDIUM:21;SOFT:11;RUS=HARD:23;MEDIUM:20;SOFT:10,,,True
+Mercedes,ANT,RUS,Singapur,principal,,sin_matriz_de_vueltas,ANT=HARD:34;MEDIUM:21;RUS=HARD:35;MEDIUM:22,,,True
+Mercedes,ANT,RUS,São Paulo,principal,,sin_matriz_de_vueltas,ANT=MEDIUM:47;SOFT:12;RUS=MEDIUM:47;SOFT:12,,,True
+Racing Bulls,HAD,LAW,Abu Dabi,principal,,sin_matriz_de_vueltas,HAD=HARD:39;MEDIUM:11;LAW=HARD:35;MEDIUM:16,,,True
+Racing Bulls,HAD,LAW,Arabia Saudita,principal,,sin_matriz_de_vueltas,HAD=HARD:28;MEDIUM:15;LAW=HARD:28;MEDIUM:15,,,True
+Racing Bulls,HAD,LAW,Australia,principal,,lluvia_o_mixta,LAW=INTERMEDIATE:24;MEDIUM:3,,,False
+Racing Bulls,HAD,LAW,Austria,principal,,sin_matriz_de_vueltas,HAD=HARD:39;MEDIUM:24;LAW=HARD:37;MEDIUM:27,,,True
+Racing Bulls,HAD,LAW,Azerbaiyán,principal,,sin_matriz_de_vueltas,HAD=HARD:21;MEDIUM:21;LAW=HARD:30;MEDIUM:11,,,True
+Racing Bulls,HAD,LAW,Baréin,principal,,sin_matriz_de_vueltas,HAD=HARD:24;MEDIUM:18;SOFT:3;LAW=HARD:15;MEDIUM:12;SOFT:22,,,True
+Racing Bulls,HAD,LAW,Bélgica,principal,,lluvia_o_mixta,HAD=HARD:22;INTERMEDIATE:6;MEDIUM:5;LAW=INTERMEDIATE:7;MEDIUM:31,,,True
+Racing Bulls,HAD,LAW,Canadá,principal,,sin_matriz_de_vueltas,HAD=HARD:47;MEDIUM:11;LAW=HARD:34;MEDIUM:9,,,True
+Racing Bulls,HAD,LAW,Catar,principal,,sin_matriz_de_vueltas,HAD=HARD:20;MEDIUM:26;LAW=HARD:24;MEDIUM:25,,,True
+Racing Bulls,HAD,LAW,China,principal,,ausente_en_matriz,HAD=HARD:19;MEDIUM:3;LAW=HARD:16;MEDIUM:3,,,False
+Racing Bulls,HAD,LAW,Ciudad de México,principal,,ausente_en_matriz,HAD=MEDIUM:30;SOFT:29,,,False
+Racing Bulls,HAD,LAW,Emilia-Romaña,principal,,sin_matriz_de_vueltas,HAD=HARD:23;MEDIUM:27;LAW=HARD:40;MEDIUM:8,,,True
+Racing Bulls,HAD,LAW,España,principal,,sin_matriz_de_vueltas,HAD=MEDIUM:27;SOFT:27;LAW=MEDIUM:24;SOFT:29,,,True
+Racing Bulls,HAD,LAW,Estados Unidos,principal,,sin_matriz_de_vueltas,HAD=HARD:21;SOFT:26;LAW=MEDIUM:25;SOFT:24,,,True
+Racing Bulls,HAD,LAW,Gran Bretaña,principal,,lluvia_o_mixta,HAD=INTERMEDIATE:1;MEDIUM:2,,,False
+Racing Bulls,HAD,LAW,Hungría,principal,,sin_matriz_de_vueltas,HAD=HARD:35;MEDIUM:31;LAW=HARD:29;MEDIUM:38,,,True
+Racing Bulls,HAD,LAW,Italia,principal,,sin_matriz_de_vueltas,HAD=HARD:29;MEDIUM:19;LAW=HARD:41;SOFT:7,,,True
+Racing Bulls,HAD,LAW,Japón,principal,,sin_matriz_de_vueltas,HAD=HARD:27;MEDIUM:23;LAW=MEDIUM:31;SOFT:19,,,True
+Racing Bulls,HAD,LAW,Las Vegas,principal,,sin_matriz_de_vueltas,HAD=MEDIUM:11;LAW=HARD:10,,,True
+Racing Bulls,HAD,LAW,Miami,principal,,ausente_en_matriz,LAW=MEDIUM:1;missing:3,,,False
+Racing Bulls,HAD,LAW,Mónaco,principal,,sin_matriz_de_vueltas,HAD=HARD:56;MEDIUM:5;SOFT:3;LAW=HARD:36;MEDIUM:22;SOFT:6,,,True
+Racing Bulls,HAD,LAW,Países Bajos,principal,,sin_matriz_de_vueltas,HAD=HARD:23;MEDIUM:21;SOFT:11;LAW=MEDIUM:21;SOFT:31,,,True
+Racing Bulls,HAD,LAW,Singapur,principal,,sin_matriz_de_vueltas,HAD=HARD:39;SOFT:17;LAW=MEDIUM:44;SOFT:12,,,True
+Racing Bulls,HAD,LAW,São Paulo,principal,,sin_matriz_de_vueltas,HAD=MEDIUM:50;SOFT:9;LAW=MEDIUM:51;SOFT:10,,,True
+Racing Bulls,HAD,TSU,Abu Dabi,segunda,,ausente_en_matriz,HAD=HARD:39;MEDIUM:11;TSU=HARD:28;MEDIUM:25,,,False
+Racing Bulls,HAD,TSU,Arabia Saudita,segunda,,ausente_en_matriz,HAD=HARD:28;MEDIUM:15,,,False
+Racing Bulls,HAD,TSU,Australia,segunda,,lluvia_o_mixta,TSU=INTERMEDIATE:31;MEDIUM:3,,,False
+Racing Bulls,HAD,TSU,Austria,segunda,,ausente_en_matriz,HAD=HARD:39;MEDIUM:24;TSU=HARD:10;MEDIUM:42;SOFT:7,,,False
+Racing Bulls,HAD,TSU,Azerbaiyán,segunda,,ausente_en_matriz,HAD=HARD:21;MEDIUM:21;TSU=HARD:29;MEDIUM:12,,,False
+Racing Bulls,HAD,TSU,Baréin,segunda,,ausente_en_matriz,HAD=HARD:24;MEDIUM:18;SOFT:3;TSU=MEDIUM:19;SOFT:28,,,False
+Racing Bulls,HAD,TSU,Bélgica,segunda,,lluvia_o_mixta,HAD=HARD:22;INTERMEDIATE:6;MEDIUM:5;TSU=INTERMEDIATE:8;MEDIUM:29,,,False
+Racing Bulls,HAD,TSU,Canadá,segunda,,ausente_en_matriz,HAD=HARD:47;MEDIUM:11;TSU=HARD:52;MEDIUM:7,,,False
+Racing Bulls,HAD,TSU,Catar,segunda,,ausente_en_matriz,HAD=HARD:20;MEDIUM:26;TSU=HARD:24;MEDIUM:24,,,False
+Racing Bulls,HAD,TSU,China,segunda,,sin_matriz_de_vueltas,HAD=HARD:19;MEDIUM:3;TSU=HARD:17;MEDIUM:7,,,True
+Racing Bulls,HAD,TSU,Ciudad de México,segunda,,ausente_en_matriz,HAD=MEDIUM:30;SOFT:29;TSU=MEDIUM:25;SOFT:30,,,False
+Racing Bulls,HAD,TSU,Emilia-Romaña,segunda,,ausente_en_matriz,HAD=HARD:23;MEDIUM:27;TSU=HARD:26;MEDIUM:24,,,False
+Racing Bulls,HAD,TSU,España,segunda,,ausente_en_matriz,HAD=MEDIUM:27;SOFT:27;TSU=MEDIUM:6;SOFT:46,,,False
+Racing Bulls,HAD,TSU,Estados Unidos,segunda,,ausente_en_matriz,HAD=HARD:21;SOFT:26;TSU=MEDIUM:24;SOFT:24,,,False
+Racing Bulls,HAD,TSU,Gran Bretaña,segunda,,lluvia_o_mixta,HAD=INTERMEDIATE:1;MEDIUM:2;TSU=INTERMEDIATE:20;MEDIUM:8,,,False
+Racing Bulls,HAD,TSU,Hungría,segunda,,ausente_en_matriz,HAD=HARD:35;MEDIUM:31;TSU=HARD:31;MEDIUM:18;SOFT:15,,,False
+Racing Bulls,HAD,TSU,Italia,segunda,,ausente_en_matriz,HAD=HARD:29;MEDIUM:19;TSU=HARD:31;MEDIUM:17,,,False
+Racing Bulls,HAD,TSU,Japón,segunda,,ausente_en_matriz,HAD=HARD:27;MEDIUM:23;TSU=HARD:28;MEDIUM:21,,,False
+Racing Bulls,HAD,TSU,Las Vegas,segunda,,ausente_en_matriz,HAD=MEDIUM:11;TSU=HARD:11;MEDIUM:4,,,False
+Racing Bulls,HAD,TSU,Miami,segunda,,ausente_en_matriz,,,,False
+Racing Bulls,HAD,TSU,Mónaco,segunda,,ausente_en_matriz,HAD=HARD:56;MEDIUM:5;SOFT:3;TSU=HARD:63;MEDIUM:2,,,False
+Racing Bulls,HAD,TSU,Países Bajos,segunda,,ausente_en_matriz,HAD=HARD:23;MEDIUM:21;SOFT:11;TSU=HARD:23;SOFT:28,,,False
+Racing Bulls,HAD,TSU,Singapur,segunda,,ausente_en_matriz,HAD=HARD:39;SOFT:17;TSU=HARD:46;SOFT:10,,,False
+Racing Bulls,HAD,TSU,São Paulo,segunda,,ausente_en_matriz,HAD=MEDIUM:50;SOFT:9;TSU=MEDIUM:59,,,False
+Red Bull Racing,TSU,VER,Abu Dabi,principal,,sin_matriz_de_vueltas,TSU=HARD:28;MEDIUM:25;VER=HARD:31;MEDIUM:20,,,True
+Red Bull Racing,TSU,VER,Arabia Saudita,principal,,ausente_en_matriz,VER=HARD:28;MEDIUM:17,,,False
+Red Bull Racing,TSU,VER,Australia,principal,,lluvia_o_mixta,TSU=INTERMEDIATE:31;MEDIUM:3;VER=INTERMEDIATE:31;MEDIUM:2,,,False
+Red Bull Racing,TSU,VER,Austria,principal,,ausente_en_matriz,TSU=HARD:10;MEDIUM:42;SOFT:7,,,False
+Red Bull Racing,TSU,VER,Azerbaiyán,principal,,sin_matriz_de_vueltas,TSU=HARD:29;MEDIUM:12;VER=HARD:32;MEDIUM:10,,,True
+Red Bull Racing,TSU,VER,Baréin,principal,,sin_matriz_de_vueltas,TSU=MEDIUM:19;SOFT:28;VER=HARD:14;MEDIUM:23;SOFT:8,,,True
+Red Bull Racing,TSU,VER,Bélgica,principal,,lluvia_o_mixta,TSU=INTERMEDIATE:8;MEDIUM:29;VER=INTERMEDIATE:7;MEDIUM:31,,,True
+Red Bull Racing,TSU,VER,Canadá,principal,,sin_matriz_de_vueltas,TSU=HARD:52;MEDIUM:7;VER=HARD:45;MEDIUM:10,,,True
+Red Bull Racing,TSU,VER,Catar,principal,,sin_matriz_de_vueltas,TSU=HARD:24;MEDIUM:24;VER=HARD:24;MEDIUM:26,,,True
+Red Bull Racing,TSU,VER,China,principal,,ausente_en_matriz,TSU=HARD:17;MEDIUM:7;VER=HARD:16;MEDIUM:4,,,False
+Red Bull Racing,TSU,VER,Ciudad de México,principal,,sin_matriz_de_vueltas,TSU=MEDIUM:25;SOFT:30;VER=MEDIUM:28;SOFT:25,,,True
+Red Bull Racing,TSU,VER,Emilia-Romaña,principal,,sin_matriz_de_vueltas,TSU=HARD:26;MEDIUM:24;VER=HARD:24;MEDIUM:27,,,True
+Red Bull Racing,TSU,VER,España,principal,,sin_matriz_de_vueltas,TSU=MEDIUM:6;SOFT:46;VER=HARD:5;MEDIUM:16;SOFT:31,,,True
+Red Bull Racing,TSU,VER,Estados Unidos,principal,,sin_matriz_de_vueltas,TSU=MEDIUM:24;SOFT:24;VER=MEDIUM:27;SOFT:21,,,True
+Red Bull Racing,TSU,VER,Gran Bretaña,principal,,lluvia_o_mixta,TSU=INTERMEDIATE:20;MEDIUM:8;VER=INTERMEDIATE:20;MEDIUM:8,,,True
+Red Bull Racing,TSU,VER,Hungría,principal,,sin_matriz_de_vueltas,TSU=HARD:31;MEDIUM:18;SOFT:15;VER=HARD:50;MEDIUM:15,,,True
+Red Bull Racing,TSU,VER,Italia,principal,,sin_matriz_de_vueltas,TSU=HARD:31;MEDIUM:17;VER=HARD:13;MEDIUM:35,,,True
+Red Bull Racing,TSU,VER,Japón,principal,,sin_matriz_de_vueltas,TSU=HARD:28;MEDIUM:21;VER=HARD:31;MEDIUM:19,,,True
+Red Bull Racing,TSU,VER,Las Vegas,principal,,ausente_en_matriz,TSU=HARD:11;MEDIUM:4,,,False
+Red Bull Racing,TSU,VER,Miami,principal,,ausente_en_matriz,,,,False
+Red Bull Racing,TSU,VER,Mónaco,principal,,sin_matriz_de_vueltas,TSU=HARD:63;MEDIUM:2;VER=HARD:19;MEDIUM:45,,,True
+Red Bull Racing,TSU,VER,Países Bajos,principal,,sin_matriz_de_vueltas,TSU=HARD:23;SOFT:28;VER=MEDIUM:23;SOFT:32,,,True
+Red Bull Racing,TSU,VER,Singapur,principal,,sin_matriz_de_vueltas,TSU=HARD:46;SOFT:10;VER=HARD:39;SOFT:16,,,True
+Red Bull Racing,TSU,VER,São Paulo,principal,,sin_matriz_de_vueltas,TSU=MEDIUM:59;VER=MEDIUM:43;SOFT:16,,,True
+Red Bull Racing,LAW,VER,Abu Dabi,segunda,,ausente_en_matriz,LAW=HARD:35;MEDIUM:16;VER=HARD:31;MEDIUM:20,,,False
+Red Bull Racing,LAW,VER,Arabia Saudita,segunda,,ausente_en_matriz,LAW=HARD:28;MEDIUM:15;VER=HARD:28;MEDIUM:17,,,False
+Red Bull Racing,LAW,VER,Australia,segunda,,lluvia_o_mixta,LAW=INTERMEDIATE:24;MEDIUM:3;VER=INTERMEDIATE:31;MEDIUM:2,,,True
+Red Bull Racing,LAW,VER,Austria,segunda,,ausente_en_matriz,LAW=HARD:37;MEDIUM:27,,,False
+Red Bull Racing,LAW,VER,Azerbaiyán,segunda,,ausente_en_matriz,LAW=HARD:30;MEDIUM:11;VER=HARD:32;MEDIUM:10,,,False
+Red Bull Racing,LAW,VER,Baréin,segunda,,ausente_en_matriz,LAW=HARD:15;MEDIUM:12;SOFT:22;VER=HARD:14;MEDIUM:23;SOFT:8,,,False
+Red Bull Racing,LAW,VER,Bélgica,segunda,,lluvia_o_mixta,LAW=INTERMEDIATE:7;MEDIUM:31;VER=INTERMEDIATE:7;MEDIUM:31,,,False
+Red Bull Racing,LAW,VER,Canadá,segunda,,ausente_en_matriz,LAW=HARD:34;MEDIUM:9;VER=HARD:45;MEDIUM:10,,,False
+Red Bull Racing,LAW,VER,Catar,segunda,,ausente_en_matriz,LAW=HARD:24;MEDIUM:25;VER=HARD:24;MEDIUM:26,,,False
+Red Bull Racing,LAW,VER,China,segunda,,sin_matriz_de_vueltas,LAW=HARD:16;MEDIUM:3;VER=HARD:16;MEDIUM:4,,,True
+Red Bull Racing,LAW,VER,Ciudad de México,segunda,,ausente_en_matriz,VER=MEDIUM:28;SOFT:25,,,False
+Red Bull Racing,LAW,VER,Emilia-Romaña,segunda,,ausente_en_matriz,LAW=HARD:40;MEDIUM:8;VER=HARD:24;MEDIUM:27,,,False
+Red Bull Racing,LAW,VER,España,segunda,,ausente_en_matriz,LAW=MEDIUM:24;SOFT:29;VER=HARD:5;MEDIUM:16;SOFT:31,,,False
+Red Bull Racing,LAW,VER,Estados Unidos,segunda,,ausente_en_matriz,LAW=MEDIUM:25;SOFT:24;VER=MEDIUM:27;SOFT:21,,,False
+Red Bull Racing,LAW,VER,Gran Bretaña,segunda,,lluvia_o_mixta,VER=INTERMEDIATE:20;MEDIUM:8,,,False
+Red Bull Racing,LAW,VER,Hungría,segunda,,ausente_en_matriz,LAW=HARD:29;MEDIUM:38;VER=HARD:50;MEDIUM:15,,,False
+Red Bull Racing,LAW,VER,Italia,segunda,,ausente_en_matriz,LAW=HARD:41;SOFT:7;VER=HARD:13;MEDIUM:35,,,False
+Red Bull Racing,LAW,VER,Japón,segunda,,ausente_en_matriz,LAW=MEDIUM:31;SOFT:19;VER=HARD:31;MEDIUM:19,,,False
+Red Bull Racing,LAW,VER,Las Vegas,segunda,,ausente_en_matriz,LAW=HARD:10,,,False
+Red Bull Racing,LAW,VER,Miami,segunda,,ausente_en_matriz,LAW=MEDIUM:1;missing:3,,,False
+Red Bull Racing,LAW,VER,Mónaco,segunda,,ausente_en_matriz,LAW=HARD:36;MEDIUM:22;SOFT:6;VER=HARD:19;MEDIUM:45,,,False
+Red Bull Racing,LAW,VER,Países Bajos,segunda,,ausente_en_matriz,LAW=MEDIUM:21;SOFT:31;VER=MEDIUM:23;SOFT:32,,,False
+Red Bull Racing,LAW,VER,Singapur,segunda,,ausente_en_matriz,LAW=MEDIUM:44;SOFT:12;VER=HARD:39;SOFT:16,,,False
+Red Bull Racing,LAW,VER,São Paulo,segunda,,ausente_en_matriz,LAW=MEDIUM:51;SOFT:10;VER=MEDIUM:43;SOFT:16,,,False
+Williams,ALB,SAI,Abu Dabi,principal,,sin_matriz_de_vueltas,ALB=HARD:21;MEDIUM:23;SOFT:6;SAI=HARD:39;MEDIUM:15,,,True
+Williams,ALB,SAI,Arabia Saudita,principal,,sin_matriz_de_vueltas,ALB=HARD:27;MEDIUM:17;SAI=HARD:28;MEDIUM:17,,,True
+Williams,ALB,SAI,Australia,principal,,lluvia_o_mixta,ALB=INTERMEDIATE:32;MEDIUM:2,,,False
+Williams,ALB,SAI,Austria,principal,,ausente_en_matriz,ALB=MEDIUM:9,,,False
+Williams,ALB,SAI,Azerbaiyán,principal,,sin_matriz_de_vueltas,ALB=HARD:33;MEDIUM:9;SAI=HARD:23;MEDIUM:18,,,True
+Williams,ALB,SAI,Baréin,principal,,sin_matriz_de_vueltas,ALB=HARD:14;MEDIUM:22;SOFT:14;SAI=HARD:7;MEDIUM:16;SOFT:12,,,True
+Williams,ALB,SAI,Bélgica,principal,,lluvia_o_mixta,ALB=INTERMEDIATE:7;MEDIUM:30;SAI=HARD:17;INTERMEDIATE:5;MEDIUM:12,,,True
+Williams,ALB,SAI,Canadá,principal,,sin_matriz_de_vueltas,ALB=HARD:22;MEDIUM:21;SAI=HARD:51;MEDIUM:6,,,True
+Williams,ALB,SAI,Catar,principal,,sin_matriz_de_vueltas,ALB=HARD:5;MEDIUM:42;SAI=HARD:24;MEDIUM:26,,,True
+Williams,ALB,SAI,China,principal,,sin_matriz_de_vueltas,ALB=HARD:13;MEDIUM:7;SAI=HARD:21;MEDIUM:7,,,True
+Williams,ALB,SAI,Ciudad de México,principal,,sin_matriz_de_vueltas,ALB=HARD:37;SOFT:25;SAI=MEDIUM:10;SOFT:3,,,True
+Williams,ALB,SAI,Emilia-Romaña,principal,,sin_matriz_de_vueltas,ALB=HARD:22;MEDIUM:27;SAI=HARD:39;MEDIUM:9,,,True
+Williams,ALB,SAI,España,principal,,sin_matriz_de_vueltas,ALB=SOFT:21;SAI=MEDIUM:18;SOFT:36,,,True
+Williams,ALB,SAI,Estados Unidos,principal,,sin_matriz_de_vueltas,ALB=HARD:4;MEDIUM:24;SOFT:19;SAI=MEDIUM:4,,,True
+Williams,ALB,SAI,Gran Bretaña,principal,,lluvia_o_mixta,ALB=INTERMEDIATE:22;MEDIUM:9;SAI=INTERMEDIATE:20;MEDIUM:8,,,True
+Williams,ALB,SAI,Hungría,principal,,sin_matriz_de_vueltas,ALB=HARD:30;MEDIUM:21;SOFT:12;SAI=HARD:34;MEDIUM:16;SOFT:13,,,True
+Williams,ALB,SAI,Italia,principal,,sin_matriz_de_vueltas,ALB=HARD:27;MEDIUM:11;SAI=HARD:21;MEDIUM:26,,,True
+Williams,ALB,SAI,Japón,principal,,sin_matriz_de_vueltas,ALB=HARD:28;MEDIUM:22;SAI=MEDIUM:29;SOFT:19,,,True
+Williams,ALB,SAI,Las Vegas,principal,,sin_matriz_de_vueltas,ALB=HARD:25;SAI=HARD:27;MEDIUM:16,,,True
+Williams,ALB,SAI,Miami,principal,,ausente_en_matriz,,,,False
+Williams,ALB,SAI,Mónaco,principal,,sin_matriz_de_vueltas,ALB=HARD:35;MEDIUM:28;SAI=HARD:38;MEDIUM:25,,,True
+Williams,ALB,SAI,Países Bajos,principal,,sin_matriz_de_vueltas,ALB=HARD:23;MEDIUM:21;SOFT:11;SAI=MEDIUM:21;SOFT:29,,,True
+Williams,ALB,SAI,Singapur,principal,,sin_matriz_de_vueltas,ALB=MEDIUM:39;SOFT:16;SAI=MEDIUM:45;SOFT:10,,,True
+Williams,ALB,SAI,São Paulo,principal,,sin_matriz_de_vueltas,ALB=MEDIUM:40;SOFT:18;SAI=MEDIUM:51;SOFT:8,,,True

@@ -1,0 +1,23 @@
+{
+  "n": 1275,
+  "n_dropna": 0,
+  "columnas": [
+    "fast__apex_speed_rel",
+    "medium__apex_speed_rel",
+    "slow__apex_speed_rel",
+    "medium__brake_point_rel",
+    "slow__brake_point_rel",
+    "fast__coast_frac",
+    "medium__coast_frac",
+    "slow__coast_frac",
+    "fast__full_throttle_frac",
+    "medium__full_throttle_frac",
+    "slow__full_throttle_frac",
+    "medium__throttle_attack",
+    "slow__throttle_attack",
+    "fast__trail_brake_frac",
+    "medium__trail_brake_frac",
+    "slow__trail_brake_frac"
+  ],
+  "zone_source": "speed_threshold_fallback"
+}

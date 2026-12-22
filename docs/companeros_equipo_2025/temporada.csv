@@ -1,0 +1,14 @@
+team,driver_a,driver_b,rank,efecto,IC95_boot,q_FDR,q_BY,consistencia_signo,motivo
+Alpine,COL,GAS,1,,,,,,sin_matriz_de_vueltas
+Alpine,DOO,GAS,2,,,,,,sin_matriz_de_vueltas
+Aston Martin,ALO,STR,1,,,,,,sin_matriz_de_vueltas
+Ferrari,HAM,LEC,1,,,,,,sin_matriz_de_vueltas
+Haas F1 Team,BEA,OCO,1,,,,,,sin_matriz_de_vueltas
+Kick Sauber,BOR,HUL,1,,,,,,sin_matriz_de_vueltas
+McLaren,NOR,PIA,1,,,,,,sin_matriz_de_vueltas
+Mercedes,ANT,RUS,1,,,,,,sin_matriz_de_vueltas
+Racing Bulls,HAD,LAW,1,,,,,,sin_matriz_de_vueltas
+Racing Bulls,HAD,TSU,2,,,,,,sin_matriz_de_vueltas
+Red Bull Racing,TSU,VER,1,,,,,,sin_matriz_de_vueltas
+Red Bull Racing,LAW,VER,2,,,,,,sin_matriz_de_vueltas
+Williams,ALB,SAI,1,,,,,,sin_matriz_de_vueltas

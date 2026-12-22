@@ -29,6 +29,26 @@ def _as_laps(source: Any):
     return source
 
 
+def _coerce_deleted_flag(laps):
+    """Make ``Deleted`` a real boolean before ``pick_not_deleted``.
+
+    FastF1 inverts the column with ``~``. A missing flag (None, when race
+    control was not loaded) is not a deleted lap, and ``~ None`` raises.
+    Confirmed deletions stay excluded.
+    """
+    columns = getattr(laps, "columns", [])
+    if "Deleted" not in columns:
+        return laps
+    deleted = laps["Deleted"]
+    if not deleted.isna().any() and pd.api.types.is_bool_dtype(deleted):
+        return laps
+    cleaned = deleted.map(lambda value: bool(value) if value is True or value is False or value == 1 else False)
+    if hasattr(laps, "copy"):
+        laps = laps.copy()
+    laps["Deleted"] = cleaned.astype(bool)
+    return laps
+
+
 def _require_pick(laps, method: str, *args, **kwargs):
     """Call a canonical pick_* method or fail closed (no silent skip)."""
     fn = getattr(laps, method, None)
@@ -73,6 +93,7 @@ def filter_canonical_laps(
         laps = _require_pick(laps, "pick_wo_box")
 
     if exclude_deleted:
+        laps = _coerce_deleted_flag(laps)
         laps = _require_pick(laps, "pick_not_deleted")
 
     if green_only:

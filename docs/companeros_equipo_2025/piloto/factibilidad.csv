@@ -1,0 +1,61 @@
+team,driver_a,driver_b,race,tipologia,n_A,n_A_lider,n_B_0,n_B_100,n_B_200
+Alpine,COL,GAS,Italia,slow,0,0,0,0,0
+Alpine,COL,GAS,Italia,medium,0,0,0,0,0
+Alpine,COL,GAS,Italia,fast,0,0,0,0,0
+Alpine,COL,GAS,Hungría,slow,0,0,0,0,0
+Alpine,COL,GAS,Hungría,medium,0,0,0,0,0
+Alpine,COL,GAS,Hungría,fast,0,0,0,0,0
+Aston Martin,ALO,STR,Italia,slow,0,0,0,0,0
+Aston Martin,ALO,STR,Italia,medium,0,0,0,0,0
+Aston Martin,ALO,STR,Italia,fast,0,0,0,0,0
+Aston Martin,ALO,STR,Hungría,slow,5,5,30,30,30
+Aston Martin,ALO,STR,Hungría,medium,5,5,48,46,42
+Aston Martin,ALO,STR,Hungría,fast,5,5,46,46,46
+Ferrari,HAM,LEC,Italia,slow,12,12,13,13,13
+Ferrari,HAM,LEC,Italia,medium,12,12,26,26,26
+Ferrari,HAM,LEC,Italia,fast,12,12,31,31,31
+Ferrari,HAM,LEC,Hungría,slow,0,0,0,0,0
+Ferrari,HAM,LEC,Hungría,medium,0,0,0,0,0
+Ferrari,HAM,LEC,Hungría,fast,0,0,0,0,0
+Haas F1 Team,BEA,OCO,Italia,slow,0,0,0,0,0
+Haas F1 Team,BEA,OCO,Italia,medium,0,0,0,0,0
+Haas F1 Team,BEA,OCO,Italia,fast,0,0,0,0,0
+Haas F1 Team,BEA,OCO,Hungría,slow,0,0,0,0,0
+Haas F1 Team,BEA,OCO,Hungría,medium,0,0,0,0,0
+Haas F1 Team,BEA,OCO,Hungría,fast,0,0,0,0,0
+Kick Sauber,BOR,HUL,Italia,slow,0,0,0,0,0
+Kick Sauber,BOR,HUL,Italia,medium,0,0,0,0,0
+Kick Sauber,BOR,HUL,Italia,fast,0,0,0,0,0
+Kick Sauber,BOR,HUL,Hungría,slow,4,4,7,7,7
+Kick Sauber,BOR,HUL,Hungría,medium,4,4,13,10,10
+Kick Sauber,BOR,HUL,Hungría,fast,4,4,10,10,10
+McLaren,NOR,PIA,Italia,slow,27,34,35,35,35
+McLaren,NOR,PIA,Italia,medium,27,34,40,40,40
+McLaren,NOR,PIA,Italia,fast,27,34,40,40,40
+McLaren,NOR,PIA,Hungría,slow,0,0,2,2,2
+McLaren,NOR,PIA,Hungría,medium,0,0,6,2,2
+McLaren,NOR,PIA,Hungría,fast,0,0,3,3,2
+Mercedes,ANT,RUS,Italia,slow,4,4,9,9,9
+Mercedes,ANT,RUS,Italia,medium,4,4,22,22,22
+Mercedes,ANT,RUS,Italia,fast,4,4,26,25,25
+Mercedes,ANT,RUS,Hungría,slow,0,0,2,2,2
+Mercedes,ANT,RUS,Hungría,medium,0,0,8,6,3
+Mercedes,ANT,RUS,Hungría,fast,0,0,4,3,3
+Racing Bulls,HAD,LAW,Italia,slow,0,0,0,0,0
+Racing Bulls,HAD,LAW,Italia,medium,0,0,0,0,0
+Racing Bulls,HAD,LAW,Italia,fast,0,0,0,0,0
+Racing Bulls,HAD,LAW,Hungría,slow,0,0,1,1,1
+Racing Bulls,HAD,LAW,Hungría,medium,0,0,2,2,2
+Racing Bulls,HAD,LAW,Hungría,fast,0,0,2,2,2
+Red Bull Racing,TSU,VER,Italia,slow,0,0,0,0,0
+Red Bull Racing,TSU,VER,Italia,medium,0,0,0,0,0
+Red Bull Racing,TSU,VER,Italia,fast,0,0,1,1,1
+Red Bull Racing,TSU,VER,Hungría,slow,0,0,0,0,0
+Red Bull Racing,TSU,VER,Hungría,medium,0,0,6,2,2
+Red Bull Racing,TSU,VER,Hungría,fast,0,0,3,2,2
+Williams,ALB,SAI,Italia,slow,0,0,0,0,0
+Williams,ALB,SAI,Italia,medium,0,0,0,0,0
+Williams,ALB,SAI,Italia,fast,0,0,0,0,0
+Williams,ALB,SAI,Hungría,slow,0,0,0,0,0
+Williams,ALB,SAI,Hungría,medium,0,0,0,0,0
+Williams,ALB,SAI,Hungría,fast,0,0,0,0,0
