@@ -45,6 +45,7 @@ PyJWT==2.11.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 pytz==2025.2
+PyYAML==6.0.5
 pyzmq==27.1.0
 RapidFuzz==3.14.3
 requests==2.32.5
