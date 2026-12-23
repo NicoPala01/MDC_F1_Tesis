@@ -30,7 +30,7 @@ Dentro de cada carrera, el p por bloques es menor que 0,05 en 14 de las 15 celda
 
 Escritos después de ver el resultado (`robustez_exploratoria.csv`). No deciden.
 
-- Sin ninguna familia de métricas la media queda entre 0,685 y 0,748. Sin una dupla cualquiera, no baja de 0,707.
+- Al sacar de a una familia de métricas, la media queda entre 0,685 y 0,748. Al sacar de a una dupla, no baja de 0,707.
 - La familia que más traslada por sí sola es el coast (0,721). El acelerador solo casi no traslada (0,552).
 
 ## Límites
