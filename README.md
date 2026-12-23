@@ -115,6 +115,7 @@ Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, norma
 - `docs/huella_companeros_2025/temporada.md`: la misma prueba en las carreras secas de 2025. AUC medio 0,737 en circuitos no vistos, 10 de 10 duplas.
 - `docs/huella_companeros_2025/factores.md`: de dónde sale esa diferencia. El coast es lo que más pesa.
 - `docs/huella_companeros_2025/ejemplos.md`: cuatro duplas, metro a metro en una curva.
+- `docs/perfiles_pilotos_2025/README.md`: un perfil por piloto con toda la temporada. No aparecen grupos de pilotos; el mejor reparto sigue a los equipos.
 - `docs/clustering_corregido_2025/README.md`: las 24 carreras con el pipeline corregido (curvas reales, centrado por curva). Sigue sin haber estilos discretos.
 - `docs/huella_companeros_2025/revision.md`: revisión del código y del análisis, con las fallas por gravedad. `decisiones.md` guarda los criterios y los caminos descartados.
 

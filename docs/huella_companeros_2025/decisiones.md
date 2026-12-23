@@ -44,3 +44,7 @@ No se cambia el umbral de coast ni la ventana de frenada: su efecto fue nulo o c
 - La conclusión «no hay estilos discretos» cambia solo si alguna carrera supera los tres nulos **y** tiene consenso en la grilla. Es la regla doble ya declarada.
 - «Los compañeros se parecen más que el azar» se cuenta como antes, en número de carreras. En `original` y `corregida` se informa el número; no hay umbral nuevo.
 - Los informes publicados no se reescriben. Llevan una nota con el enlace a esta corrida.
+
+## Agrupar pilotos y no vueltas
+
+Los agrupamientos anteriores eran de vueltas, carrera por carrera. Nico pidió probar si los pilotos se agrupan en perfiles con toda la temporada. Reglas y resultado en [`perfiles_pilotos_2025`](../perfiles_pilotos_2025/README.md): no aparecen grupos, con poca potencia por ser 20 pilotos.

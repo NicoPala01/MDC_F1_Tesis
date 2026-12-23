@@ -1,0 +1,168 @@
+{
+  "pilotos": 20,
+  "metricas": 16,
+  "carreras": 21,
+  "A_estructura": {
+    "silueta": 0.18111159248976957,
+    "k": 3,
+    "permutacion": {
+      "p95": 0.15334624262100366,
+      "p": 0.014099783080260303,
+      "supera": true,
+      "sin_k": 79
+    },
+    "gaussiano": {
+      "p95": 0.2874154044738375,
+      "p": 0.9202825428859738,
+      "supera": false,
+      "sin_k": 10
+    },
+    "copula": {
+      "p95": 0.29936121310549774,
+      "p": 0.8165983606557377,
+      "supera": false,
+      "sin_k": 25
+    },
+    "supera_los_tres": false
+  },
+  "B_estabilidad": {
+    "ari_mediano": 0.26786587000047296,
+    "referencia_mediana": 0.384981306870992,
+    "p95": 0.6668621483602735,
+    "p": 0.835820895522388,
+    "supera": false,
+    "sin_k": 0,
+    "cumple": false
+  },
+  "hay_grupos": false,
+  "C_companeros": {
+    "equipos_juntos": 0.9,
+    "azar": 0.34248,
+    "p": 9.999000099990002e-05
+  },
+  "D_sin_auto": {
+    "silueta": 0.13479736208427623,
+    "k": 2,
+    "p95": 0.3054628082605909,
+    "p": 0.999000999000999,
+    "supera": false,
+    "sin_k": 0
+  },
+  "sensibilidad": {
+    "ward": {
+      "silueta": 0.18593054975531334,
+      "k": 3,
+      "permutacion": {
+        "p95": 0.16334621463381888,
+        "p": 0.0199203187250996,
+        "supera": true,
+        "sin_k": 50
+      },
+      "gaussiano": {
+        "p95": 0.29158158208337986,
+        "p": 0.8146853146853147,
+        "supera": false,
+        "sin_k": 15
+      },
+      "copula": {
+        "p95": 0.3029578787354833,
+        "p": 0.7259786476868327,
+        "supera": false,
+        "sin_k": 20
+      },
+      "supera_los_tres": false
+    },
+    "componentes": {
+      "silueta": 0.25182257454170226,
+      "k": 3,
+      "permutacion": {
+        "p95": 0.19416994553682293,
+        "p": 0.0034482758620689655,
+        "supera": true,
+        "sin_k": 11
+      },
+      "gaussiano": {
+        "p95": 0.35711657826769677,
+        "p": 0.8047138047138047,
+        "supera": false,
+        "sin_k": 4
+      },
+      "copula": {
+        "p95": 0.3638743286898084,
+        "p": 0.6484641638225256,
+        "supera": false,
+        "sin_k": 8
+      },
+      "supera_los_tres": false
+    },
+    "sin_velocidad_de_apice": {
+      "silueta": 0.22066406514705794,
+      "k": 2,
+      "permutacion": {
+        "p95": 0.19806607459898443,
+        "p": 0.011363636363636364,
+        "supera": true,
+        "sin_k": 37
+      },
+      "gaussiano": {
+        "p95": 0.32040606725065973,
+        "p": 0.7866666666666666,
+        "supera": false,
+        "sin_k": 1
+      },
+      "copula": {
+        "p95": 0.33734273463820946,
+        "p": 0.711340206185567,
+        "supera": false,
+        "sin_k": 10
+      },
+      "supera_los_tres": false
+    },
+    "24_carreras": {
+      "silueta": 0.2607694269014729,
+      "k": 2,
+      "permutacion": {
+        "p95": 0.15738465678694236,
+        "p": 0.0037174721189591076,
+        "supera": true,
+        "sin_k": 32
+      },
+      "gaussiano": {
+        "p95": 0.28637410950512693,
+        "p": 0.16554054054054054,
+        "supera": false,
+        "sin_k": 5
+      },
+      "copula": {
+        "p95": 0.3025258563862869,
+        "p": 0.15878378378378377,
+        "supera": false,
+        "sin_k": 5
+      },
+      "supera_los_tres": false
+    },
+    "matriz_original": {
+      "silueta": 0.1797594403878985,
+      "k": 2,
+      "permutacion": {
+        "p95": 0.1593109920576493,
+        "p": 0.02564102564102564,
+        "supera": true,
+        "sin_k": 28
+      },
+      "gaussiano": {
+        "p95": 0.2979785204172818,
+        "p": 0.9292929292929293,
+        "supera": false,
+        "sin_k": 4
+      },
+      "copula": {
+        "p95": 0.291198857523532,
+        "p": 0.782608695652174,
+        "supera": false,
+        "sin_k": 2
+      },
+      "supera_los_tres": false
+    }
+  }
+}

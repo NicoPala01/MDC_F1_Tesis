@@ -1,0 +1,17 @@
+metrica,icc_equipo,p,p_holm
+fast__apex_speed_rel,0.5686,0.0354,0.4602
+medium__apex_speed_rel,0.506,0.0526,0.5447
+slow__apex_speed_rel,0.5209,0.0461,0.5447
+medium__brake_point_rel,-0.3399,0.8883,1.0
+slow__brake_point_rel,-0.0378,0.5426,1.0
+fast__coast_frac,0.6689,0.0019,0.0304
+medium__coast_frac,0.6003,0.0127,0.1778
+slow__coast_frac,0.7789,0.004,0.06
+fast__full_throttle_frac,-0.0513,0.5723,1.0
+medium__full_throttle_frac,-0.0514,0.5518,1.0
+slow__full_throttle_frac,0.2379,0.1904,0.9519
+medium__throttle_attack,0.4737,0.0577,0.5447
+slow__throttle_attack,0.4101,0.0804,0.6431
+fast__trail_brake_frac,0.3925,0.098,0.6859
+medium__trail_brake_frac,0.3677,0.135,0.8099
+slow__trail_brake_frac,0.5168,0.0454,0.5447
