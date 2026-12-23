@@ -46,3 +46,7 @@ Ward en vez de K-means; componentes principales hasta el 80 % de la varianza; si
 ## Si no hay grupos
 
 Se muestra igual el mejor reparto y el parecido entre pilotos, marcados como descriptivos, y se dice qué separación queda descartada según la potencia.
+
+## Agregado antes de ver resultados
+
+La primera corrida se cortó por un error, sin mostrar ningún número. Algunas métricas se miden en pocas carreras (el trail braking en rápidas, en 7), y al partir la temporada una mitad puede quedar sin ellas. En cada partición de B, una métrica que le falta a algún piloto en una mitad sale de las dos. Así entran siempre los 20 pilotos. La referencia usa la misma regla.
