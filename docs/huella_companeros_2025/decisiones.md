@@ -24,3 +24,23 @@ Las figuras mostraron dos fallas de medición. Se fijan estas correcciones antes
 5. **Curvas reales.** En algunas zonas el auto acelera en toda la ventana (Singapur T4), y la «velocidad de ápice» es la del borde. Una zona se conserva si, en la mediana de todo el campo, el mínimo de velocidad cae entre el 5 % y el 95 % del largo y la caída desde la entrada es de 10 km/h o más.
 6. **Frenada completa.** Si el freno ya está pisado al empezar la ventana, el punto de frenada queda recortado. Se busca el inicio real hacia atrás, mientras el freno siga pisado.
 7. **Todo corregido.** Las correcciones 1, 2, 4, 5 y 6 juntas. Es la matriz que habría que usar si las fallas importan.
+
+## Corregir el pipeline y volver a correr el clustering (fijado antes de correrlo)
+
+La revisión encontró tres fallas que también entran al clustering. Se corrigen con opciones en `config/pipeline_config.yaml`, y quedan activadas:
+
+- `corner_centering: corner`: se resta la mediana de cada curva, no la del tipo de curva.
+- `real_corners_only: true`: una zona cuenta si, en la mediana del campo, el mínimo de velocidad cae entre el 5 % y el 95 % del largo y la caída es de 10 km/h o más.
+- `min_column_coverage: 0.95`: si una columna falta en más del 5 % de las vueltas, sale la columna y no las vueltas. Es el mismo 0,95 que el proyecto ya usaba en `zone_brake_min_coverage`.
+
+No se cambia el umbral de coast ni la ventana de frenada: su efecto fue nulo o chico.
+
+**Qué se corre.** Las 24 carreras, con la telemetría del archivo público, y dos matrices por carrera: `original` (las tres opciones apagadas) y `corregida`. Así la comparación no mezcla la corrección con el cambio de fuente respecto de lo publicado.
+
+**Con qué reglas.** Las que ya estaban en `docs/decision_metodologica_2025.md`, sin tocar semillas ni réplicas: K-means con los tres nulos, GMM por BIC con dos nulos, grilla de nueve modelos con consenso de al menos la mitad, y perfil continuo con la distancia entre compañeros. El GMM y la grilla se corren solo en la corregida; su referencia es lo publicado.
+
+**Cómo se lee.**
+
+- La conclusión «no hay estilos discretos» cambia solo si alguna carrera supera los tres nulos **y** tiene consenso en la grilla. Es la regla doble ya declarada.
+- «Los compañeros se parecen más que el azar» se cuenta como antes, en número de carreras. En `original` y `corregida` se informa el número; no hay umbral nuevo.
+- Los informes publicados no se reescriben. Llevan una nota con el enlace a esta corrida.
