@@ -17,7 +17,7 @@ Deciden 19 carreras; Miami no aporta ninguna dupla con 15 vueltas por piloto. It
 
 ## Por dupla
 
-El p rompe la repetición entre carreras y conserva la diferencia dentro de cada una. Es descriptivo; 0,005 es el mínimo con 200 intercambios. Los rasgos son del primer piloto respecto del segundo, con al menos 0,3 IQR y el mismo signo en al menos 70 % de las carreras.
+El p rompe la repetición entre carreras y conserva la diferencia dentro de cada una. Es descriptivo; 0,005 es el mínimo con 200 intercambios. Con 2000 y corrección de Holm, 9 de 10 duplas quedan por debajo de 0,05 y ANT–RUS no ([`revision.md`](revision.md)). Los rasgos son del primer piloto respecto del segundo, con al menos 0,3 IQR y el mismo signo en al menos 70 % de las carreras.
 
 | dupla | carreras | AUC | p | sobre 0,5 | rasgos que se repiten |
 | --- | ---: | ---: | ---: | ---: | --- |

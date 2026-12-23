@@ -1,5 +1,7 @@
 # Decisión metodológica 2025
 
+> **Nota.** Este informe usa la matriz anterior a la revisión del pipeline (`corner_centering: typology`, `real_corners_only: false`, `min_column_coverage: 0`). La corrida con la matriz corregida está en [`clustering_corregido_2025`](clustering_corregido_2025/README.md): la conclusión no cambia.
+
 Esta nota lee corridas ya escritas. No reejecuta el pipeline, no agrega un estadístico y no cambia los defaults. El K-means de `config/pipeline_config.yaml` sigue siendo el camino por defecto.
 
 Los números salen de `docs/temporada_2025.md`, `docs/perfil_continuo_2025.md`, `docs/gmm_2025.md` y `docs/modelos_clustering_2025.md`, y de los informes de Monza del mismo ciclo: `docs/separacion_nulo_monza_2025.md`, `docs/vector_por_zona_monza_2025.md`, `docs/compuesto_monza_2025.md` y `docs/metricas_telemetria.md`. Cada cifra de abajo está en el archivo que la acompaña.

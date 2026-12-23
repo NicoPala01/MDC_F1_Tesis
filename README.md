@@ -64,7 +64,7 @@ Tests (sintéticos, sin red): `python -m pytest -v`.
 
 `docs/temporada_2025.md` es la corrida `python scripts/run_pipeline.py --season 2025` con esa misma configuración: 18 de 24 carreras entran, y la tendencia modal de los 20 pilotos que llegan a 8 carreras es «No dominant trait».
 
-`docs/decision_metodologica_2025.md` junta esa corrida con el perfil continuo, el GMM y la grilla de modelos, y propone la lectura de la tesis. La propuesta queda pendiente de aprobación. No cambia los defaults.
+`docs/decision_metodologica_2025.md` junta esa corrida con el perfil continuo, el GMM y la grilla de modelos, y propone la lectura de la tesis. La propuesta queda pendiente de aprobación. Después, la revisión sí cambió los defaults de la matriz por vuelta: `corner_centering`, `real_corners_only` y `min_column_coverage`.
 
 `docs/proceso_completo.md` describe el proceso de punta a punta como está en el código, con archivo y función en cada paso, y marca dónde el código se aparta de este README.
 
@@ -115,6 +115,7 @@ Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, norma
 - `docs/huella_companeros_2025/temporada.md`: la misma prueba en las carreras secas de 2025. AUC medio 0,737 en circuitos no vistos, 10 de 10 duplas.
 - `docs/huella_companeros_2025/factores.md`: de dónde sale esa diferencia. El coast es lo que más pesa.
 - `docs/huella_companeros_2025/ejemplos.md`: cuatro duplas, metro a metro en una curva.
+- `docs/clustering_corregido_2025/README.md`: las 24 carreras con el pipeline corregido (curvas reales, centrado por curva). Sigue sin haber estilos discretos.
 - `docs/huella_companeros_2025/revision.md`: revisión del código y del análisis, con las fallas por gravedad. `decisiones.md` guarda los criterios y los caminos descartados.
 
 ## Notebooks

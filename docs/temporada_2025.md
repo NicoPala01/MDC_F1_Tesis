@@ -1,5 +1,7 @@
 # Temporada 2025 con la configuración por defecto
 
+> **Nota.** Este informe usa la matriz anterior a la revisión del pipeline (`corner_centering: typology`, `real_corners_only: false`, `min_column_coverage: 0`). La corrida con la matriz corregida está en [`clustering_corregido_2025`](clustering_corregido_2025/README.md): la conclusión no cambia.
+
 Comando: `python scripts/run_pipeline.py --season 2025`.
 
 Arrancó el 2026-10-14 a las 18:31:20 UTC y terminó a las 19:01:27 UTC (30 min 7 s), con código de salida 0. El cache de FastF1 tenía solo el Italian Grand Prix; las otras 23 carreras se bajaron en esa corrida. FastF1 3.8.3. No se cambió K-means, RobustScaler, PCA automático, la regla de k ni las columnas del vector.

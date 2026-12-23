@@ -1,5 +1,7 @@
 # Clasificación de pilotos 2025 con las ZOI por circuito
 
+> **Nota.** Este informe usa la matriz anterior a la revisión del pipeline (`corner_centering: typology`, `real_corners_only: false`, `min_column_coverage: 0`). La corrida con la matriz corregida está en [`clustering_corregido_2025`](clustering_corregido_2025/README.md): la conclusión no cambia.
+
 Misma rama `feat/zoi-por-circuito`. No se cambió el vector, el RobustScaler, el PCA automático, la regla de k, el K-means ni los defaults. La matriz de temporada saca `fast__brake_point_rel` antes del `dropna`, que es `season.exclude_columns`. La carrera suelta de Monza la conserva.
 
 La telemetría oficial de FastF1 no carga en este entorno: `livetiming.formula1.com` responde 401 y el mirror `livetiming-mirror.fastf1.dev` responde 404. Cada vuelta entra por el canal `car_data` de OpenF1, metido en una `Session` de FastF1, y la distancia sale de `Lap.get_car_data().add_distance()`. Las banderas de vuelta y las distancias de curva salen del archivo de Tracing Insights 2025 (`laptimes.json`, `corners.json`, `drivers.json`). No se leyó `tel.json` ni se llamó a `get_telemetry()`.
