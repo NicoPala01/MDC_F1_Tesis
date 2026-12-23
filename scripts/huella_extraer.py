@@ -6,7 +6,8 @@
 ``vueltas_<gp>.csv`` es la matriz de temporada del pipeline. En ``sensibilidad/`` van
 ``incompletas_<gp>.csv`` (conserva las vueltas a las que les falta una columna) y
 ``coast15_<gp>.csv`` (coast con acelerador ≤ 15 en vez de ≤ 5) y ``velocidad_<gp>.csv``
-(seis columnas sacadas sólo de la velocidad) y ``por_curva_<gp>.csv`` (centrada en cada curva). Una carrera ya escrita se saltea.
+(seis columnas sacadas sólo de la velocidad) y ``por_curva_<gp>.csv`` (centrada en cada curva).
+``zonas_<gp>.csv`` es la tabla larga, una fila por vuelta y zona, sin centrar. Una carrera ya escrita se saltea.
 """
 
 from __future__ import annotations
@@ -44,6 +45,7 @@ CHANNELS = ("Distance", "Speed", "Throttle", "Brake", "ThrottleRate", "TimeDelta
 PEDAL_FEATURES = ("brake_point_rel", "trail_brake_frac", "apex_speed_rel", "throttle_attack", "coast_frac", "full_throttle_frac")
 SPEED_FEATURES = ("v_entrada", "v_minima", "v_salida", "v_media", "pos_minima", "pos_caida")
 DROP_KMH = 5.0
+ZONE_COLUMNS = ("corner", "typology", *PEDAL_FEATURES, *SPEED_FEATURES, "coast15", "metros_de_freno_antes")
 
 
 def speed_only(fragment: pd.DataFrame, track_length=None) -> dict:
@@ -61,6 +63,17 @@ def speed_only(fragment: pd.DataFrame, track_length=None) -> dict:
     falling = np.flatnonzero(peak - speed > DROP_KMH)
     return {"v_entrada": speed[0], "v_minima": speed[low], "v_salida": speed[-1], "v_media": float(np.trapezoid(speed, along)),
             "pos_minima": along[low], "pos_caida": along[falling[0]] if len(falling) else np.nan}
+
+
+def braking_before(telemetry: pd.DataFrame, fragment: pd.DataFrame) -> float:
+    """Metros que el freno llevaba pisado antes de la primera muestra de la zona. 0 si no lo estaba."""
+    if fragment is None or fragment.empty or not bool(fragment["Brake"].iloc[0]):
+        return 0.0
+    distance, brake = telemetry["Distance"].to_numpy(float), telemetry["Brake"].to_numpy(bool)
+    start = first = int(np.abs(distance - float(fragment["Distance"].iloc[0])).argmin())
+    while first > 0 and brake[first - 1]:
+        first -= 1
+    return float(distance[start] - distance[first])
 
 
 def with_incomplete_laps(lap_typ: pd.DataFrame, exclude, candidates=PEDAL_FEATURES) -> pd.DataFrame:
@@ -89,16 +102,18 @@ def both_coast_matrices(session, config, circuits, exclude):
     """
     coast, build, prepare = aggregators.get_coast_frac, aggregators.build_long_style_table, aggregators.prepare_lap_telemetry
     add_lap = aggregators.WindowSampling.add_lap
-    wide_coast, speeds, long = [], [], []
+    wide_coast, speeds, extra, long, current = [], [], [], [], []
 
     def coast_and_record(fragment, track_length=None):
         wide_coast.append(metrics.get_coast_frac(fragment, track_length, COAST_SENSITIVITY))
         speeds.append(speed_only(fragment, track_length))
+        extra.append(braking_before(current[-1], fragment))
         return coast(fragment, track_length)
 
     def light_telemetry(lap):
         full = prepare(lap)
-        return None if full is None else pd.DataFrame({c: full[c].to_numpy() for c in CHANNELS if c in full})
+        current[:] = [None if full is None else pd.DataFrame({c: full[c].to_numpy() for c in CHANNELS if c in full})]
+        return current[0]
 
     def build_and_keep(*args, **kwargs):
         long.append(build(*args, **kwargs))
@@ -113,7 +128,8 @@ def both_coast_matrices(session, config, circuits, exclude):
             raise RuntimeError("una fila de la tabla larga no tiene su coast alternativo")
         other = long[0].assign(coast_frac=wide_coast)
         aggregators.build_long_style_table = lambda *args, **kwargs: other
-        by_speed = pd.concat([long[0][[*META, "typology"]].reset_index(drop=True), pd.DataFrame(speeds)], axis=1)
+        by_speed = pd.concat([long[0].reset_index(drop=True), pd.DataFrame(speeds)], axis=1)
+        by_speed = by_speed.assign(coast15=wide_coast, metros_de_freno_antes=extra)
         return base, by_speed, long[0], prepare_style_matrix(session, config, circuits, exclude_columns=exclude)
     finally:
         aggregators.get_coast_frac, aggregators.build_long_style_table = coast, build
@@ -124,7 +140,8 @@ def extract(job) -> str:
     archive, year, event, out = job
     slug, side = event_slug(event), out / "sensibilidad"
     targets = [out / f"vueltas_{slug}.csv", side / f"incompletas_{slug}.csv", side / f"coast15_{slug}.csv",
-               side / f"velocidad_{slug}.csv", side / f"por_curva_{slug}.csv"]
+               side / f"velocidad_{slug}.csv", side / f"por_curva_{slug}.csv",
+               side / f"zonas_{slug}.csv"]
     if all(t.is_file() for t in targets):
         return f"{slug}: ya estaba"
     config, circuits = load_config(), load_circuit_config()
@@ -134,13 +151,13 @@ def extract(job) -> str:
     relative = normalize_typology_session_median(by_speed, feature_cols=list(SPEED_FEATURES))
     frames = [base["frame"], with_incomplete_laps(base["lap_typ"], exclude), other["frame"],
               with_incomplete_laps(relative, [], SPEED_FEATURES),
-              with_incomplete_laps(normalize_typology_session_median(long, list(PEDAL_FEATURES), "corner"), exclude)]
+              with_incomplete_laps(normalize_typology_session_median(long, list(PEDAL_FEATURES), "corner"), exclude), by_speed]
     laps = pd.DataFrame(session.laps)[["Driver", "LapNumber", "Stint"]]
     for target, frame in zip(targets, frames):
         if target.is_file():
             continue
         table = pd.DataFrame(frame)
-        table = table[[c for c in META if c in table] + [c for c in table if "__" in str(c)]].reset_index(drop=True)
+        table = table[[c for c in META if c in table] + [c for c in table if "__" in str(c) or c in ZONE_COLUMNS]].reset_index(drop=True)
         table = table.merge(laps, on=["Driver", "LapNumber"], how="left").merge(session.traffic, on=["Driver", "LapNumber"], how="left")
         table.round(6).to_csv(target, index=False)
     return f"{slug}: {len(frames[0])} vueltas, {len(frames[1])} con incompletas"

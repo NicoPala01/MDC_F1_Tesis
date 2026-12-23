@@ -113,7 +113,9 @@ Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, norma
 - `docs/companeros_equipo_2025.md`: contraste pareado entre compañeros, con pre-registro en `docs/preregistro_companeros_2025.md`. Las tablas de temporada no traen efectos, porque falta la matriz por vuelta. El piloto de Hungría e Italia (`docs/companeros_equipo_2025/piloto/README.md`) no es confirmatorio.
 - `docs/huella_companeros_2025/README.md`: prueba en Italia y Baréin. Un modelo que aprende a distinguir compañeros en un circuito los reconoce en el otro. Corre sin livetiming, con el export público de TracingInsights.
 - `docs/huella_companeros_2025/temporada.md`: la misma prueba en las carreras secas de 2025. AUC medio 0,737 en circuitos no vistos, 10 de 10 duplas.
-- `docs/huella_companeros_2025/factores.md`: de dónde sale esa diferencia. Coast y trail braking suman el 56 % de la señal; las curvas rápidas, el 1 %.
+- `docs/huella_companeros_2025/factores.md`: de dónde sale esa diferencia. El coast es lo que más pesa.
+- `docs/huella_companeros_2025/ejemplos.md`: cuatro duplas, metro a metro en una curva.
+- `docs/huella_companeros_2025/revision.md`: revisión del código y del análisis, con las fallas por gravedad. `decisiones.md` guarda los criterios y los caminos descartados.
 
 ## Notebooks
 

@@ -2,6 +2,8 @@
 
 Exploratorio, escrito después de ver [`temporada.md`](temporada.md). Usa las mismas 10 duplas y 19 carreras. Describe la señal; no la vuelve a confirmar.
 
+> **Corregido después de la [revisión](revision.md).** Un tercio de las zonas no eran curvas reales. Con todas las correcciones el reparto cambia: coast 30 %, punto de frenada 19 %, trail braking 19 %, acelerador a fondo 12 %, velocidad de ápice 12 %, ataque de acelerador 8 %; curvas lentas 46 %, medias 31 %, rápidas 23 %. El coast sigue primero, y el punto de frenada pesa tanto como el trail braking. Las dos tablas que siguen son las originales. Los rasgos por dupla corregidos están en `sensibilidad_rasgos_corregidos.csv`.
+
 ## Qué métricas la producen
 
 Reparto de Shapley del AUC por encima del azar (0,737 − 0,5 = 0,237): cuánto aporta cada familia, en promedio, a todas las combinaciones posibles.
@@ -15,7 +17,7 @@ Reparto de Shapley del AUC por encima del azar (0,737 − 0,5 = 0,237): cuánto 
 | acelerador a fondo | tramo ≥ 95 % en la salida | 8 % | 0,571 |
 | ataque de acelerador | rapidez con que lo abre | 7 % | 0,555 |
 
-Coast y trail braking suman **56 %**. Las dos miran lo mismo: qué hace el piloto entre que empieza a soltar el freno y vuelve a acelerar. Dónde empieza a frenar pesa bastante menos.
+Coast y trail braking suman **56 %**. Las dos miran lo mismo: qué hace el piloto entre que empieza a soltar el freno y vuelve a acelerar. Con las correcciones suman 49 %.
 
 | tipo de curva | parte de la señal | AUC sola |
 | --- | ---: | ---: |
@@ -57,7 +59,7 @@ En TSU–VER una parte de la señal es ritmo: Tsunoda es 1,3 % más lento por vu
 
 ## Interpretación
 
-Lo medido es compatible con una explicación: los compañeros difieren sobre todo en **cómo encadenan freno, giro y acelerador**. Unos llevan el freno hasta el ápice (Ocon, Sainz, Alonso); otros lo sueltan antes y dejan rodar el auto (Bearman, Albon). En las curvas rápidas hay poco freno y poco tiempo de transición, y ahí la huella desaparece.
+Lo medido es compatible con una explicación: los compañeros difieren sobre todo en **cómo encadenan freno, giro y acelerador**. Unos llevan el freno hasta el ápice (Ocon, Sainz, Alonso); otros lo sueltan antes y dejan rodar el auto (Bearman, Albon). En BEA–OCO y COL–GAS esa diferencia casi no se ve en la velocidad, así que no se puede descartar que parte sea calibración del sensor.
 
 Que sea preferencia del piloto, balance del auto elegido por él o habilidad no se puede separar con esta telemetría.
 

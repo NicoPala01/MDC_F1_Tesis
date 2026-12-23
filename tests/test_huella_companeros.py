@@ -126,3 +126,24 @@ def test_incomplete_laps_are_kept_and_a_mostly_missing_column_is_dropped():
     out = with_incomplete_laps(pd.DataFrame(rows), [])
     assert len(out) == 20 and "slow__brake_point_rel" not in out
     assert out["medium__brake_point_rel"].isna().sum() == 2
+
+
+def test_speed_only_and_real_corners_tell_a_corner_from_an_acceleration_zone():
+    from huella_extraer import speed_only
+    from huella_sensibilidad_2025 import real_corners
+
+    x = np.linspace(0, 200, 21)
+    corner = speed_only(pd.DataFrame({"Distance": x, "Speed": 150 + abs(x - 100)}))
+    straight = speed_only(pd.DataFrame({"Distance": x, "Speed": 150 + x}))
+    assert corner["pos_minima"] == pytest.approx(0.5) and straight["pos_minima"] == 0.0
+    good = real_corners(pd.DataFrame([{"corner": "T1", **corner}, {"corner": "T2", **straight}]))
+    assert good["T1"] and not good["T2"]
+
+
+def test_braking_before_the_window_is_measured_back_to_the_pedal():
+    from huella_extraer import braking_before
+
+    lap = pd.DataFrame({"Distance": np.arange(0.0, 200.0, 10.0), "Brake": False})
+    lap.loc[5:12, "Brake"] = True
+    assert braking_before(lap, lap.iloc[8:15]) == 30.0
+    assert braking_before(lap, lap.iloc[3:15]) == 0.0
