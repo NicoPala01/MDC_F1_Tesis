@@ -115,3 +115,14 @@ def test_shapley_adds_up_and_context_adjustment_keeps_the_driver_level():
     fixed = without_context(frame, ["x"])
     assert abs(np.corrcoef(fixed["x"] - 2.0 * (driver == "A"), pace)[0, 1]) < 0.3
     assert fixed.groupby("Driver")["x"].mean().diff().iloc[-1] == pytest.approx(-2.0, abs=0.2)
+
+
+def test_incomplete_laps_are_kept_and_a_mostly_missing_column_is_dropped():
+    from huella_extraer import with_incomplete_laps
+
+    rows = [{"Driver": d, "LapNumber": lap, "typology": t, "Team": "X", "Compound": "HARD", "TyreLife": lap,
+             "apex_speed_rel": lap + (d == "A"), "brake_point_rel": np.nan if t == "slow" or lap == 3 else 1.0 * lap}
+            for d in "AB" for lap in range(1, 11) for t in ("slow", "medium")]
+    out = with_incomplete_laps(pd.DataFrame(rows), [])
+    assert len(out) == 20 and "slow__brake_point_rel" not in out
+    assert out["medium__brake_point_rel"].isna().sum() == 2

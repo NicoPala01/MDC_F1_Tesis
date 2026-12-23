@@ -34,8 +34,8 @@ CONTEXT = ["pace", "traffic_share", "position"]
 TRAP_SIMILAR_KMH = 3.0
 
 
-def add_context(races: dict) -> dict:
-    extra = pd.read_csv(OUT / "contexto_vueltas.csv")
+def add_context(races: dict, folder: Path = OUT) -> dict:
+    extra = pd.read_csv(folder / "contexto_vueltas.csv")
     out = {}
     for name, frame in races.items():
         frame = frame.merge(extra[extra["race"] == name].drop(columns="race"), on=["Driver", "LapNumber"], how="left")

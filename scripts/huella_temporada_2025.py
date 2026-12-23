@@ -29,13 +29,13 @@ TRAIT_MIN_IQR = 0.3
 TRAIT_MIN_SHARE = 0.7
 
 
-def load_races() -> dict:
+def load_races(folder: Path = OUT, prefix: str = "vueltas_") -> dict:
     races = {}
-    for path in sorted(OUT.glob("vueltas_*.csv")):
+    for path in sorted(folder.glob(f"{prefix}*.csv")):
         frame = tf.with_context(pd.read_csv(path))
         if "invalid_share" in frame:
             frame = frame[~(frame["invalid_share"] > MAX_INVALID)]
-        races[path.stem.removeprefix("vueltas_")] = frame
+        races[path.stem.removeprefix(prefix)] = frame
     return races
 
 
