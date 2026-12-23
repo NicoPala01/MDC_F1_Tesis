@@ -71,3 +71,30 @@ def test_car_samples_drops_interpolated_rows():
            "DriverAhead": ["None", "4", "4"], "DistanceToDriverAhead": [10.0, 10.0, 500.0]}
     assert car_samples(tel)["time"].tolist() == [0.0, 0.24]
     assert traffic_share(tel) == pytest.approx(1 / 3)
+
+
+def _season(level_of, n_races=8, seed=0):
+    return {f"r{i}": _race(level_of(i), seed * 100 + i, n=25) for i in range(n_races)}
+
+
+def test_season_recognises_a_persistent_difference():
+    data = tf.season_pair_data(_season(lambda i: 1.5), "T1", "AAA", "BBB", ["slow__x", "slow__y"])
+    result = tf.persistence_pvalue(data, n_permutations=60)
+    assert result["auc"] > 0.8 and result["p"] < 0.05 and result["carreras"] == 8
+
+
+def test_season_rejects_a_difference_that_changes_sign_every_race():
+    data = tf.season_pair_data(_season(lambda i: 2.0 if i % 2 else -2.0), "T1", "AAA", "BBB", ["slow__x", "slow__y"])
+    result = tf.persistence_pvalue(data, n_permutations=60)
+    assert result["auc"] < 0.6 and result["p"] > 0.05
+
+
+def test_season_fills_a_missing_column_and_skips_short_races():
+    races = _season(lambda i: 1.5, n_races=3)
+    races["r0"] = races["r0"].drop(columns="z__slow__y")
+    races["r1"] = races["r1"][races["r1"]["LapNumber"] <= 5]
+    data = tf.season_pair_data(races, "T1", "AAA", "BBB", ["slow__x", "slow__y"])
+    assert sorted(data) == ["r0", "r2"]
+    assert (data["r0"][0][:, 1] == 0).all()
+    assert tf.season_pairs(races, min_races=3) == []
+    assert ("T1", "AAA", "BBB") in tf.season_pairs(races, min_races=2)

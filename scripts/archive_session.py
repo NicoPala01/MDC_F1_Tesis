@@ -44,6 +44,11 @@ def traffic_share(tel: dict) -> float:
     return float(((gap / speed.where(speed > 0)) < TRAFFIC_GAP_S).where(ahead, False).mean())
 
 
+def invalid_throttle_share(tel: dict) -> float:
+    """Fracción de muestras con acelerador por encima de 100. El 104 es el código de dato inválido."""
+    return float((pd.to_numeric(pd.Series(tel["throttle"]), errors="coerce") > 100.5).mean())
+
+
 def build_archive_session(event_name: str, archive_root: Path, year: int = 2025,
                           session: Optional[Session] = None) -> Session:
     """``Session`` de carrera con vueltas, resultados, curvas y ``car_data`` del export."""
@@ -67,7 +72,7 @@ def build_archive_session(event_name: str, archive_root: Path, year: int = 2025,
             tel = json.loads(path.read_text(encoding="utf-8")).get("tel")
             if not isinstance(tel, dict) or not tel.get("time"):
                 continue
-            shares.append((lap["Driver"], int(lap["LapNumber"]), traffic_share(tel)))
+            shares.append((lap["Driver"], int(lap["LapNumber"]), traffic_share(tel), invalid_throttle_share(tel)))
             part = car_samples(tel)
             part["session_time"] = lap["LapStartTime"] + pd.to_timedelta(part["time"], unit="s")
             parts.append(part)
@@ -97,5 +102,5 @@ def build_archive_session(event_name: str, archive_root: Path, year: int = 2025,
     session._laps = Laps(laps, session=session)
     corners = load_corners(race_dir)
     session.get_circuit_info = lambda: _Circuit(corners)
-    session.traffic = pd.DataFrame(shares, columns=["Driver", "LapNumber", "traffic_share"])
+    session.traffic = pd.DataFrame(shares, columns=["Driver", "LapNumber", "traffic_share", "invalid_share"])
     return session

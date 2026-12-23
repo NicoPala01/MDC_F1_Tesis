@@ -8,7 +8,7 @@ estadístico es el AUC: 0,5 es no distinguirlos, menos de 0,5 es distinguirlos a
 from __future__ import annotations
 
 from itertools import combinations, product
-from typing import Dict, Iterable, List, Sequence, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -119,3 +119,72 @@ def rival_pairs(*races: pd.DataFrame) -> List[Tuple[str, str]]:
     teams = [race.groupby("Driver")["Team"].first() for race in races]
     drivers = sorted(set.intersection(*(set(t.index) for t in teams)))
     return [(a, b) for a, b in combinations(drivers, 2) if all(t[a] != t[b] for t in teams)]
+
+
+# Temporada: ``docs/huella_companeros_2025/protocolo_temporada.md``.
+MIN_RACES = 6
+MIN_LAPS_CLEAN = 10
+
+
+def season_pair_data(races: Dict[str, pd.DataFrame], team: str, a: str, b: str, cols: Sequence[str],
+                     min_laps: int = MIN_LAPS) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+    """``{carrera: (x, y)}`` de la dupla. Una columna que esa carrera no mide vale 0, la mediana del campo."""
+    data = {}
+    for name, scaled in races.items():
+        pair = scaled[(scaled["Team"] == team) & scaled["Driver"].isin([a, b])]
+        y = (pair["Driver"] == a).to_numpy(int)
+        if min(y.sum(), len(y) - y.sum()) < min_laps:
+            continue
+        data[name] = (pair.reindex(columns=[f"z__{c}" for c in cols], fill_value=0.0).to_numpy(float), y)
+    return data
+
+
+def _lap_weights(y: np.ndarray) -> np.ndarray:
+    """Cada piloto pesa lo mismo dentro de la carrera, y cada carrera pesa lo mismo."""
+    return np.where(y == 1, 0.5 / max(y.sum(), 1), 0.5 / max(len(y) - y.sum(), 1))
+
+
+def leave_one_race_out(data: Dict[str, Tuple[np.ndarray, np.ndarray]]) -> Dict[str, float]:
+    """AUC en cada carrera de un modelo que aprendió con todas las demás."""
+    out = {}
+    for held, (x_test, y_test) in data.items():
+        train = [value for name, value in data.items() if name != held]
+        if not train:
+            continue
+        weight = np.concatenate([_lap_weights(y) for _, y in train])
+        model = LogisticRegression(C=C, max_iter=1000)
+        model.fit(np.vstack([x for x, _ in train]), np.concatenate([y for _, y in train]),
+                  sample_weight=weight * len(weight) / weight.sum())
+        out[held] = float(roc_auc_score(y_test, model.decision_function(x_test)))
+    return out
+
+
+def persistence_pvalue(data: Dict[str, Tuple[np.ndarray, np.ndarray]], n_permutations: int = N_PERMUTATIONS,
+                       seed: int = SEED) -> Dict[str, float]:
+    """AUC medio de la dupla y su p, intercambiando los nombres en carreras enteras.
+
+    El nulo conserva toda la diferencia que haya dentro de cada carrera y sólo rompe
+    que sea la misma de una carrera a otra.
+    """
+    scores = leave_one_race_out(data)
+    observed = float(np.mean(list(scores.values()))) if scores else float("nan")
+    rng = np.random.default_rng(seed)
+    null = []
+    for _ in range(n_permutations):
+        flipped = {name: (x, 1 - y if rng.integers(0, 2) else y) for name, (x, y) in data.items()}
+        null.append(np.mean(list(leave_one_race_out(flipped).values())))
+    p = float((1 + (np.asarray(null) >= observed).sum()) / (1 + n_permutations)) if n_permutations else float("nan")
+    return {"auc": observed, "p": p, "carreras": len(data), "sobre_0_5": sum(v > 0.5 for v in scores.values())}
+
+
+def season_pairs(races: Dict[str, pd.DataFrame], min_laps: int = MIN_LAPS, min_races: Optional[int] = None) -> List[Tuple[str, str, str]]:
+    """Duplas con ``min_laps`` vueltas por piloto en al menos ``min_races`` carreras."""
+    need = MIN_RACES if min_races is None else min_races
+    count: Dict[Tuple[str, str, str], int] = {}
+    for race in races.values():
+        size = race.groupby(["Team", "Driver"]).size()
+        for team in size.index.get_level_values(0).unique():
+            ready = sorted(size[team][size[team] >= min_laps].index)
+            for a, b in combinations(ready, 2):
+                count[(team, a, b)] = count.get((team, a, b), 0) + 1
+    return sorted(key for key, n in count.items() if n >= need)

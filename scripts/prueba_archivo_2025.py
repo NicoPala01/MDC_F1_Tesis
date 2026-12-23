@@ -56,6 +56,8 @@ def run_season_mode(session, config, circuits, out: Path, slug: str, replicates:
     table = table.merge(laps, on=["Driver", "LapNumber"], how="left")
     table = table.merge(session.traffic, on=["Driver", "LapNumber"], how="left")
     table.round(6).to_csv(out / f"vueltas_{slug}.csv", index=False)
+    if replicates <= 0:
+        return {"vueltas": len(frame), "columnas": len(cols), "zonas": prepared["zone_source"], "dropna": prepared["dropna"]}
     null = run_triple_null(frame[cols], config, n_replicates=replicates, seed=42)
     if null.get("error"):
         return {"vueltas": len(frame), "error": null["error"]}
