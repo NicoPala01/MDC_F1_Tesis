@@ -112,6 +112,7 @@ Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, norma
 - `docs/peso_equipo_2025/README.md`: peso del equipo frente al piloto en Arabia Saudita, Canadá y China.
 - `docs/companeros_equipo_2025.md`: contraste pareado entre compañeros, con pre-registro en `docs/preregistro_companeros_2025.md`. Las tablas de temporada no traen efectos, porque falta la matriz por vuelta. El piloto de Hungría e Italia (`docs/companeros_equipo_2025/piloto/README.md`) no es confirmatorio.
 - `docs/huella_companeros_2025/README.md`: prueba en Italia y Baréin. Un modelo que aprende a distinguir compañeros en un circuito los reconoce en el otro. Corre sin livetiming, con el export público de TracingInsights.
+- `docs/huella_companeros_2025/temporada.md`: la misma prueba en las carreras secas de 2025. AUC medio 0,737 en circuitos no vistos, 10 de 10 duplas.
 
 ## Notebooks
 
