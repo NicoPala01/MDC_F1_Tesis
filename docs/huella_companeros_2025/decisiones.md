@@ -16,3 +16,11 @@ Se repite el análisis principal sobre las mismas 19 carreras con tres cambios, 
 2. **Acelerador en reposo.** En algunos autos el canal descansa en 1–5 y no en 0. Se mide el coast con umbral 15 en vez de 5.
 3. **Solo velocidad.** Si la huella saliera de la calibración de los sensores de pedal de cada auto, no debería verse en la velocidad. Se usan seis columnas por tipo de curva, sin freno ni acelerador: velocidad al entrar, mínima, al salir y media de la zona, posición del mínimo y punto donde empieza a caer más de 5 km/h.
 4. **Centrado por curva.** El pipeline resta la mediana del tipo de curva, no la de cada curva. Si un piloto no frena en una curva media, su mediana de frenada compara otras curvas que la de su compañero. Se resta la mediana de cada curva antes de resumir, y se conservan las vueltas incompletas. Cuentan las tres condiciones.
+
+### Segunda tanda, agregada después de ver las cuatro primeras y las figuras de ejemplo
+
+Las figuras mostraron dos fallas de medición. Se fijan estas correcciones antes de medir su efecto, con las mismas tres condiciones:
+
+5. **Curvas reales.** En algunas zonas el auto acelera en toda la ventana (Singapur T4), y la «velocidad de ápice» es la del borde. Una zona se conserva si, en la mediana de todo el campo, el mínimo de velocidad cae entre el 5 % y el 95 % del largo y la caída desde la entrada es de 10 km/h o más.
+6. **Frenada completa.** Si el freno ya está pisado al empezar la ventana, el punto de frenada queda recortado. Se busca el inicio real hacia atrás, mientras el freno siga pisado.
+7. **Todo corregido.** Las correcciones 1, 2, 4, 5 y 6 juntas. Es la matriz que habría que usar si las fallas importan.
