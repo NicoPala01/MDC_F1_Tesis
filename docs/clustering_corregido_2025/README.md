@@ -22,7 +22,7 @@ Las 24 carreras, con dos matrices por carrera: la `original` y la `corregida` (c
 
 ## Qué cambió la corrección
 
-De 285 zonas, 190 son curvas reales. Se recuperan vueltas en Miami (213 a 857), Canadá (613 a 1119), Las Vegas (332 a 760) y México (940 a 1102). En Las Vegas pasan de 14 a 18 los pilotos que entran. A cambio, 6 carreras pierden pocas vueltas (30 como máximo, en São Paulo): al quedar menos curvas, hay vueltas sin ninguna medición de un tipo.
+De 285 zonas, 190 son curvas reales. Se recuperan vueltas en Miami (213 a 857), Canadá (613 a 1119), Las Vegas (332 a 760) y México (940 a 1102). En Las Vegas pasan de 14 a 18 los pilotos que entran. A cambio, 4 carreras pierden pocas vueltas: São Paulo 30, Bélgica 12, Arabia Saudita 11 y China 5. La causa no se midió; lo esperable es que, con menos curvas, alguna vuelta quede sin medición de un tipo.
 
 ## Límites
 
