@@ -15,7 +15,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.metrics import pairwise_distances, silhouette_score
 
-from ..features.aggregators import build_lap_style_matrix
+from ..features.aggregators import build_lap_style_matrix, lap_matrix_options
 from ..features.brake_windows import apply_speed_scaled_windows
 from ..features.zoi import extract_circuit_zones, resolve_selected_corners
 from ..models.evaluation import InvalidKPoolError, select_k_rule_based

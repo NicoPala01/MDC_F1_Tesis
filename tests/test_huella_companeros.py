@@ -191,3 +191,20 @@ def test_a_rarely_measured_column_leaves_instead_of_the_laps():
     assert len(strict) == 30 and "medium__brake_point_rel" in strict
     assert len(kept) == 40 and "medium__brake_point_rel" not in kept
     assert kept.attrs["lap_dropna"]["low_coverage_columns"] == ["medium__brake_point_rel"]
+
+
+def test_prepare_style_matrix_reads_the_correction_from_the_config(monkeypatch):
+    from f1_style_clustering.analysis import round2
+    from f1_style_clustering.config import load_config, uncorrected_lap_matrix
+
+    monkeypatch.setattr(round2, "resolve_selected_corners", lambda *a: (None, "prueba"))
+    monkeypatch.setattr(round2, "extract_circuit_zones", lambda *a, **k: {})
+    table = _long_table().assign(coast_frac=lambda d: np.linspace(0, 1, len(d)))
+    size = {}
+    for name, config in (("corregida", load_config()), ("original", uncorrected_lap_matrix(load_config()))):
+        size[name] = len(round2.prepare_style_matrix(None, config, {}, long_df=table)["frame"])
+    assert size == {"corregida": 40, "original": 40}
+    table.loc[(table["Driver"] == "BBB"), "brake_point_rel"] = np.nan
+    prepared = {name: round2.prepare_style_matrix(None, config, {}, long_df=table)["frame"]
+                for name, config in (("corregida", load_config()), ("original", uncorrected_lap_matrix(load_config())))}
+    assert len(prepared["corregida"]) == 40 and len(prepared["original"]) == 20
