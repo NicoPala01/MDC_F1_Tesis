@@ -98,3 +98,20 @@ def test_season_fills_a_missing_column_and_skips_short_races():
     assert (data["r0"][0][:, 1] == 0).all()
     assert tf.season_pairs(races, min_races=3) == []
     assert ("T1", "AAA", "BBB") in tf.season_pairs(races, min_races=2)
+
+
+def test_shapley_adds_up_and_context_adjustment_keeps_the_driver_level():
+    from huella_factores_2025 import shapley, without_context
+
+    values = {frozenset(): 0.0, frozenset("a"): 0.1, frozenset("b"): 0.2, frozenset("ab"): 0.4}
+    parts = shapley(values, ["a", "b"])
+    assert parts["a"] == pytest.approx(0.15) and sum(parts.values()) == pytest.approx(0.4)
+
+    rng = np.random.default_rng(0)
+    pace = rng.normal(size=400)
+    driver = np.repeat(["A", "B"], 200)
+    frame = pd.DataFrame({"Driver": driver, "pace": pace, "traffic_share": rng.random(400), "position": 5.0,
+                          "x": 3.0 * pace + 2.0 * (driver == "A")})
+    fixed = without_context(frame, ["x"])
+    assert abs(np.corrcoef(fixed["x"] - 2.0 * (driver == "A"), pace)[0, 1]) < 0.3
+    assert fixed.groupby("Driver")["x"].mean().diff().iloc[-1] == pytest.approx(-2.0, abs=0.2)

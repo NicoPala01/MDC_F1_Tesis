@@ -36,7 +36,7 @@ A Antonelli y Russell no se los distingue de forma estable. ALB–SAI, que en la
 
 ## Qué se puede afirmar
 
-Hay una diferencia de manejo entre compañeros que se repite de circuito a circuito en 2025. No es ritmo de ápice solamente, ni tráfico, ni neumático, ni momento de la carrera. Es compatible con un estilo **continuo y relativo al compañero**. No contradice que no haya grupos discretos: que dos pilotos se distingan no implica que existan clases.
+Hay una diferencia de manejo entre compañeros que se repite de circuito a circuito en 2025. No se explica solo por velocidad de ápice, tráfico, neumático ni momento de la carrera. El control de este protocolo no incluía ritmo ni posición; [`factores.md`](factores.md) los agrega y la huella se sostiene en 0,732. Es compatible con un estilo **continuo y relativo al compañero**. No contradice que no haya grupos discretos: que dos pilotos se distingan no implica que existan clases.
 
 ## Límites
 

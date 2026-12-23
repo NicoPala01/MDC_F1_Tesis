@@ -1,0 +1,42 @@
+{
+  "auc": 0.737233212431935,
+  "auc_sin_ritmo_trafico_posicion": 0.7318273735519194,
+  "p_sin_ritmo_trafico_posicion": 0.0009765625,
+  "auc_solo_ritmo_trafico_posicion": 0.6391800561273765,
+  "shapley_familia": {
+    "coast_frac": 0.07800796190182817,
+    "trail_brake_frac": 0.05386763172816868,
+    "brake_point_rel": 0.029146568242457142,
+    "apex_speed_rel": 0.03949444940382211,
+    "throttle_attack": 0.01664491829282031,
+    "full_throttle_frac": 0.02007168286283848
+  },
+  "shapley_curva": {
+    "slow": 0.12905081705855223,
+    "medium": 0.1066063557842728,
+    "fast": 0.0015760395891098668
+  },
+  "solo": {
+    "coast_frac": 0.6629157112426263,
+    "trail_brake_frac": 0.6359162104260007,
+    "brake_point_rel": 0.5735357622716346,
+    "apex_speed_rel": 0.5977179372592969,
+    "throttle_attack": 0.5552511642329174,
+    "full_throttle_frac": 0.5705043012329267,
+    "slow": 0.6983335746313617,
+    "medium": 0.6731415627144204,
+    "fast": 0.518688434198273
+  },
+  "punta_similar": {
+    "celdas": 105,
+    "auc": 0.7253331336641521
+  },
+  "punta_distinta": {
+    "celdas": 49,
+    "auc": 0.7633495069220497
+  },
+  "spearman_auc_vs_ritmo_abs": [
+    0.5878787878787878,
+    0.07387770688865808
+  ]
+}
