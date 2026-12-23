@@ -1,11 +1,12 @@
 #!/usr/bin/env python
-"""Matrices por vuelta de una temporada del export, en las tres variantes de los protocolos.
+"""Matrices por vuelta de una temporada del export, con las variantes de ``decisiones.md``.
 
     python scripts/huella_extraer.py --archive /ruta/2025 --year 2025 --out docs/huella_companeros_2025
 
 ``vueltas_<gp>.csv`` es la matriz de temporada del pipeline. En ``sensibilidad/`` van
 ``incompletas_<gp>.csv`` (conserva las vueltas a las que les falta una columna) y
-``coast15_<gp>.csv`` (coast con acelerador ≤ 15 en vez de ≤ 5). Una carrera ya escrita se saltea.
+``coast15_<gp>.csv`` (coast con acelerador ≤ 15 en vez de ≤ 5) y ``velocidad_<gp>.csv``
+(seis columnas sacadas sólo de la velocidad) y ``por_curva_<gp>.csv`` (centrada en cada curva). Una carrera ya escrita se saltea.
 """
 
 from __future__ import annotations
@@ -22,12 +23,14 @@ os.environ.setdefault("MPLBACKEND", "Agg")
 _ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(_ROOT / "src"), str(_ROOT / "scripts")]
 
+import numpy as np
 import pandas as pd
 
 from archive_session import build_archive_session
 from f1_style_clustering.analysis.round2 import prepare_style_matrix
 from f1_style_clustering.config import load_circuit_config, load_config
 from f1_style_clustering.features import aggregators, metrics
+from f1_style_clustering.features.preprocessor import normalize_typology_session_median
 from f1_style_clustering.features.screening import style_columns
 from f1_style_clustering.pipeline import _normalize_lap_matrix
 from f1_style_clustering.season import event_slug, season_exclude_columns
@@ -38,10 +41,31 @@ COAST_SENSITIVITY = 15.0
 CHANNELS = ("Distance", "Speed", "Throttle", "Brake", "ThrottleRate", "TimeDelta", "SpeedMS")
 
 
-def with_incomplete_laps(lap_typ: pd.DataFrame, exclude) -> pd.DataFrame:
+PEDAL_FEATURES = ("brake_point_rel", "trail_brake_frac", "apex_speed_rel", "throttle_attack", "coast_frac", "full_throttle_frac")
+SPEED_FEATURES = ("v_entrada", "v_minima", "v_salida", "v_media", "pos_minima", "pos_caida")
+DROP_KMH = 5.0
+
+
+def speed_only(fragment: pd.DataFrame, track_length=None) -> dict:
+    """La zona descrita sólo con velocidad. Las posiciones son fracción del largo de la zona."""
+    if fragment is None or len(fragment) < 4:
+        return dict.fromkeys(SPEED_FEATURES, np.nan)
+    speed = fragment["Speed"].to_numpy(float)
+    along = fragment["Distance"].to_numpy(float) - float(fragment["Distance"].iloc[0])
+    if track_length:
+        along = np.where(along < 0, along + track_length, along)
+    order = np.argsort(along, kind="stable")
+    speed, along = speed[order], along[order] / max(along.max(), 1e-9)
+    low = int(speed.argmin())
+    peak = np.maximum.accumulate(speed)
+    falling = np.flatnonzero(peak - speed > DROP_KMH)
+    return {"v_entrada": speed[0], "v_minima": speed[low], "v_salida": speed[-1], "v_media": float(np.trapezoid(speed, along)),
+            "pos_minima": along[low], "pos_caida": along[falling[0]] if len(falling) else np.nan}
+
+
+def with_incomplete_laps(lap_typ: pd.DataFrame, exclude, candidates=PEDAL_FEATURES) -> pd.DataFrame:
     """La misma matriz sin descartar vueltas. Se va la columna que falta en más de la mitad."""
-    features = [c for c in ("brake_point_rel", "trail_brake_frac", "apex_speed_rel", "throttle_attack",
-                            "coast_frac", "full_throttle_frac") if c in lap_typ]
+    features = [c for c in candidates if c in lap_typ]
     wide = lap_typ.pivot_table(index=["Driver", "LapNumber"], columns="typology", values=features, aggfunc="median")
     wide.columns = [f"{typ}__{feature}" for feature, typ in wide.columns]
     wide = wide.drop(columns=[c for c in exclude if c in wide])
@@ -65,10 +89,11 @@ def both_coast_matrices(session, config, circuits, exclude):
     """
     coast, build, prepare = aggregators.get_coast_frac, aggregators.build_long_style_table, aggregators.prepare_lap_telemetry
     add_lap = aggregators.WindowSampling.add_lap
-    wide_coast, long = [], []
+    wide_coast, speeds, long = [], [], []
 
     def coast_and_record(fragment, track_length=None):
         wide_coast.append(metrics.get_coast_frac(fragment, track_length, COAST_SENSITIVITY))
+        speeds.append(speed_only(fragment, track_length))
         return coast(fragment, track_length)
 
     def light_telemetry(lap):
@@ -88,7 +113,8 @@ def both_coast_matrices(session, config, circuits, exclude):
             raise RuntimeError("una fila de la tabla larga no tiene su coast alternativo")
         other = long[0].assign(coast_frac=wide_coast)
         aggregators.build_long_style_table = lambda *args, **kwargs: other
-        return base, prepare_style_matrix(session, config, circuits, exclude_columns=exclude)
+        by_speed = pd.concat([long[0][[*META, "typology"]].reset_index(drop=True), pd.DataFrame(speeds)], axis=1)
+        return base, by_speed, long[0], prepare_style_matrix(session, config, circuits, exclude_columns=exclude)
     finally:
         aggregators.get_coast_frac, aggregators.build_long_style_table = coast, build
         aggregators.prepare_lap_telemetry, aggregators.WindowSampling.add_lap = prepare, add_lap
@@ -97,20 +123,24 @@ def both_coast_matrices(session, config, circuits, exclude):
 def extract(job) -> str:
     archive, year, event, out = job
     slug, side = event_slug(event), out / "sensibilidad"
-    targets = [out / f"vueltas_{slug}.csv", side / f"incompletas_{slug}.csv", side / f"coast15_{slug}.csv"]
+    targets = [out / f"vueltas_{slug}.csv", side / f"incompletas_{slug}.csv", side / f"coast15_{slug}.csv",
+               side / f"velocidad_{slug}.csv", side / f"por_curva_{slug}.csv"]
     if all(t.is_file() for t in targets):
         return f"{slug}: ya estaba"
     config, circuits = load_config(), load_circuit_config()
     exclude = season_exclude_columns(config)
     session = build_archive_session(event, archive, year=year)
-    base, other = both_coast_matrices(session, config, circuits, exclude)
-    frames = [base["frame"], with_incomplete_laps(base["lap_typ"], exclude), other["frame"]]
+    base, by_speed, long, other = both_coast_matrices(session, config, circuits, exclude)
+    relative = normalize_typology_session_median(by_speed, feature_cols=list(SPEED_FEATURES))
+    frames = [base["frame"], with_incomplete_laps(base["lap_typ"], exclude), other["frame"],
+              with_incomplete_laps(relative, [], SPEED_FEATURES),
+              with_incomplete_laps(normalize_typology_session_median(long, list(PEDAL_FEATURES), "corner"), exclude)]
     laps = pd.DataFrame(session.laps)[["Driver", "LapNumber", "Stint"]]
     for target, frame in zip(targets, frames):
         if target.is_file():
             continue
         table = pd.DataFrame(frame)
-        table = table[[c for c in META if c in table] + style_columns(table)].reset_index(drop=True)
+        table = table[[c for c in META if c in table] + [c for c in table if "__" in str(c)]].reset_index(drop=True)
         table = table.merge(laps, on=["Driver", "LapNumber"], how="left").merge(session.traffic, on=["Driver", "LapNumber"], how="left")
         table.round(6).to_csv(target, index=False)
     return f"{slug}: {len(frames[0])} vueltas, {len(frames[1])} con incompletas"
