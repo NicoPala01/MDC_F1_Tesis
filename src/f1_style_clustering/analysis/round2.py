@@ -347,8 +347,12 @@ def prepare_style_matrix(
     circuits: dict,
     exclude_columns: Optional[Sequence[str]] = None,
     speed_scaled: bool = False,
+    long_df: Optional[pd.DataFrame] = None,
 ) -> Dict[str, object]:
-    """Normalized lap matrix, the one that enters the scaler. Default trim stays off."""
+    """Normalized lap matrix, the one that enters the scaler. Default trim stays off.
+
+    ``long_df`` reuses a table of ``build_long_style_table`` for the same session and zones.
+    """
     selected, zone_source = resolve_selected_corners(session, circuits)
     zones = extract_circuit_zones(session, circuit_config=circuits, selected_corners=selected)
     if speed_scaled:
@@ -373,6 +377,8 @@ def prepare_style_matrix(
         include_throttle_onset=bool(feat.get("include_throttle_onset", False)),
         include_extended=bool(feat.get("extended_metrics", False)),
         exclude_columns=list(exclude_columns or []),
+        long_df=long_df,
+        **lap_matrix_options(feat),
     )
     report = dict(frame.attrs.get("lap_dropna") or {}) if frame is not None else {}
     lap_typ = frame.attrs.get("lap_typology") if frame is not None else None

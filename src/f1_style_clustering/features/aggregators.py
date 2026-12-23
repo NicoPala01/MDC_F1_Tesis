@@ -1,6 +1,6 @@
 """Build driver-level style feature matrices from per-lap ZOI telemetry."""
 
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -156,6 +156,45 @@ def extended_zone_features(
     return out
 
 
+REAL_CORNER_EDGE = 0.05
+REAL_CORNER_MIN_DROP_KMH = 10.0
+
+
+def speed_shape(window: pd.DataFrame, start: float, track_length: Optional[float]) -> Tuple[float, float]:
+    """Where the speed minimum falls in the zone (0 entry, 1 exit) and how much speed is lost before it."""
+    ordered = order_along_track(window, start, track_length)
+    if len(ordered) < 4 or "Speed" not in ordered.columns:
+        return np.nan, np.nan
+    speed = ordered["Speed"].to_numpy(dtype=float)
+    along = ordered["Distance"].to_numpy(dtype=float) - float(ordered["Distance"].iloc[0])
+    if track_length:
+        along = np.where(along < 0, along + float(track_length), along)
+    if not np.isfinite(speed).all() or along.max() <= 0:
+        return np.nan, np.nan
+    low = int(speed.argmin())
+    return float(along[low] / along.max()), float(speed[0] - speed[low])
+
+
+def real_corner_names(long_df: pd.DataFrame) -> List[str]:
+    """Zones where the median lap of the field slows down and has its minimum inside the window.
+
+    On an acceleration-only zone the "apex speed" is the speed at the window edge.
+    """
+    shape = long_df.groupby("corner")[["speed_min_position", "speed_drop_kmh"]].median()
+    inside = shape["speed_min_position"].between(REAL_CORNER_EDGE, 1.0 - REAL_CORNER_EDGE)
+    return [str(name) for name in shape.index[inside & (shape["speed_drop_kmh"] >= REAL_CORNER_MIN_DROP_KMH)]]
+
+
+def lap_matrix_options(features_config: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Lap-matrix options of ``config['features']``. Without the keys, the matrix is the uncorrected one."""
+    feat = features_config or {}
+    return {
+        "corner_centering": str(feat.get("corner_centering", "typology")),
+        "real_corners_only": bool(feat.get("real_corners_only", False)),
+        "min_column_coverage": float(feat.get("min_column_coverage") or 0.0),
+    }
+
+
 def extract_style_features_from_telemetry(
     telemetry: pd.DataFrame,
     analysis_zones: Dict[str, Dict[str, Any]],
@@ -217,6 +256,9 @@ def extract_style_features_from_telemetry(
             "coast_frac": get_coast_frac(corner_window, track_length),
             "full_throttle_frac": get_full_throttle_frac(exit_z, track_length),
         }
+        row["speed_min_position"], row["speed_drop_kmh"] = speed_shape(
+            corner_window, float(zone_info["braking"][0]), track_length
+        )
         if include_throttle_onset:
             row["throttle_onset_rel"] = get_throttle_onset_relative(
                 onset_window, apex_ref, track_length
@@ -386,6 +428,7 @@ def lap_vectors_from_typology(
     lap_typ: pd.DataFrame,
     feature_cols: Optional[List[str]] = None,
     exclude_columns: Optional[Sequence[str]] = None,
+    min_column_coverage: float = 0.0,
 ) -> pd.DataFrame:
     """One row per complete lap. Columns are ``{typology}__{feature}``.
 
@@ -395,6 +438,8 @@ def lap_vectors_from_typology(
     ``exclude_columns`` are removed before that drop. The single-race default
     passes none. The season runner passes ``season.exclude_columns`` so a
     column that is not measurable on every race does not discard the lap.
+    ``min_column_coverage`` does the same with any column measured on a smaller
+    share of the laps; 0 keeps every column.
     """
     if lap_typ is None or lap_typ.empty:
         return pd.DataFrame()
@@ -419,6 +464,9 @@ def lap_vectors_from_typology(
     drop_cols = drop_cols + excluded
     if drop_cols:
         wide = wide.drop(columns=drop_cols)
+    sparse = [c for c in wide.columns if wide[c].notna().mean() < float(min_column_coverage)]
+    if sparse:
+        wide = wide.drop(columns=sparse)
     missing = wide.isna().any(axis=1) if len(wide.columns) else pd.Series(False, index=wide.index)
     dropped_laps = [
         {"Driver": str(idx[0]), "LapNumber": idx[1]}
@@ -429,6 +477,7 @@ def lap_vectors_from_typology(
         "n_dropped": int(missing.sum()) if len(missing) else 0,
         "n_after": int((~missing).sum()) if len(missing) else 0,
         "excluded_columns": list(excluded),
+        "low_coverage_columns": sparse,
         "dropped_laps": dropped_laps,
     }
     wide = wide.loc[~missing] if len(wide) else wide
@@ -470,13 +519,23 @@ def build_lap_style_matrix(
     selected_corners: Optional[List[int]] = None,
     include_extended: bool = False,
     exclude_columns: Optional[Sequence[str]] = None,
+    corner_centering: str = "typology",
+    real_corners_only: bool = False,
+    min_column_coverage: float = 0.0,
+    long_df: Optional[pd.DataFrame] = None,
 ) -> pd.DataFrame:
     """Relative style vector per lap, after dropping incomplete laps and short stints.
 
     The pre-pivot typology table is kept on ``attrs['lap_typology']`` so driver
     metrics can be the median of the original style features.
+
+    ``corner_centering`` is the median that is subtracted: ``typology`` or
+    ``corner``. ``real_corners_only`` drops acceleration-only zones. ``long_df``
+    is a table already built by ``build_long_style_table`` for this session.
     """
-    if analysis_zones is None:
+    if corner_centering not in ("typology", "corner"):
+        raise ValueError(f"corner_centering must be 'typology' or 'corner', got {corner_centering!r}")
+    if long_df is None and analysis_zones is None:
         selected, _source = resolve_selected_corners(session, circuit_config)
         if selected_corners is None:
             selected_corners = selected
@@ -484,26 +543,33 @@ def build_lap_style_matrix(
             session, circuit_config=circuit_config, selected_corners=selected_corners
         )
 
-    long_df = build_long_style_table(
-        session,
-        analysis_zones=analysis_zones,
-        drivers=drivers,
-        circuit_config=circuit_config,
-        push_mode=push_mode,
-        min_valid_laps=min_valid_laps,
-        include_throttle_onset=include_throttle_onset,
-        include_extended=include_extended,
-    )
+    if long_df is None:
+        long_df = build_long_style_table(
+            session,
+            analysis_zones=analysis_zones,
+            drivers=drivers,
+            circuit_config=circuit_config,
+            push_mode=push_mode,
+            min_valid_laps=min_valid_laps,
+            include_throttle_onset=include_throttle_onset,
+            include_extended=include_extended,
+        )
     if long_df.empty:
         return pd.DataFrame()
+    if real_corners_only:
+        long_df = long_df[long_df["corner"].isin(real_corner_names(long_df))]
+        if long_df.empty:
+            return pd.DataFrame()
 
     feature_cols = [
         c for c in CORE_STYLE_FEATURES + OPTIONAL_STYLE_FEATURES + EXTENDED_STYLE_FEATURES if c in long_df.columns
     ]
-    long_rel = normalize_typology_session_median(long_df, feature_cols=feature_cols)
+    long_rel = normalize_typology_session_median(
+        long_df, feature_cols=feature_cols, typology_col="corner" if corner_centering == "corner" else "typology"
+    )
     lap_typ = collapse_to_driver_lap_typology(long_rel, feature_cols=feature_cols)
     vectors = lap_vectors_from_typology(
-        lap_typ, feature_cols=feature_cols, exclude_columns=exclude_columns
+        lap_typ, feature_cols=feature_cols, exclude_columns=exclude_columns, min_column_coverage=min_column_coverage
     )
     dropna_report = dict(vectors.attrs.get("lap_dropna") or {})
     if vectors.empty:

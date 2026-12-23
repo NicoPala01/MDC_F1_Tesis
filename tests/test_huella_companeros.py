@@ -147,3 +147,47 @@ def test_braking_before_the_window_is_measured_back_to_the_pedal():
     lap.loc[5:12, "Brake"] = True
     assert braking_before(lap, lap.iloc[8:15]) == 30.0
     assert braking_before(lap, lap.iloc[3:15]) == 0.0
+
+
+def _long_table():
+    """T1 frena y tiene ápice; T2 sólo acelera. BBB no frena en T3."""
+    rows = []
+    for driver in ("AAA", "BBB"):
+        for lap in range(1, 21):
+            for corner, position, drop, level in (("T1", 0.5, 80.0, 100.0), ("T2", 0.0, 0.0, 200.0), ("T3", 0.4, 50.0, 150.0)):
+                rows.append({"Driver": driver, "LapNumber": lap, "Team": "X", "corner": corner, "typology": "medium",
+                             "apex_speed_rel": level, "coast_frac": 0.1, "speed_min_position": position, "speed_drop_kmh": drop,
+                             "brake_point_rel": np.nan if corner == "T3" and driver == "BBB" else level})
+    return pd.DataFrame(rows)
+
+
+def test_acceleration_only_zones_are_not_corners():
+    from f1_style_clustering.features.aggregators import real_corner_names, speed_shape
+
+    assert real_corner_names(_long_table()) == ["T1", "T3"]
+    x = np.linspace(0, 200, 21)
+    assert speed_shape(pd.DataFrame({"Distance": x, "Speed": 150 + abs(x - 100)}), 0.0, 5000.0) == pytest.approx((0.5, 100.0))
+    assert speed_shape(pd.DataFrame({"Distance": x, "Speed": 150 + x}), 0.0, 5000.0) == pytest.approx((0.0, 0.0))
+
+
+def test_corner_centering_removes_a_difference_made_by_which_corners_were_measured():
+    from f1_style_clustering.features.aggregators import build_lap_style_matrix
+
+    gap = {}
+    for centering in ("typology", "corner"):
+        frame = build_lap_style_matrix(None, long_df=_long_table(), corner_centering=centering, real_corners_only=True)
+        medians = frame.groupby("Driver")["medium__brake_point_rel"].median()
+        gap[centering] = abs(medians["AAA"] - medians["BBB"])
+    assert gap["typology"] > 10 and gap["corner"] == 0
+
+
+def test_a_rarely_measured_column_leaves_instead_of_the_laps():
+    from f1_style_clustering.features.aggregators import build_lap_style_matrix
+
+    table = _long_table()
+    table.loc[(table["Driver"] == "BBB") & (table["LapNumber"] > 10), "brake_point_rel"] = np.nan
+    strict = build_lap_style_matrix(None, long_df=table)
+    kept = build_lap_style_matrix(None, long_df=table, min_column_coverage=0.95)
+    assert len(strict) == 30 and "medium__brake_point_rel" in strict
+    assert len(kept) == 40 and "medium__brake_point_rel" not in kept
+    assert kept.attrs["lap_dropna"]["low_coverage_columns"] == ["medium__brake_point_rel"]

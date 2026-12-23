@@ -24,7 +24,7 @@ import pandas as pd
 from archive_session import build_archive_session
 from f1_style_clustering.analysis.round2 import prepare_style_matrix
 from f1_style_clustering.analysis.triple_null import run_triple_null
-from f1_style_clustering.config import load_circuit_config, load_config
+from f1_style_clustering.config import load_circuit_config, load_config, uncorrected_lap_matrix
 from f1_style_clustering.features.screening import style_columns
 from f1_style_clustering.pipeline import run_pipeline
 from f1_style_clustering.season import event_slug, season_exclude_columns
@@ -75,7 +75,7 @@ def main() -> None:
     parser.add_argument("--out", default=str(OUT))
     parser.add_argument("--replicates", type=int, default=50)
     args = parser.parse_args()
-    config, circuits = load_config(), load_circuit_config()
+    config, circuits = uncorrected_lap_matrix(load_config()), load_circuit_config()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     slug = event_slug(args.event)

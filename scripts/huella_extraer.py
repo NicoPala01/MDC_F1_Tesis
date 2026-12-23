@@ -29,7 +29,7 @@ import pandas as pd
 
 from archive_session import build_archive_session
 from f1_style_clustering.analysis.round2 import prepare_style_matrix
-from f1_style_clustering.config import load_circuit_config, load_config
+from f1_style_clustering.config import load_circuit_config, load_config, uncorrected_lap_matrix
 from f1_style_clustering.features import aggregators, metrics
 from f1_style_clustering.features.preprocessor import normalize_typology_session_median
 from f1_style_clustering.features.screening import style_columns
@@ -144,7 +144,7 @@ def extract(job) -> str:
                side / f"zonas_{slug}.csv"]
     if all(t.is_file() for t in targets):
         return f"{slug}: ya estaba"
-    config, circuits = load_config(), load_circuit_config()
+    config, circuits = uncorrected_lap_matrix(load_config()), load_circuit_config()
     exclude = season_exclude_columns(config)
     session = build_archive_session(event, archive, year=year)
     base, by_speed, long, other = both_coast_matrices(session, config, circuits, exclude)

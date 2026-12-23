@@ -25,6 +25,7 @@ from .features.aggregators import (
     EXTENDED_STYLE_FEATURES,
     OPTIONAL_STYLE_FEATURES,
     build_lap_style_matrix,
+    lap_matrix_options,
     build_zone_style_matrix,
 )
 from .features.brake_windows import apply_speed_scaled_windows
@@ -388,6 +389,7 @@ def run_pipeline(
             include_throttle_onset=include_onset,
             include_extended=include_extended,
             exclude_columns=excluded,
+            **lap_matrix_options(feat_cfg),
         )
     dropna_report = dict(df_raw.attrs.get("lap_dropna") or {}) if df_raw is not None else {}
     n_after_driver = df_raw.attrs.get("n_after_driver_filter") if df_raw is not None else 0

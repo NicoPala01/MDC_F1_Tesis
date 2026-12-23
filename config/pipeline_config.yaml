@@ -55,6 +55,17 @@ features:
   # After lap-synchronous centring: remove Compound / TyreLife slopes estimated
   # within driver (driver and team levels are kept).
   within_driver_tyre_effects: true
+  # Corrections of docs/huella_companeros_2025/revision.md. The published 2025
+  # reports ran without them: typology / false / 0.
+  # corner: subtract each corner's session median, so a driver who does not brake
+  # at one corner is not compared on a different set of corners.
+  corner_centering: corner
+  # Drop zones where the field only accelerates: their "apex speed" is the speed
+  # at the window edge.
+  real_corners_only: true
+  # A style column measured on fewer laps than this share leaves the vector, so
+  # dropna(how="any") does not discard the lap.
+  min_column_coverage: 0.95
   # Time-domain throttle and lift metrics per zone (EXTENDED_STYLE_FEATURES).
   # Reported per lap and per driver; not part of the clustered matrix.
   extended_metrics: false

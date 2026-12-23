@@ -1,6 +1,7 @@
 """Configuration loader and utilities for f1_style_clustering."""
 
 import os
+import copy
 from pathlib import Path
 from typing import Any, Dict, Optional
 import yaml
@@ -33,3 +34,10 @@ def load_circuit_config(config_path: Optional[str] = None) -> Dict[str, Any]:
         path = DEFAULT_CONFIG_DIR / "circuits.yaml"
     return load_yaml(path)
 
+
+
+def uncorrected_lap_matrix(config: Dict[str, Any]) -> Dict[str, Any]:
+    """Copy of ``config`` with the lap matrix of the reports published before the 2025 review."""
+    out = copy.deepcopy(config)
+    out.setdefault("features", {}).update(corner_centering="typology", real_corners_only=False, min_column_coverage=0.0)
+    return out

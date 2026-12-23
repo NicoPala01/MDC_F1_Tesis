@@ -63,3 +63,5 @@ notas tesis.txt
 Palavecino Nicolás PTF vf n1 04-02-26.docx
 # Matrices de sensibilidad de la huella: se regeneran con scripts/huella_extraer.py
 docs/huella_companeros_*/sensibilidad/
+docs/clustering_corregido_2025/matrices/
+docs/clustering_corregido_2025/runs/
