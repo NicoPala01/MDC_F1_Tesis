@@ -1,0 +1,33 @@
+variante,equipo,dupla,italia_auc,italia_p,italia_n_a,italia_n_b,barein_auc,barein_p,barein_n_a,barein_n_b,italia_a_barein,barein_a_italia,transferencia
+principal,Aston Martin,ALO-STR,,,20,47,0.9564,0.005,49,49,0.9492,0.9968,0.973
+principal,Ferrari,HAM-LEC,0.892,0.005,49,48,0.9129,0.005,49,49,0.7847,0.7436,0.7641
+principal,Haas F1 Team,BEA-OCO,0.96,0.005,49,48,0.9835,0.005,48,48,0.8351,0.8427,0.8389
+principal,McLaren,NOR-PIA,0.7793,0.005,49,49,0.8336,0.005,48,49,0.7742,0.7272,0.7507
+principal,Mercedes,ANT-RUS,0.9174,0.005,45,48,0.9514,0.005,45,30,0.6933,0.5194,0.6064
+principal,Racing Bulls,HAD-LAW,0.7809,0.0149,48,48,0.8992,0.005,45,49,0.8036,0.8811,0.8424
+principal,Red Bull Racing,TSU-VER,1.0,0.005,48,48,0.966,0.005,47,45,0.7764,0.8863,0.8313
+principal,Williams,ALB-SAI,0.6649,0.0846,38,47,0.9973,0.005,50,35,0.3029,0.3337,0.3183
+solo_forma,Aston Martin,ALO-STR,,,20,47,0.9488,,49,49,0.9554,0.9968,0.9761
+solo_forma,Ferrari,HAM-LEC,0.8683,,49,48,0.8953,,49,49,0.7205,0.6815,0.701
+solo_forma,Haas F1 Team,BEA-OCO,0.9474,,49,48,0.9809,,48,48,0.9006,0.8988,0.8997
+solo_forma,McLaren,NOR-PIA,0.714,,49,49,0.8036,,48,49,0.5336,0.5856,0.5596
+solo_forma,Mercedes,ANT-RUS,0.8963,,45,48,0.9,,45,30,0.6526,0.5606,0.6066
+solo_forma,Racing Bulls,HAD-LAW,0.7704,,48,48,0.8725,,45,49,0.7583,0.8785,0.8184
+solo_forma,Red Bull Racing,TSU-VER,0.9617,,48,48,0.9855,,47,45,0.6662,0.6419,0.6541
+solo_forma,Williams,ALB-SAI,0.683,,38,47,0.9973,,50,35,0.2589,0.3331,0.296
+aire_limpio,Aston Martin,ALO-STR,,,2,10,0.9822,,31,29,,,
+aire_limpio,Ferrari,HAM-LEC,0.9174,,38,42,0.8917,,32,29,0.7554,0.7086,0.732
+aire_limpio,Haas F1 Team,BEA-OCO,0.931,,29,17,,,19,34,0.7833,0.787,0.7851
+aire_limpio,McLaren,NOR-PIA,0.7775,,47,42,0.7611,,23,49,0.7551,0.7351,0.7451
+aire_limpio,Mercedes,ANT-RUS,0.9641,,25,30,,,10,27,,,
+aire_limpio,Racing Bulls,HAD-LAW,,,29,11,0.9538,,31,15,,,
+aire_limpio,Red Bull Racing,TSU-VER,1.0,,27,46,,,15,8,,,
+aire_limpio,Williams,ALB-SAI,,,22,7,1.0,,18,20,,,
+solo_contexto,Aston Martin,ALO-STR,,,20,47,0.4636,,49,49,0.5729,0.9585,0.7657
+solo_contexto,Ferrari,HAM-LEC,0.4576,,49,48,0.4422,,49,49,0.48,0.3722,0.4261
+solo_contexto,Haas F1 Team,BEA-OCO,0.8921,,49,48,0.1591,,48,48,0.4557,0.4031,0.4294
+solo_contexto,McLaren,NOR-PIA,0.5504,,49,49,0.9528,,48,49,0.1399,0.4373,0.2886
+solo_contexto,Mercedes,ANT-RUS,0.5678,,45,48,0.8898,,45,30,0.9311,0.5833,0.7572
+solo_contexto,Racing Bulls,HAD-LAW,0.1235,,48,48,0.3179,,45,49,0.5574,0.6124,0.5849
+solo_contexto,Red Bull Racing,TSU-VER,0.5148,,48,48,0.1391,,47,45,0.3943,0.1137,0.254
+solo_contexto,Williams,ALB-SAI,0.2561,,38,47,0.2293,,50,35,0.5086,0.5605,0.5345

@@ -1,0 +1,52 @@
+{
+  "principal": {
+    "columnas": 16,
+    "duplas": 8,
+    "transferencia_media": 0.7406356349986756,
+    "duplas_sobre_0_5": 7,
+    "p_signflip": 0.01171875,
+    "italia_auc_media": 0.8563472092792834,
+    "barein_auc_media": 0.937517132930082,
+    "rivales_transferencia_media": 0.8119365581874357,
+    "rivales_n": 145
+  },
+  "solo_forma": {
+    "columnas": 13,
+    "duplas": 8,
+    "transferencia_media": 0.6889396121973443,
+    "duplas_sobre_0_5": 7,
+    "p_signflip": 0.02734375,
+    "italia_auc_media": 0.8344621982239852,
+    "barein_auc_media": 0.9229792279698352,
+    "rivales_transferencia_media": 0.7602880193965965,
+    "rivales_n": 145
+  },
+  "aire_limpio": {
+    "columnas": 16,
+    "duplas": 3,
+    "transferencia_media": 0.7540820503556355,
+    "duplas_sobre_0_5": 3,
+    "p_signflip": 0.125,
+    "italia_auc_media": 0.9180045754366407,
+    "barein_auc_media": 0.917751829940449,
+    "rivales_transferencia_media": 0.7967269081592591,
+    "rivales_n": 63
+  },
+  "solo_contexto": {
+    "columnas": 5,
+    "duplas": 8,
+    "transferencia_media": 0.505058832095105,
+    "duplas_sobre_0_5": 4,
+    "p_signflip": 0.46484375,
+    "italia_auc_media": 0.48033779527153586,
+    "barein_auc_media": 0.44920965726646533,
+    "rivales_transferencia_media": 0.5969987709690318,
+    "rivales_n": 145
+  },
+  "veredicto": {
+    "primaria": true,
+    "forma_acompana": true,
+    "aire_limpio_acompana": true,
+    "supera_contexto": true
+  }
+}
