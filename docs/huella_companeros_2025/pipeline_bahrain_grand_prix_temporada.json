@@ -1,0 +1,29 @@
+{
+  "evento": "Bahrain Grand Prix",
+  "modo": "temporada",
+  "vueltas": 924,
+  "columnas": 16,
+  "k": 2,
+  "silueta": 0.16989441693971802,
+  "supera_los_tres": false,
+  "nulos": {
+    "column_permutation": {
+      "n": 27,
+      "percentile": 100.0,
+      "p95": 0.09418286818425943,
+      "beats_p95": true
+    },
+    "gaussian": {
+      "n": 50,
+      "percentile": 100.0,
+      "p95": 0.12090994110090504,
+      "beats_p95": true
+    },
+    "gaussian_copula": {
+      "n": 41,
+      "percentile": 85.36585365853658,
+      "p95": 0.870847728782549,
+      "beats_p95": false
+    }
+  }
+}

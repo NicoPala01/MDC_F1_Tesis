@@ -1,0 +1,88 @@
+{
+  "evento": "Italian Grand Prix",
+  "modo": "suelta",
+  "vueltas": 842,
+  "columnas": 17,
+  "pilotos": 19,
+  "k": 3,
+  "regla": "davies_bouldin",
+  "tamanos": [
+    353,
+    276,
+    213
+  ],
+  "evaluacion": [
+    {
+      "index": 0,
+      "k": 2,
+      "inertia": 7104.4928239441,
+      "silhouette": 0.1347426701,
+      "davies_bouldin": 2.3816066929,
+      "calinski_harabasz": 122.1985149942,
+      "min_cluster_size": 374,
+      "valid": true,
+      "mean_ari": 0.9957786627,
+      "std_ari": 0.003199197
+    },
+    {
+      "index": 1,
+      "k": 3,
+      "inertia": 6338.9721940427,
+      "silhouette": 0.133740522,
+      "davies_bouldin": 1.9864681602,
+      "calinski_harabasz": 119.0569001697,
+      "min_cluster_size": 213,
+      "valid": true,
+      "mean_ari": 0.9876071321,
+      "std_ari": 0.0088826312
+    },
+    {
+      "index": 2,
+      "k": 4,
+      "inertia": 5958.6496302345,
+      "silhouette": 0.1149140202,
+      "davies_bouldin": 2.0789117154,
+      "calinski_harabasz": 102.1656548911,
+      "min_cluster_size": 123,
+      "valid": true,
+      "mean_ari": 0.9837909593,
+      "std_ari": 0.0078895289
+    },
+    {
+      "index": 3,
+      "k": 5,
+      "inertia": 5650.6925029726,
+      "silhouette": 0.1186426835,
+      "davies_bouldin": 1.7358678541,
+      "calinski_harabasz": 92.1076830166,
+      "min_cluster_size": 2,
+      "valid": false,
+      "mean_ari": null,
+      "std_ari": null
+    },
+    {
+      "index": 4,
+      "k": 6,
+      "inertia": 5381.9331969515,
+      "silhouette": 0.1200613223,
+      "davies_bouldin": 1.4404501421,
+      "calinski_harabasz": 85.6229220525,
+      "min_cluster_size": 1,
+      "valid": false,
+      "mean_ari": null,
+      "std_ari": null
+    },
+    {
+      "index": 5,
+      "k": 7,
+      "inertia": 5153.676813236,
+      "silhouette": 0.1108394336,
+      "davies_bouldin": 1.7844174144,
+      "calinski_harabasz": 80.5871976507,
+      "min_cluster_size": 2,
+      "valid": false,
+      "mean_ari": null,
+      "std_ari": null
+    }
+  ]
+}

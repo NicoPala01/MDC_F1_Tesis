@@ -1,0 +1,73 @@
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from f1_style_clustering.analysis import teammate_fingerprint as tf
+
+
+def _race(shift, seed, n=40, drift=0.0):
+    rng = np.random.default_rng(seed)
+    rows = []
+    for d, team, level in (("AAA", "T1", shift), ("BBB", "T1", 0.0), ("CCC", "T2", 0.0), ("DDD", "T2", 0.0)):
+        for lap in range(1, n + 1):
+            rows.append({"Driver": d, "Team": team, "LapNumber": lap,
+                         "slow__x": rng.normal(level + drift * lap), "slow__y": rng.normal(), "slow__zero": 0.0})
+    return tf.field_scaled(pd.DataFrame(rows), ["slow__x", "slow__y", "slow__zero"])
+
+
+def test_constant_column_is_dropped():
+    assert "z__slow__zero" not in _race(1.0, 0).columns
+
+
+def test_persistent_difference_transfers_and_flips_with_its_sign():
+    assert tf.transfer_auc(_race(2.0, 1), _race(2.0, 2), "AAA", "BBB")["auc"] > 0.85
+    assert tf.transfer_auc(_race(2.0, 1), _race(-2.0, 2), "AAA", "BBB")["auc"] < 0.15
+
+
+def test_within_race_detects_a_real_difference():
+    result = tf.within_race(_race(2.0, 3), "AAA", "BBB", n_permutations=99)
+    assert result["auc"] > 0.85 and result["p"] < 0.05
+
+
+def test_no_difference_is_centred_and_common_drift_is_not_style():
+    aucs = [tf.transfer_auc(_race(0.0, s, drift=0.05), _race(0.0, s + 500, drift=0.05), "AAA", "BBB")["auc"] for s in range(30)]
+    assert abs(np.mean(aucs) - 0.5) < 0.05
+
+
+def test_within_race_p_is_calibrated_without_difference():
+    p = [tf.within_race(_race(0.0, s), "AAA", "BBB", n_permutations=39)["p"] for s in range(60)]
+    assert np.mean(np.array(p) <= 0.05) <= 0.15
+
+
+def test_short_pair_is_not_scored():
+    race = _race(2.0, 4, n=10)
+    assert np.isnan(tf.within_race(race, "AAA", "BBB")["auc"])
+    assert np.isnan(tf.transfer_auc(race, race, "AAA", "BBB")["auc"])
+
+
+def test_exact_signflip_floor():
+    assert tf.exact_signflip([0.1] * 8) == pytest.approx(1 / 256)
+    assert tf.exact_signflip([0.1, -0.1]) == pytest.approx(0.75)
+
+
+def test_pairs_need_the_same_team_in_both_races():
+    one = pd.DataFrame({"Driver": ["A", "B", "C"], "Team": ["x", "x", "y"]})
+    two = pd.DataFrame({"Driver": ["A", "B", "C"], "Team": ["x", "y", "y"]})
+    assert tf.teammate_pairs(one, one) == [("x", "A", "B")]
+    assert tf.teammate_pairs(one, two) == []
+    assert tf.rival_pairs(one, two) == [("A", "C")]
+
+
+def test_car_samples_drops_interpolated_rows():
+    from archive_session import car_samples, traffic_share
+
+    tel = {"time": [0.0, 0.1, 0.24], "rpm": [11000.0, 11010.5, 11020.0], "speed": [300.0, 300.4, 301.0],
+           "gear": [8, 8, 8], "throttle": [99.0, 99.0, 100.0], "brake": [0, 0, 0], "drs": [0, 0, 0],
+           "DriverAhead": ["None", "4", "4"], "DistanceToDriverAhead": [10.0, 10.0, 500.0]}
+    assert car_samples(tel)["time"].tolist() == [0.0, 0.24]
+    assert traffic_share(tel) == pytest.approx(1 / 3)

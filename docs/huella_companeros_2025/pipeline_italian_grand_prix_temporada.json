@@ -1,0 +1,29 @@
+{
+  "evento": "Italian Grand Prix",
+  "modo": "temporada",
+  "vueltas": 867,
+  "columnas": 16,
+  "k": 3,
+  "silueta": 0.13993339692116735,
+  "supera_los_tres": false,
+  "nulos": {
+    "column_permutation": {
+      "n": 50,
+      "percentile": 100.0,
+      "p95": 0.08994636811927698,
+      "beats_p95": true
+    },
+    "gaussian": {
+      "n": 50,
+      "percentile": 100.0,
+      "p95": 0.1174852702418947,
+      "beats_p95": true
+    },
+    "gaussian_copula": {
+      "n": 50,
+      "percentile": 90.0,
+      "p95": 0.7551622324293099,
+      "beats_p95": false
+    }
+  }
+}

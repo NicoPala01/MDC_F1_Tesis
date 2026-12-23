@@ -1,0 +1,87 @@
+{
+  "evento": "Bahrain Grand Prix",
+  "modo": "suelta",
+  "vueltas": 45,
+  "columnas": 17,
+  "pilotos": 2,
+  "k": 2,
+  "regla": "silhouette",
+  "tamanos": [
+    41,
+    4
+  ],
+  "evaluacion": [
+    {
+      "index": 0,
+      "k": 2,
+      "inertia": 485.7280641667,
+      "silhouette": 0.580743626,
+      "davies_bouldin": 0.8853587604,
+      "calinski_harabasz": 25.4183699736,
+      "min_cluster_size": 4,
+      "valid": true,
+      "mean_ari": 1.0,
+      "std_ari": 0.0
+    },
+    {
+      "index": 1,
+      "k": 3,
+      "inertia": 395.5470426541,
+      "silhouette": 0.4398319398,
+      "davies_bouldin": 0.9962421219,
+      "calinski_harabasz": 20.0316155742,
+      "min_cluster_size": 3,
+      "valid": true,
+      "mean_ari": 0.9601322883,
+      "std_ari": 0.0797354234
+    },
+    {
+      "index": 2,
+      "k": 4,
+      "inertia": 336.2060075548,
+      "silhouette": 0.205289645,
+      "davies_bouldin": 1.323452052,
+      "calinski_harabasz": 17.7496016034,
+      "min_cluster_size": 3,
+      "valid": true,
+      "mean_ari": 0.8976399375,
+      "std_ari": 0.0635122779
+    },
+    {
+      "index": 3,
+      "k": 5,
+      "inertia": 286.9818574142,
+      "silhouette": 0.2006962388,
+      "davies_bouldin": 1.0939058806,
+      "calinski_harabasz": 16.930413521,
+      "min_cluster_size": 1,
+      "valid": false,
+      "mean_ari": null,
+      "std_ari": null
+    },
+    {
+      "index": 4,
+      "k": 6,
+      "inertia": 249.4633840215,
+      "silhouette": 0.1558013471,
+      "davies_bouldin": 1.2155066092,
+      "calinski_harabasz": 16.3649142071,
+      "min_cluster_size": 1,
+      "valid": false,
+      "mean_ari": null,
+      "std_ari": null
+    },
+    {
+      "index": 5,
+      "k": 7,
+      "inertia": 219.6851699712,
+      "silhouette": 0.1868739326,
+      "davies_bouldin": 0.9646694584,
+      "calinski_harabasz": 15.9473789226,
+      "min_cluster_size": 1,
+      "valid": false,
+      "mean_ari": null,
+      "std_ari": null
+    }
+  ]
+}
