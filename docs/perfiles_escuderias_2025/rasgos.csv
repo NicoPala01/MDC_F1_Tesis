@@ -1,0 +1,161 @@
+equipo,metrica,carreras,diferencia,bajo,alto,mismo_signo,piloto_1,dif_1,piloto_2,dif_2,rasgo,compartido
+Alpine,fast__apex_speed_rel,10,0.024,-0.299,0.205,0.5,COL,-0.04,GAS,0.016,False,False
+Alpine,medium__apex_speed_rel,13,-0.18,-0.413,0.158,0.692,COL,0.09,GAS,-0.234,False,False
+Alpine,slow__apex_speed_rel,15,0.098,-0.163,0.328,0.6,COL,0.107,GAS,0.223,False,False
+Alpine,medium__brake_point_rel,11,0.011,-0.357,0.341,0.545,COL,-0.047,GAS,-0.007,False,False
+Alpine,slow__brake_point_rel,15,-0.092,-0.297,0.063,0.6,COL,-0.28,GAS,0.055,False,False
+Alpine,fast__coast_frac,9,-0.113,-0.533,-0.02,0.889,COL,-0.058,GAS,-0.301,False,False
+Alpine,medium__coast_frac,13,-0.26,-0.419,-0.059,0.769,COL,-0.031,GAS,-0.258,False,False
+Alpine,slow__coast_frac,15,0.3,-0.035,0.47,0.667,COL,0.315,GAS,-0.026,False,False
+Alpine,fast__full_throttle_frac,5,,,,,,,,,,
+Alpine,medium__full_throttle_frac,6,,,,,,,,,,
+Alpine,slow__full_throttle_frac,9,-0.21,-0.259,0.035,0.667,COL,-0.274,GAS,0.116,False,False
+Alpine,medium__throttle_attack,8,0.008,-0.139,0.142,0.5,COL,0.072,GAS,-0.049,False,False
+Alpine,slow__throttle_attack,11,-0.009,-0.26,0.119,0.545,COL,-0.023,GAS,-0.166,False,False
+Alpine,fast__trail_brake_frac,4,,,,,,,,,,
+Alpine,medium__trail_brake_frac,13,-0.051,-0.13,0.169,0.538,COL,-0.03,GAS,0.047,False,False
+Alpine,slow__trail_brake_frac,15,-0.185,-0.35,-0.131,0.8,COL,-0.117,GAS,-0.314,False,False
+Aston Martin,fast__apex_speed_rel,13,-0.242,-0.565,-0.079,0.846,ALO,-0.288,STR,-0.364,False,False
+Aston Martin,medium__apex_speed_rel,15,-0.391,-0.549,0.034,0.733,ALO,-0.327,STR,-0.459,True,True
+Aston Martin,slow__apex_speed_rel,18,-0.391,-0.561,-0.17,0.944,ALO,-0.349,STR,-0.507,True,True
+Aston Martin,medium__brake_point_rel,13,0.247,0.023,0.535,0.769,ALO,-0.218,STR,0.663,False,False
+Aston Martin,slow__brake_point_rel,18,0.12,-0.045,0.242,0.611,ALO,-0.13,STR,0.373,False,False
+Aston Martin,fast__coast_frac,12,0.812,0.59,1.1,1.0,ALO,0.39,STR,1.51,True,True
+Aston Martin,medium__coast_frac,15,0.814,0.493,0.843,1.0,ALO,0.082,STR,1.247,True,False
+Aston Martin,slow__coast_frac,18,0.417,0.161,0.621,0.944,ALO,0.15,STR,0.533,True,False
+Aston Martin,fast__full_throttle_frac,9,0.017,-0.268,0.413,0.556,ALO,0.047,STR,0.153,False,False
+Aston Martin,medium__full_throttle_frac,8,0.157,-0.048,0.569,0.75,ALO,0.301,STR,0.141,False,False
+Aston Martin,slow__full_throttle_frac,13,0.053,-0.092,0.287,0.615,ALO,0.052,STR,0.183,False,False
+Aston Martin,medium__throttle_attack,9,-0.27,-0.489,0.014,0.778,ALO,0.032,STR,-0.541,False,False
+Aston Martin,slow__throttle_attack,15,-0.27,-0.426,-0.112,0.867,ALO,0.024,STR,-0.503,False,False
+Aston Martin,fast__trail_brake_frac,7,,,,,,,,,,
+Aston Martin,medium__trail_brake_frac,15,-0.348,-0.449,-0.143,0.867,ALO,-0.083,STR,-0.499,True,False
+Aston Martin,slow__trail_brake_frac,18,-0.352,-0.576,-0.067,0.778,ALO,-0.213,STR,-0.343,True,False
+Ferrari,fast__apex_speed_rel,16,0.412,0.228,0.591,0.938,HAM,0.274,LEC,0.644,True,False
+Ferrari,medium__apex_speed_rel,16,0.443,0.327,0.572,0.875,HAM,0.398,LEC,0.63,True,True
+Ferrari,slow__apex_speed_rel,20,0.393,0.138,0.594,0.85,HAM,0.388,LEC,0.347,True,True
+Ferrari,medium__brake_point_rel,14,-0.097,-0.277,0.0,0.714,HAM,0.112,LEC,-0.369,False,False
+Ferrari,slow__brake_point_rel,20,-0.159,-0.323,0.066,0.65,HAM,0.203,LEC,-0.525,False,False
+Ferrari,fast__coast_frac,14,-0.838,-1.11,-0.534,1.0,HAM,-0.899,LEC,-0.777,True,True
+Ferrari,medium__coast_frac,16,-0.927,-1.126,-0.799,1.0,HAM,-0.923,LEC,-0.931,True,True
+Ferrari,slow__coast_frac,20,-0.962,-1.133,-0.797,1.0,HAM,-1.008,LEC,-0.938,True,True
+Ferrari,fast__full_throttle_frac,11,0.374,0.246,0.707,0.909,HAM,0.024,LEC,0.946,True,False
+Ferrari,medium__full_throttle_frac,10,0.067,-0.241,0.143,0.6,HAM,0.017,LEC,0.09,False,False
+Ferrari,slow__full_throttle_frac,14,-0.074,-0.239,0.017,0.714,HAM,-0.145,LEC,0.041,False,False
+Ferrari,medium__throttle_attack,10,-0.053,-0.337,0.21,0.6,HAM,-0.242,LEC,-0.152,False,False
+Ferrari,slow__throttle_attack,15,-0.006,-0.15,0.068,0.533,HAM,-0.087,LEC,-0.01,False,False
+Ferrari,fast__trail_brake_frac,7,,,,,,,,,,
+Ferrari,medium__trail_brake_frac,16,0.554,0.407,0.671,1.0,HAM,0.622,LEC,0.311,True,True
+Ferrari,slow__trail_brake_frac,20,0.623,0.462,0.746,0.95,HAM,0.715,LEC,0.417,True,True
+Haas F1 Team,fast__apex_speed_rel,16,-0.183,-0.293,0.024,0.625,BEA,-0.121,OCO,-0.211,False,False
+Haas F1 Team,medium__apex_speed_rel,17,-0.399,-0.54,-0.119,0.765,BEA,-0.124,OCO,-0.55,True,False
+Haas F1 Team,slow__apex_speed_rel,21,-0.402,-0.522,-0.06,0.714,BEA,-0.441,OCO,-0.265,True,False
+Haas F1 Team,medium__brake_point_rel,15,0.071,-0.038,0.212,0.667,BEA,0.091,OCO,0.089,False,False
+Haas F1 Team,slow__brake_point_rel,21,0.167,0.037,0.392,0.905,BEA,0.184,OCO,0.129,False,False
+Haas F1 Team,fast__coast_frac,14,-0.526,-0.843,-0.456,1.0,BEA,-0.509,OCO,-0.694,True,True
+Haas F1 Team,medium__coast_frac,17,-0.686,-0.795,-0.415,0.941,BEA,-0.314,OCO,-0.923,True,True
+Haas F1 Team,slow__coast_frac,21,-0.705,-0.777,-0.527,1.0,BEA,-0.513,OCO,-0.904,True,True
+Haas F1 Team,fast__full_throttle_frac,11,0.013,-0.221,0.501,0.636,BEA,0.267,OCO,0.124,False,False
+Haas F1 Team,medium__full_throttle_frac,10,-0.131,-0.379,0.081,0.7,BEA,0.001,OCO,-0.046,False,False
+Haas F1 Team,slow__full_throttle_frac,14,-0.216,-0.461,-0.095,0.929,BEA,-0.243,OCO,-0.319,False,False
+Haas F1 Team,medium__throttle_attack,11,0.096,-0.014,0.355,0.727,BEA,0.17,OCO,0.059,False,False
+Haas F1 Team,slow__throttle_attack,16,0.058,-0.03,0.492,0.688,BEA,0.094,OCO,0.192,False,False
+Haas F1 Team,fast__trail_brake_frac,7,,,,,,,,,,
+Haas F1 Team,medium__trail_brake_frac,17,0.687,0.429,0.751,1.0,BEA,0.122,OCO,1.115,True,False
+Haas F1 Team,slow__trail_brake_frac,21,0.239,0.181,0.354,0.762,BEA,0.0,OCO,0.362,False,False
+Kick Sauber,fast__apex_speed_rel,14,-0.159,-0.327,0.156,0.643,BOR,-0.103,HUL,-0.212,False,False
+Kick Sauber,medium__apex_speed_rel,15,-0.553,-0.736,-0.173,0.867,BOR,-0.573,HUL,-0.306,True,True
+Kick Sauber,slow__apex_speed_rel,18,-0.336,-0.75,-0.232,1.0,BOR,-0.555,HUL,-0.424,True,True
+Kick Sauber,medium__brake_point_rel,13,-0.098,-0.229,0.004,0.692,BOR,-0.176,HUL,-0.054,False,False
+Kick Sauber,slow__brake_point_rel,18,-0.02,-0.133,0.139,0.556,BOR,0.027,HUL,-0.16,False,False
+Kick Sauber,fast__coast_frac,12,-0.146,-0.268,-0.013,0.833,BOR,-0.209,HUL,-0.089,False,False
+Kick Sauber,medium__coast_frac,15,-0.197,-0.263,-0.059,0.733,BOR,-0.407,HUL,0.048,False,False
+Kick Sauber,slow__coast_frac,18,-0.073,-0.226,0.039,0.611,BOR,-0.174,HUL,0.06,False,False
+Kick Sauber,fast__full_throttle_frac,10,0.288,0.037,0.373,0.8,BOR,0.021,HUL,0.469,False,False
+Kick Sauber,medium__full_throttle_frac,10,0.046,-0.163,0.251,0.6,BOR,0.116,HUL,-0.044,False,False
+Kick Sauber,slow__full_throttle_frac,13,0.086,0.034,0.253,0.769,BOR,0.155,HUL,0.137,False,False
+Kick Sauber,medium__throttle_attack,10,-0.077,-0.184,0.0,0.7,BOR,-0.083,HUL,-0.026,False,False
+Kick Sauber,slow__throttle_attack,14,0.022,-0.06,0.098,0.5,BOR,-0.016,HUL,-0.009,False,False
+Kick Sauber,fast__trail_brake_frac,6,,,,,,,,,,
+Kick Sauber,medium__trail_brake_frac,15,0.463,0.384,0.687,0.933,BOR,0.762,HUL,0.451,True,True
+Kick Sauber,slow__trail_brake_frac,18,0.275,0.098,0.455,0.778,BOR,0.393,HUL,0.085,False,False
+McLaren,fast__apex_speed_rel,16,0.577,0.159,0.933,0.812,NOR,0.593,PIA,0.557,True,True
+McLaren,medium__apex_speed_rel,17,0.794,0.764,0.95,1.0,NOR,0.733,PIA,0.906,True,True
+McLaren,slow__apex_speed_rel,20,0.625,0.417,0.935,1.0,NOR,0.618,PIA,0.677,True,True
+McLaren,medium__brake_point_rel,15,-0.063,-0.16,0.259,0.667,NOR,-0.067,PIA,0.006,False,False
+McLaren,slow__brake_point_rel,20,0.153,0.038,0.281,0.75,NOR,0.043,PIA,0.336,False,False
+McLaren,fast__coast_frac,14,0.53,0.208,1.043,0.929,NOR,0.567,PIA,0.327,True,True
+McLaren,medium__coast_frac,17,0.39,0.235,0.8,1.0,NOR,0.397,PIA,0.478,True,True
+McLaren,slow__coast_frac,20,0.191,-0.046,0.401,0.65,NOR,0.281,PIA,0.147,False,False
+McLaren,fast__full_throttle_frac,11,-0.098,-0.575,0.268,0.545,NOR,0.067,PIA,-0.369,False,False
+McLaren,medium__full_throttle_frac,10,0.112,-0.21,0.298,0.7,NOR,0.254,PIA,-0.067,False,False
+McLaren,slow__full_throttle_frac,14,-0.003,-0.129,0.143,0.5,NOR,0.079,PIA,-0.024,False,False
+McLaren,medium__throttle_attack,11,0.514,0.104,0.658,1.0,NOR,0.141,PIA,0.635,True,False
+McLaren,slow__throttle_attack,16,0.314,-0.064,0.701,0.688,NOR,0.095,PIA,0.464,False,False
+McLaren,fast__trail_brake_frac,7,,,,,,,,,,
+McLaren,medium__trail_brake_frac,17,-0.257,-0.526,0.028,0.706,NOR,-0.231,PIA,-0.254,False,False
+McLaren,slow__trail_brake_frac,20,-0.062,-0.302,0.023,0.7,NOR,-0.106,PIA,-0.047,False,False
+Mercedes,fast__apex_speed_rel,15,0.185,0.055,0.468,0.733,ANT,0.043,RUS,0.329,False,False
+Mercedes,medium__apex_speed_rel,16,0.379,0.256,0.632,0.938,ANT,0.289,RUS,0.459,True,False
+Mercedes,slow__apex_speed_rel,20,0.171,0.051,0.325,0.8,ANT,0.182,RUS,0.16,False,False
+Mercedes,medium__brake_point_rel,14,-0.105,-0.427,0.026,0.714,ANT,-0.083,RUS,-0.115,False,False
+Mercedes,slow__brake_point_rel,20,-0.429,-0.582,-0.164,0.85,ANT,-0.392,RUS,-0.427,True,True
+Mercedes,fast__coast_frac,13,0.074,-0.112,0.26,0.615,ANT,0.217,RUS,-0.035,False,False
+Mercedes,medium__coast_frac,16,-0.024,-0.071,0.11,0.562,ANT,-0.048,RUS,0.059,False,False
+Mercedes,slow__coast_frac,20,0.019,-0.09,0.101,0.55,ANT,0.14,RUS,-0.075,False,False
+Mercedes,fast__full_throttle_frac,11,-0.012,-0.228,0.137,0.545,ANT,0.016,RUS,-0.137,False,False
+Mercedes,medium__full_throttle_frac,9,0.061,-0.093,0.243,0.556,ANT,0.083,RUS,0.045,False,False
+Mercedes,slow__full_throttle_frac,13,0.07,-0.498,0.226,0.615,ANT,-0.021,RUS,0.011,False,False
+Mercedes,medium__throttle_attack,10,0.231,-0.016,0.351,0.7,ANT,0.417,RUS,0.035,False,False
+Mercedes,slow__throttle_attack,15,0.2,0.052,0.3,0.733,ANT,0.243,RUS,0.045,False,False
+Mercedes,fast__trail_brake_frac,6,,,,,,,,,,
+Mercedes,medium__trail_brake_frac,16,-0.306,-0.324,-0.13,0.875,ANT,-0.269,RUS,-0.253,True,False
+Mercedes,slow__trail_brake_frac,20,0.03,-0.108,0.17,0.55,ANT,-0.115,RUS,0.198,False,False
+Racing Bulls,fast__apex_speed_rel,15,-0.312,-0.465,-0.142,0.867,HAD,-0.149,LAW,-0.463,True,False
+Racing Bulls,medium__apex_speed_rel,15,-0.298,-0.326,-0.093,0.933,HAD,-0.383,LAW,-0.305,False,False
+Racing Bulls,slow__apex_speed_rel,19,0.032,-0.142,0.245,0.526,HAD,-0.092,LAW,0.094,False,False
+Racing Bulls,medium__brake_point_rel,14,-0.007,-0.148,0.121,0.571,HAD,0.091,LAW,-0.131,False,False
+Racing Bulls,slow__brake_point_rel,19,-0.059,-0.115,0.189,0.632,HAD,-0.034,LAW,-0.015,False,False
+Racing Bulls,fast__coast_frac,14,0.521,0.332,0.731,0.929,HAD,0.617,LAW,0.258,True,False
+Racing Bulls,medium__coast_frac,15,0.249,0.098,0.65,0.933,HAD,0.392,LAW,0.204,False,False
+Racing Bulls,slow__coast_frac,19,0.446,0.215,0.722,1.0,HAD,0.305,LAW,0.532,True,True
+Racing Bulls,fast__full_throttle_frac,10,-0.186,-0.352,0.185,0.6,HAD,-0.095,LAW,-0.235,False,False
+Racing Bulls,medium__full_throttle_frac,9,0.114,0.027,0.525,0.889,HAD,0.104,LAW,0.066,False,False
+Racing Bulls,slow__full_throttle_frac,13,0.092,-0.117,0.202,0.615,HAD,0.148,LAW,0.149,False,False
+Racing Bulls,medium__throttle_attack,10,-0.736,-0.828,-0.448,1.0,HAD,-0.56,LAW,-0.696,True,True
+Racing Bulls,slow__throttle_attack,15,-0.6,-0.831,-0.081,0.867,HAD,-0.417,LAW,-0.692,True,True
+Racing Bulls,fast__trail_brake_frac,7,,,,,,,,,,
+Racing Bulls,medium__trail_brake_frac,15,-0.171,-0.238,-0.118,0.733,HAD,-0.316,LAW,-0.031,False,False
+Racing Bulls,slow__trail_brake_frac,19,-0.056,-0.202,0.034,0.526,HAD,-0.064,LAW,0.001,False,False
+Red Bull Racing,fast__apex_speed_rel,13,0.315,0.012,0.38,0.769,TSU,-0.057,VER,0.647,True,False
+Red Bull Racing,medium__apex_speed_rel,14,0.338,0.25,0.403,0.857,TSU,-0.279,VER,0.754,True,False
+Red Bull Racing,slow__apex_speed_rel,18,0.046,-0.164,0.382,0.556,TSU,-0.403,VER,0.6,False,False
+Red Bull Racing,medium__brake_point_rel,12,0.029,-0.193,0.145,0.583,TSU,-0.008,VER,0.055,False,False
+Red Bull Racing,slow__brake_point_rel,18,-0.032,-0.14,0.061,0.667,TSU,0.03,VER,-0.103,False,False
+Red Bull Racing,fast__coast_frac,12,0.366,0.027,0.646,0.833,TSU,0.376,VER,0.221,True,False
+Red Bull Racing,medium__coast_frac,14,0.337,0.122,0.512,0.786,TSU,0.541,VER,0.205,True,False
+Red Bull Racing,slow__coast_frac,18,0.313,0.159,0.46,0.889,TSU,0.368,VER,0.11,True,False
+Red Bull Racing,fast__full_throttle_frac,9,-0.093,-0.463,0.078,0.667,TSU,-0.294,VER,0.172,False,False
+Red Bull Racing,medium__full_throttle_frac,7,,,,,,,,,,
+Red Bull Racing,slow__full_throttle_frac,12,0.195,0.099,0.411,0.917,TSU,0.095,VER,0.407,False,False
+Red Bull Racing,medium__throttle_attack,9,0.046,-0.261,0.346,0.556,TSU,-0.069,VER,0.189,False,False
+Red Bull Racing,slow__throttle_attack,14,0.258,0.009,0.703,0.786,TSU,0.004,VER,0.762,False,False
+Red Bull Racing,fast__trail_brake_frac,6,,,,,,,,,,
+Red Bull Racing,medium__trail_brake_frac,14,-0.353,-0.433,-0.218,1.0,TSU,-0.347,VER,-0.139,True,False
+Red Bull Racing,slow__trail_brake_frac,18,-0.252,-0.457,-0.06,1.0,TSU,-0.349,VER,-0.002,False,False
+Williams,fast__apex_speed_rel,14,-0.349,-0.512,-0.165,0.857,ALB,-0.144,SAI,-0.425,True,False
+Williams,medium__apex_speed_rel,15,-0.344,-0.558,-0.199,0.8,ALB,-0.21,SAI,-0.549,True,False
+Williams,slow__apex_speed_rel,19,-0.237,-0.329,0.008,0.684,ALB,-0.144,SAI,-0.329,False,False
+Williams,medium__brake_point_rel,13,0.083,0.002,0.231,0.769,ALB,0.089,SAI,0.119,False,False
+Williams,slow__brake_point_rel,19,0.004,-0.063,0.262,0.526,ALB,0.009,SAI,0.117,False,False
+Williams,fast__coast_frac,12,-0.117,-0.345,-0.029,0.75,ALB,-0.056,SAI,-0.304,False,False
+Williams,medium__coast_frac,15,-0.153,-0.356,-0.038,0.733,ALB,-0.002,SAI,-0.267,False,False
+Williams,slow__coast_frac,19,-0.465,-0.614,-0.289,1.0,ALB,-0.303,SAI,-0.697,True,True
+Williams,fast__full_throttle_frac,10,-0.508,-0.699,-0.191,0.9,ALB,-0.892,SAI,-0.063,True,False
+Williams,medium__full_throttle_frac,9,-0.572,-1.32,-0.322,1.0,ALB,-1.006,SAI,-0.045,True,False
+Williams,slow__full_throttle_frac,12,-0.288,-0.659,0.046,0.667,ALB,-0.538,SAI,-0.005,False,False
+Williams,medium__throttle_attack,9,-0.015,-0.291,0.572,0.556,ALB,0.184,SAI,-0.272,False,False
+Williams,slow__throttle_attack,14,-0.061,-0.209,0.047,0.643,ALB,0.03,SAI,-0.177,False,False
+Williams,fast__trail_brake_frac,5,,,,,,,,,,
+Williams,medium__trail_brake_frac,15,0.211,-0.124,0.405,0.6,ALB,-0.156,SAI,0.416,False,False
+Williams,slow__trail_brake_frac,19,0.087,-0.153,0.248,0.526,ALB,-0.081,SAI,0.134,False,False

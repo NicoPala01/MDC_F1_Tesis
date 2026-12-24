@@ -1,0 +1,11 @@
+equipo,pilotos,parecido_companeros,lectura,percentil_entre_rivales,acierto_equipo,sin_ritmo,solo_pedales,solo_velocidad
+Alpine,COL-GAS,0.6045,a medias,65.5556,0.2571,0.6434,0.51,0.8367
+Aston Martin,ALO-STR,0.5341,no coinciden,55.0,0.5385,0.4524,0.4446,0.6795
+Ferrari,HAM-LEC,0.8535,coinciden,97.7778,0.8293,0.7929,0.7857,0.7495
+Haas F1 Team,BEA-OCO,0.6706,a medias,76.1111,0.5,0.6296,0.6243,0.7606
+Kick Sauber,BOR-HUL,0.8537,coinciden,97.7778,0.7179,0.822,0.8019,0.7122
+McLaren,NOR-PIA,0.8575,coinciden,97.7778,0.6585,0.7741,0.7489,0.829
+Mercedes,ANT-RUS,0.8229,coinciden,96.1111,0.4878,0.7384,0.7965,0.7663
+Racing Bulls,HAD-LAW,0.8489,coinciden,97.7778,0.5,0.8122,0.7948,0.7181
+Red Bull Racing,TSU-VER,0.3614,no coinciden,27.2222,0.2051,0.6119,0.5537,0.161
+Williams,ALB-SAI,0.6532,a medias,73.8889,0.425,0.5738,0.5936,0.6897
