@@ -1,0 +1,49 @@
+equipo,dupla,columna,carreras,diferencia_mediana_iqr,mismo_signo,rasgo
+Alpine,COL-GAS,medium__apex_speed_rel,12,0.317,0.75,True
+Alpine,COL-GAS,slow__brake_point_rel,14,-0.357,0.929,True
+Alpine,COL-GAS,slow__coast_frac,14,0.395,0.786,True
+Aston Martin,ALO-STR,medium__brake_point_rel,13,-0.676,1.0,True
+Aston Martin,ALO-STR,medium__coast_frac,13,-0.903,0.923,True
+Aston Martin,ALO-STR,slow__full_throttle_frac,7,-0.343,0.857,True
+Aston Martin,ALO-STR,slow__throttle_attack,9,0.437,0.889,True
+Aston Martin,ALO-STR,medium__trail_brake_frac,13,0.589,1.0,True
+Aston Martin,ALO-STR,slow__trail_brake_frac,16,0.411,0.812,True
+Aston Martin,ALO-STR,fast__coast_frac,7,-1.437,1.0,True
+Aston Martin,ALO-STR,fast__trail_brake_frac,6,0.449,1.0,True
+Ferrari,HAM-LEC,slow__brake_point_rel,18,0.627,0.944,True
+Ferrari,HAM-LEC,slow__trail_brake_frac,18,0.312,0.778,True
+Ferrari,HAM-LEC,fast__apex_speed_rel,10,-0.6,0.8,True
+Ferrari,HAM-LEC,fast__trail_brake_frac,6,0.358,0.833,True
+Haas F1 Team,BEA-OCO,medium__apex_speed_rel,15,0.477,0.8,True
+Haas F1 Team,BEA-OCO,medium__coast_frac,15,0.547,1.0,True
+Haas F1 Team,BEA-OCO,slow__coast_frac,19,0.314,0.842,True
+Haas F1 Team,BEA-OCO,medium__trail_brake_frac,15,-0.808,1.0,True
+Haas F1 Team,BEA-OCO,fast__coast_frac,8,0.317,1.0,True
+Haas F1 Team,BEA-OCO,fast__trail_brake_frac,6,-1.047,1.0,True
+Kick Sauber,BOR-HUL,medium__coast_frac,13,-0.405,1.0,True
+Kick Sauber,BOR-HUL,medium__full_throttle_frac,6,0.348,0.833,True
+Kick Sauber,BOR-HUL,fast__coast_frac,8,-0.39,0.875,True
+McLaren,NOR-PIA,slow__brake_point_rel,18,-0.404,0.889,True
+McLaren,NOR-PIA,medium__throttle_attack,8,-0.335,0.875,True
+McLaren,NOR-PIA,slow__throttle_attack,10,-0.325,0.8,True
+McLaren,NOR-PIA,slow__trail_brake_frac,18,-0.32,0.722,True
+Mercedes,ANT-RUS,slow__coast_frac,18,0.419,0.944,True
+Mercedes,ANT-RUS,slow__full_throttle_frac,7,-0.389,0.857,True
+Mercedes,ANT-RUS,slow__trail_brake_frac,18,-0.307,0.833,True
+Mercedes,ANT-RUS,fast__apex_speed_rel,9,-0.478,0.889,True
+Racing Bulls,HAD-LAW,medium__brake_point_rel,13,0.341,0.769,True
+Racing Bulls,HAD-LAW,medium__coast_frac,13,0.34,0.846,True
+Racing Bulls,HAD-LAW,slow__coast_frac,17,-0.327,0.765,True
+Racing Bulls,HAD-LAW,fast__coast_frac,8,0.583,1.0,True
+Racing Bulls,HAD-LAW,fast__trail_brake_frac,6,-0.494,1.0,True
+Red Bull Racing,TSU-VER,medium__apex_speed_rel,12,-0.794,1.0,True
+Red Bull Racing,TSU-VER,slow__apex_speed_rel,16,-1.025,0.938,True
+Red Bull Racing,TSU-VER,slow__trail_brake_frac,16,-0.303,0.875,True
+Red Bull Racing,TSU-VER,fast__apex_speed_rel,8,-0.741,0.75,True
+Williams,ALB-SAI,medium__apex_speed_rel,13,0.335,0.769,True
+Williams,ALB-SAI,medium__coast_frac,13,0.361,0.769,True
+Williams,ALB-SAI,slow__coast_frac,17,0.398,0.941,True
+Williams,ALB-SAI,slow__full_throttle_frac,6,-0.324,1.0,True
+Williams,ALB-SAI,medium__throttle_attack,6,0.455,0.833,True
+Williams,ALB-SAI,medium__trail_brake_frac,13,-0.544,0.923,True
+Williams,ALB-SAI,fast__coast_frac,6,0.61,1.0,True

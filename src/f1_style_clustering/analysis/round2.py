@@ -156,6 +156,7 @@ def choose_k_with_pipeline_retry(
                 random_state=seed,
                 n_init=n_init,
                 n_seeds=n_seeds,
+                stability_on_ties_only=bool(clus.get("seed_stability_on_ties_only", False)),
             )
             return {
                 "k": int(k_star),

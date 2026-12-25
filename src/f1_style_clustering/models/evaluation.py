@@ -125,6 +125,7 @@ def select_k_rule_based(
     random_state: int = 42,
     n_init: int = 20,
     n_seeds: int = 10,
+    stability_on_ties_only: bool = False,
 ):
     """Choose k only from the pool where min_cluster_size is satisfied.
 
@@ -133,6 +134,9 @@ def select_k_rule_based(
 
     If the valid pool is empty, ``k_max`` is lowered toward ``k_min``. If it
     is still empty, raise ``InvalidKPoolError`` — never fit an invalid k.
+
+    ``stability_on_ties_only`` measures the seed ARI only for the k that tie.
+    The chosen k is the same; ``mean_ari`` stays empty for the others.
 
     Returns ``(k_star, eval_df, rule)``.
     """
@@ -163,7 +167,7 @@ def select_k_rule_based(
             valid = bool(sizes.min() >= min_cluster_size) if len(sizes) else False
             mean_ari = np.nan
             std_ari = np.nan
-            if valid and n_seeds and int(n_seeds) >= 2:
+            if valid and n_seeds and int(n_seeds) >= 2 and not stability_on_ties_only:
                 mean_ari, std_ari = kmeans_seed_stability(
                     df_features,
                     n_clusters=k,
@@ -198,15 +202,28 @@ def select_k_rule_based(
             f"(n={n_samples}). Lower k_max or abort — refusing to fit an invalid k."
         )
 
+    def _pick(part: pd.DataFrame, column: str, maximize: bool) -> int:
+        if stability_on_ties_only and n_seeds and int(n_seeds) >= 2:
+            values = part[column].astype(float)
+            tied = part.index[np.isclose(values, values.max() if maximize else values.min(), equal_nan=False)]
+            if len(tied) > 1:
+                for row in tied:
+                    df_eval.loc[row, ["mean_ari", "std_ari"]] = kmeans_seed_stability(
+                        df_features, n_clusters=int(part.loc[row, "k"]), n_seeds=int(n_seeds),
+                        base_seed=random_state, n_init=n_init,
+                    )
+                part = df_eval.loc[part.index]
+        return _pick_tied_k(part, column, maximize=maximize)
+
     sil_ok = pool["silhouette"].notna()
     best_sil = float(pool.loc[sil_ok, "silhouette"].max()) if sil_ok.any() else np.nan
     if pd.notna(best_sil) and best_sil >= silhouette_threshold:
         above = pool.loc[sil_ok & (pool["silhouette"] >= silhouette_threshold)]
-        k_star = _pick_tied_k(above if not above.empty else pool.loc[sil_ok], "silhouette", maximize=True)
+        k_star = _pick(above if not above.empty else pool.loc[sil_ok], "silhouette", True)
         rule = "silhouette"
     else:
         db_ok = pool["davies_bouldin"].notna()
-        k_star = _pick_tied_k(pool.loc[db_ok] if db_ok.any() else pool, "davies_bouldin", maximize=False)
+        k_star = _pick(pool.loc[db_ok] if db_ok.any() else pool, "davies_bouldin", False)
         rule = "davies_bouldin"
 
     return k_star, df_eval, rule

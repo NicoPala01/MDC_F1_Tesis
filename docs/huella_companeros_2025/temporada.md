@@ -1,5 +1,7 @@
 # Huella entre compañeros: temporada 2025
 
+> **Agregado el 2026-12-25.** Con las [zonas corregidas](../zonas_corregidas_2025/README.md) el AUC medio da 0,746, también en las 10 duplas y con las cuatro condiciones cumplidas. Este informe queda como estaba: 0,737 es la cifra confirmatoria.
+
 Reglas en [`protocolo_temporada.md`](protocolo_temporada.md), commit `15078d0`, anterior a medir estas carreras. La primera prueba, con Italia y Baréin, está en [`README.md`](README.md).
 
 ## Resultado

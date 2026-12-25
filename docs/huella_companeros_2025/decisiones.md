@@ -48,3 +48,7 @@ No se cambia el umbral de coast ni la ventana de frenada: su efecto fue nulo o c
 ## Agrupar pilotos y no vueltas
 
 Los agrupamientos anteriores eran de vueltas, carrera por carrera. Nico pidió probar si los pilotos se agrupan en perfiles con toda la temporada. Reglas y resultado en [`perfiles_pilotos_2025`](../perfiles_pilotos_2025/README.md): no aparecen grupos, con poca potencia por ser 20 pilotos.
+
+## Corregir las zonas (2026-12-25, después de ver los resultados)
+
+El issue 10 había dejado abiertas Hungría y Canadá. Al revisarlas apareció una falla general en las ventanas de salida. Se le mostraron al autor tres opciones, con el efecto medido de cada una: aplicar los tres arreglos, corregir solo Hungría y Canadá, o no tocar nada y contarlo como límite. Eligió los tres. Como los resultados ya se conocían, es una corrección y no una prueba nueva. Reglas y cifras en [`zonas_corregidas_2025`](../zonas_corregidas_2025/README.md).

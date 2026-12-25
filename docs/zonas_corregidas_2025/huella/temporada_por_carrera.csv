@@ -1,0 +1,155 @@
+equipo,dupla,carrera,auc,n_a,n_b
+Alpine,COL-GAS,abu_dhabi_grand_prix,0.5327,49,48
+Alpine,COL-GAS,austrian_grand_prix,0.7137,60,61
+Alpine,COL-GAS,azerbaijan_grand_prix,0.3531,42,41
+Alpine,COL-GAS,canadian_grand_prix,0.8172,55,53
+Alpine,COL-GAS,dutch_grand_prix,0.7633,49,52
+Alpine,COL-GAS,emilia_romagna_grand_prix,0.6898,48,46
+Alpine,COL-GAS,hungarian_grand_prix,0.8248,62,64
+Alpine,COL-GAS,mexico_city_grand_prix,0.8772,51,53
+Alpine,COL-GAS,qatar_grand_prix,0.6337,48,48
+Alpine,COL-GAS,singapore_grand_prix,0.7863,54,50
+Alpine,COL-GAS,spanish_grand_prix,0.6531,52,54
+Alpine,COL-GAS,são_paulo_grand_prix,0.8581,59,59
+Alpine,COL-GAS,united_states_grand_prix,0.8194,47,47
+Aston Martin,ALO-STR,abu_dhabi_grand_prix,0.6505,55,54
+Aston Martin,ALO-STR,austrian_grand_prix,0.8677,62,60
+Aston Martin,ALO-STR,azerbaijan_grand_prix,0.6786,42,42
+Aston Martin,ALO-STR,canadian_grand_prix,0.8653,51,53
+Aston Martin,ALO-STR,dutch_grand_prix,0.9761,47,49
+Aston Martin,ALO-STR,emilia_romagna_grand_prix,0.9819,47,47
+Aston Martin,ALO-STR,hungarian_grand_prix,0.9245,67,67
+Aston Martin,ALO-STR,japanese_grand_prix,0.9887,46,46
+Aston Martin,ALO-STR,mexico_city_grand_prix,0.9879,28,53
+Aston Martin,ALO-STR,monaco_grand_prix,0.8555,26,62
+Aston Martin,ALO-STR,qatar_grand_prix,0.8636,50,45
+Aston Martin,ALO-STR,saudi_arabian_grand_prix,0.8494,44,43
+Aston Martin,ALO-STR,singapore_grand_prix,0.8099,57,55
+Aston Martin,ALO-STR,são_paulo_grand_prix,0.948,57,59
+Aston Martin,ALO-STR,united_states_grand_prix,0.9635,48,48
+Ferrari,HAM-LEC,abu_dhabi_grand_prix,0.7047,50,51
+Ferrari,HAM-LEC,austrian_grand_prix,0.7256,61,61
+Ferrari,HAM-LEC,azerbaijan_grand_prix,0.8084,42,42
+Ferrari,HAM-LEC,canadian_grand_prix,0.5339,58,55
+Ferrari,HAM-LEC,chinese_grand_prix,0.6539,49,49
+Ferrari,HAM-LEC,dutch_grand_prix,0.8226,21,40
+Ferrari,HAM-LEC,emilia_romagna_grand_prix,0.865,50,48
+Ferrari,HAM-LEC,hungarian_grand_prix,0.7995,65,65
+Ferrari,HAM-LEC,japanese_grand_prix,0.9565,46,48
+Ferrari,HAM-LEC,las_vegas_grand_prix,0.8595,42,30
+Ferrari,HAM-LEC,mexico_city_grand_prix,0.7727,50,49
+Ferrari,HAM-LEC,monaco_grand_prix,0.8499,64,64
+Ferrari,HAM-LEC,qatar_grand_prix,0.8151,49,49
+Ferrari,HAM-LEC,saudi_arabian_grand_prix,0.6374,44,45
+Ferrari,HAM-LEC,singapore_grand_prix,0.6351,53,56
+Ferrari,HAM-LEC,spanish_grand_prix,0.4456,55,55
+Ferrari,HAM-LEC,united_states_grand_prix,0.8187,44,47
+Haas F1 Team,BEA-OCO,abu_dhabi_grand_prix,0.84,54,53
+Haas F1 Team,BEA-OCO,austrian_grand_prix,0.9469,59,60
+Haas F1 Team,BEA-OCO,azerbaijan_grand_prix,0.7749,42,44
+Haas F1 Team,BEA-OCO,canadian_grand_prix,0.6319,54,58
+Haas F1 Team,BEA-OCO,chinese_grand_prix,0.8057,50,49
+Haas F1 Team,BEA-OCO,dutch_grand_prix,0.9843,53,53
+Haas F1 Team,BEA-OCO,emilia_romagna_grand_prix,0.9842,48,25
+Haas F1 Team,BEA-OCO,hungarian_grand_prix,0.9549,43,66
+Haas F1 Team,BEA-OCO,japanese_grand_prix,0.9584,50,50
+Haas F1 Team,BEA-OCO,las_vegas_grand_prix,0.9544,35,42
+Haas F1 Team,BEA-OCO,mexico_city_grand_prix,0.9429,55,63
+Haas F1 Team,BEA-OCO,monaco_grand_prix,0.631,63,64
+Haas F1 Team,BEA-OCO,qatar_grand_prix,0.9343,32,49
+Haas F1 Team,BEA-OCO,saudi_arabian_grand_prix,0.7995,45,47
+Haas F1 Team,BEA-OCO,singapore_grand_prix,0.9034,55,54
+Haas F1 Team,BEA-OCO,spanish_grand_prix,0.8846,52,54
+Haas F1 Team,BEA-OCO,são_paulo_grand_prix,0.976,59,60
+Haas F1 Team,BEA-OCO,united_states_grand_prix,0.9705,48,48
+Kick Sauber,BOR-HUL,abu_dhabi_grand_prix,0.8389,53,50
+Kick Sauber,BOR-HUL,austrian_grand_prix,0.5824,61,61
+Kick Sauber,BOR-HUL,azerbaijan_grand_prix,0.513,42,42
+Kick Sauber,BOR-HUL,canadian_grand_prix,0.7416,59,57
+Kick Sauber,BOR-HUL,chinese_grand_prix,0.4343,50,49
+Kick Sauber,BOR-HUL,dutch_grand_prix,0.9675,49,49
+Kick Sauber,BOR-HUL,emilia_romagna_grand_prix,0.7568,48,49
+Kick Sauber,BOR-HUL,hungarian_grand_prix,0.7977,67,61
+Kick Sauber,BOR-HUL,japanese_grand_prix,0.4192,50,49
+Kick Sauber,BOR-HUL,mexico_city_grand_prix,0.6409,51,16
+Kick Sauber,BOR-HUL,monaco_grand_prix,0.5371,63,61
+Kick Sauber,BOR-HUL,saudi_arabian_grand_prix,0.6064,44,44
+Kick Sauber,BOR-HUL,singapore_grand_prix,0.8416,56,55
+Kick Sauber,BOR-HUL,spanish_grand_prix,0.7082,54,54
+Kick Sauber,BOR-HUL,united_states_grand_prix,0.9037,43,50
+McLaren,NOR-PIA,abu_dhabi_grand_prix,0.746,53,54
+McLaren,NOR-PIA,austrian_grand_prix,0.6186,61,60
+McLaren,NOR-PIA,canadian_grand_prix,0.4425,58,57
+McLaren,NOR-PIA,chinese_grand_prix,0.9368,50,50
+McLaren,NOR-PIA,dutch_grand_prix,0.5533,50,51
+McLaren,NOR-PIA,emilia_romagna_grand_prix,0.7057,50,49
+McLaren,NOR-PIA,hungarian_grand_prix,0.5302,65,65
+McLaren,NOR-PIA,japanese_grand_prix,0.5768,48,48
+McLaren,NOR-PIA,mexico_city_grand_prix,0.8291,58,57
+McLaren,NOR-PIA,monaco_grand_prix,0.6114,65,65
+McLaren,NOR-PIA,qatar_grand_prix,0.2752,46,47
+McLaren,NOR-PIA,saudi_arabian_grand_prix,0.7591,44,45
+McLaren,NOR-PIA,singapore_grand_prix,0.7832,56,57
+McLaren,NOR-PIA,spanish_grand_prix,0.2922,55,55
+McLaren,NOR-PIA,são_paulo_grand_prix,0.7986,59,59
+McLaren,NOR-PIA,united_states_grand_prix,0.8798,45,44
+Mercedes,ANT-RUS,abu_dhabi_grand_prix,0.2242,27,55
+Mercedes,ANT-RUS,azerbaijan_grand_prix,0.6937,43,41
+Mercedes,ANT-RUS,canadian_grand_prix,0.9232,56,56
+Mercedes,ANT-RUS,chinese_grand_prix,0.9726,48,51
+Mercedes,ANT-RUS,dutch_grand_prix,0.4646,53,53
+Mercedes,ANT-RUS,emilia_romagna_grand_prix,0.4396,40,48
+Mercedes,ANT-RUS,hungarian_grand_prix,0.749,65,64
+Mercedes,ANT-RUS,japanese_grand_prix,0.6743,47,49
+Mercedes,ANT-RUS,mexico_city_grand_prix,0.486,57,57
+Mercedes,ANT-RUS,monaco_grand_prix,0.7212,60,59
+Mercedes,ANT-RUS,qatar_grand_prix,0.5023,48,46
+Mercedes,ANT-RUS,saudi_arabian_grand_prix,0.2798,44,45
+Mercedes,ANT-RUS,singapore_grand_prix,0.4925,55,57
+Mercedes,ANT-RUS,spanish_grand_prix,0.5921,46,55
+Mercedes,ANT-RUS,são_paulo_grand_prix,0.7899,59,53
+Mercedes,ANT-RUS,united_states_grand_prix,0.4951,46,49
+Racing Bulls,HAD-LAW,abu_dhabi_grand_prix,0.5943,51,52
+Racing Bulls,HAD-LAW,austrian_grand_prix,0.8306,63,64
+Racing Bulls,HAD-LAW,azerbaijan_grand_prix,0.9669,42,41
+Racing Bulls,HAD-LAW,canadian_grand_prix,0.6736,58,43
+Racing Bulls,HAD-LAW,dutch_grand_prix,0.9395,55,52
+Racing Bulls,HAD-LAW,emilia_romagna_grand_prix,0.8196,50,48
+Racing Bulls,HAD-LAW,hungarian_grand_prix,0.938,66,67
+Racing Bulls,HAD-LAW,japanese_grand_prix,0.3971,50,49
+Racing Bulls,HAD-LAW,monaco_grand_prix,0.3452,64,64
+Racing Bulls,HAD-LAW,qatar_grand_prix,0.8137,46,49
+Racing Bulls,HAD-LAW,saudi_arabian_grand_prix,0.6804,43,43
+Racing Bulls,HAD-LAW,singapore_grand_prix,0.8536,56,56
+Racing Bulls,HAD-LAW,spanish_grand_prix,0.6223,54,53
+Racing Bulls,HAD-LAW,são_paulo_grand_prix,0.5593,59,61
+Racing Bulls,HAD-LAW,united_states_grand_prix,0.6522,47,49
+Red Bull Racing,TSU-VER,abu_dhabi_grand_prix,0.9883,53,53
+Red Bull Racing,TSU-VER,azerbaijan_grand_prix,0.9082,41,42
+Red Bull Racing,TSU-VER,canadian_grand_prix,0.894,59,55
+Red Bull Racing,TSU-VER,dutch_grand_prix,0.9458,51,55
+Red Bull Racing,TSU-VER,emilia_romagna_grand_prix,0.9494,50,51
+Red Bull Racing,TSU-VER,hungarian_grand_prix,0.694,64,65
+Red Bull Racing,TSU-VER,japanese_grand_prix,0.7777,47,47
+Red Bull Racing,TSU-VER,mexico_city_grand_prix,0.916,55,53
+Red Bull Racing,TSU-VER,monaco_grand_prix,0.9231,65,64
+Red Bull Racing,TSU-VER,qatar_grand_prix,0.9362,48,50
+Red Bull Racing,TSU-VER,singapore_grand_prix,0.9399,56,55
+Red Bull Racing,TSU-VER,spanish_grand_prix,0.926,52,52
+Red Bull Racing,TSU-VER,são_paulo_grand_prix,0.8273,59,59
+Red Bull Racing,TSU-VER,united_states_grand_prix,0.8876,48,48
+Williams,ALB-SAI,abu_dhabi_grand_prix,0.8615,50,54
+Williams,ALB-SAI,azerbaijan_grand_prix,0.3095,42,41
+Williams,ALB-SAI,canadian_grand_prix,0.4019,43,57
+Williams,ALB-SAI,chinese_grand_prix,0.5311,50,47
+Williams,ALB-SAI,dutch_grand_prix,0.9571,55,50
+Williams,ALB-SAI,emilia_romagna_grand_prix,0.8784,49,48
+Williams,ALB-SAI,hungarian_grand_prix,0.9121,63,63
+Williams,ALB-SAI,japanese_grand_prix,0.9521,50,48
+Williams,ALB-SAI,las_vegas_grand_prix,0.7228,25,43
+Williams,ALB-SAI,monaco_grand_prix,0.6722,63,63
+Williams,ALB-SAI,qatar_grand_prix,0.5219,47,49
+Williams,ALB-SAI,saudi_arabian_grand_prix,0.6439,44,45
+Williams,ALB-SAI,singapore_grand_prix,0.9412,55,55
+Williams,ALB-SAI,spanish_grand_prix,0.5071,21,54
+Williams,ALB-SAI,são_paulo_grand_prix,0.7651,54,54

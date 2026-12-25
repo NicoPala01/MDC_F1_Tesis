@@ -1,0 +1,41 @@
+variante,equipo,dupla,auc,p,carreras,sobre_0_5
+principal,Alpine,COL-GAS,0.7171,0.005,13,12
+principal,Aston Martin,ALO-STR,0.8807,0.005,15,15
+principal,Ferrari,HAM-LEC,0.7473,0.005,17,16
+principal,Haas F1 Team,BEA-OCO,0.8821,0.005,18,18
+principal,Kick Sauber,BOR-HUL,0.6859,0.005,15,13
+principal,McLaren,NOR-PIA,0.6462,0.0149,16,13
+principal,Mercedes,ANT-RUS,0.5938,0.0597,16,9
+principal,Racing Bulls,HAD-LAW,0.7124,0.005,15,13
+principal,Red Bull Racing,TSU-VER,0.8938,0.005,14,14
+principal,Williams,ALB-SAI,0.7052,0.005,15,13
+solo_forma,Alpine,COL-GAS,0.74,,13,13
+solo_forma,Aston Martin,ALO-STR,0.8788,,15,15
+solo_forma,Ferrari,HAM-LEC,0.7254,,17,16
+solo_forma,Haas F1 Team,BEA-OCO,0.8606,,18,18
+solo_forma,Kick Sauber,BOR-HUL,0.6749,,15,13
+solo_forma,McLaren,NOR-PIA,0.6507,,16,13
+solo_forma,Mercedes,ANT-RUS,0.6154,,16,11
+solo_forma,Racing Bulls,HAD-LAW,0.7499,,15,15
+solo_forma,Red Bull Racing,TSU-VER,0.6595,,14,12
+solo_forma,Williams,ALB-SAI,0.7275,,15,13
+aire_limpio,Alpine,COL-GAS,0.6517,,11,10
+aire_limpio,Aston Martin,ALO-STR,0.8258,,13,11
+aire_limpio,Ferrari,HAM-LEC,0.7612,,16,15
+aire_limpio,Haas F1 Team,BEA-OCO,0.8799,,15,15
+aire_limpio,Kick Sauber,BOR-HUL,0.7466,,12,11
+aire_limpio,McLaren,NOR-PIA,0.6795,,16,14
+aire_limpio,Mercedes,ANT-RUS,0.6875,,15,13
+aire_limpio,Racing Bulls,HAD-LAW,0.7196,,14,13
+aire_limpio,Red Bull Racing,TSU-VER,0.8692,,13,13
+aire_limpio,Williams,ALB-SAI,0.7547,,15,13
+solo_contexto,Alpine,COL-GAS,0.549,,13,7
+solo_contexto,Aston Martin,ALO-STR,0.525,,15,11
+solo_contexto,Ferrari,HAM-LEC,0.5213,,17,9
+solo_contexto,Haas F1 Team,BEA-OCO,0.5596,,18,10
+solo_contexto,Kick Sauber,BOR-HUL,0.4805,,15,7
+solo_contexto,McLaren,NOR-PIA,0.4375,,16,8
+solo_contexto,Mercedes,ANT-RUS,0.5434,,16,12
+solo_contexto,Racing Bulls,HAD-LAW,0.4962,,15,8
+solo_contexto,Red Bull Racing,TSU-VER,0.7334,,14,12
+solo_contexto,Williams,ALB-SAI,0.4704,,15,6

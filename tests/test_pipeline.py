@@ -467,6 +467,19 @@ def test_rule_based_k_uses_silhouette_when_above_threshold():
     assert eval_df.loc[eval_df["k"] == 3, "min_cluster_size"].iloc[0] >= 3
 
 
+@pytest.mark.parametrize("threshold", [0.25, 0.95])
+def test_stability_on_ties_only_picks_the_same_k(threshold):
+    rng = np.random.default_rng(3)
+    square = np.array([[0.0, 0.0], [0.0, 9.0], [9.0, 0.0], [9.0, 9.0]])  # k=2 empata entre dos cortes
+    clouds = [np.repeat(square, 4, axis=0), rng.normal(size=(40, 3)), np.vstack([rng.normal(loc=c, size=(12, 2)) for c in square])]
+    for values in clouds:
+        frame = pd.DataFrame(values)
+        full, table, rule = select_k_rule_based(frame, silhouette_threshold=threshold, n_seeds=3, k_max=5)
+        lazy, short, lazy_rule = select_k_rule_based(frame, silhouette_threshold=threshold, n_seeds=3, k_max=5, stability_on_ties_only=True)
+        assert (full, rule) == (lazy, lazy_rule)
+        assert table["silhouette"].equals(short["silhouette"])
+
+
 def test_rule_based_k_falls_back_to_min_davies_bouldin():
     rng = np.random.default_rng(1)
     # Mildly overlapping blobs so silhouette stays below 0.95 but sizes stay ≥ 3.

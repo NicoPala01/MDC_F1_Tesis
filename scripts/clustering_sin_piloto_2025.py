@@ -15,7 +15,9 @@ def run(case) -> dict:
     slug, driver = case
     frame = pd.read_csv(cc.MATRICES / f"{slug}_corregida.csv", index_col="LapId", float_precision="round_trip")
     frame = frame[frame["Driver"] != driver]
-    result = cc.run_triple_null(frame[cc.style_columns(frame)], cc.load_config(), n_replicates=cc.N_REPLICATES, seed=42)
+    config = cc.load_config()
+    config["clustering"]["seed_stability_on_ties_only"] = True
+    result = cc.run_triple_null(frame[cc.style_columns(frame)], config, n_replicates=cc.N_REPLICATES, seed=42)
     return {"carrera": slug, "sin": driver, "vueltas": len(frame), "k": result["real"].get("k"), "silueta": result["real"].get("silhouette"),
             **{name: null["percentile"] for name, null in result["nulls"].items()}, "supera_tres": bool(result["structure"])}
 

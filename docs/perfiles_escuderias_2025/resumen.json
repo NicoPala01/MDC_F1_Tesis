@@ -3,38 +3,38 @@
   "pilotos": 20,
   "metricas": 16,
   "A_equipo": {
-    "acierto": 0.5163727959697733,
-    "azar": 0.10019647355163729,
+    "acierto": 0.4987405541561713,
+    "azar": 0.09985642317380354,
     "p": 0.000999000999000999
   },
   "B_companero": {
-    "fraccion_rivales_mas_lejos": 0.7080884410859223,
-    "p": 0.00039996000399960006,
-    "acierto_entre_10": 0.28311948992443325,
-    "azar_acierto": 0.09980503729140427,
-    "p_acierto": 0.00029997000299970003
+    "fraccion_rivales_mas_lejos": 0.7099076406381193,
+    "p": 0.00029997000299970003,
+    "acierto_entre_10": 0.26920654911838793,
+    "azar_acierto": 0.09981942055651763,
+    "p_acierto": 0.0005999400059994001
   },
   "controles": {
     "sin_ritmo": {
-      "fraccion_rivales_mas_lejos": 0.684718723761545,
-      "p": 0.0004999500049995,
-      "acierto_entre_10": 0.2311476700251889,
-      "azar_acierto": 0.10017508314310453,
-      "p_acierto": 0.0010998900109989002
+      "fraccion_rivales_mas_lejos": 0.6774419255527568,
+      "p": 0.0006999300069993001,
+      "acierto_entre_10": 0.2169198677581864,
+      "azar_acierto": 0.10010384967333123,
+      "p_acierto": 0.004399560043995601
     },
     "solo_pedales": {
-      "fraccion_rivales_mas_lejos": 0.6672264203750349,
-      "p": 0.0010998900109989002,
-      "acierto_entre_10": 0.20475834382871536,
-      "azar_acierto": 0.09998703951511335,
-      "p_acierto": 0.006899310068993101
+      "fraccion_rivales_mas_lejos": 0.6672264203750351,
+      "p": 0.0012998700129987,
+      "acierto_entre_10": 0.1974771725440806,
+      "azar_acierto": 0.10017900366026448,
+      "p_acierto": 0.008999100089991
     },
     "solo_velocidad": {
-      "fraccion_rivales_mas_lejos": 0.6911558914077807,
-      "p": 0.0006999300069993001,
-      "acierto_entre_10": 0.23992443324937027,
-      "azar_acierto": 0.0997841211429471,
-      "p_acierto": 0.00019998000199980003
+      "fraccion_rivales_mas_lejos": 0.695354044220543,
+      "p": 0.00029997000299970003,
+      "acierto_entre_10": 0.2666876574307305,
+      "azar_acierto": 0.09969265388853905,
+      "p_acierto": 9.999000099990002e-05
     }
   },
   "se_reconoce_el_equipo": true

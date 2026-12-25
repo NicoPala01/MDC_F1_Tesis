@@ -1,0 +1,114 @@
+{
+  "principal": {
+    "vueltas": 17323,
+    "duplas": 10,
+    "auc_media": 0.7464517950235998,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": 0.0,
+    "se_sostiene": true
+  },
+  "incompletas": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.7418899969327242,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": -0.004561798090875624,
+    "se_sostiene": true
+  },
+  "coast15": {
+    "vueltas": 17323,
+    "duplas": 10,
+    "auc_media": 0.7491914065105079,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": 0.0027396114869081335,
+    "se_sostiene": true
+  },
+  "velocidad": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.6210089737081342,
+    "sobre_0_5": 9,
+    "p": 0.001953125,
+    "cambio": -0.1254428213154657,
+    "se_sostiene": true
+  },
+  "por_curva": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.762047561903669,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": 0.015595766880069062,
+    "se_sostiene": true
+  },
+  "curvas_reales": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.7544555668291868,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": 0.008003771805586913,
+    "se_sostiene": true
+  },
+  "frenada_completa": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.7431894460805949,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": -0.0032623489430050113,
+    "se_sostiene": true
+  },
+  "todo_corregido": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.7764245896988758,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": 0.02997279467527598,
+    "se_sostiene": true
+  },
+  "corregido_sin_ritmo": {
+    "vueltas": 18693,
+    "duplas": 10,
+    "auc_media": 0.7486724018498013,
+    "sobre_0_5": 10,
+    "p": 0.0009765625,
+    "cambio": 0.0022206068262015433,
+    "se_sostiene": true
+  },
+  "zonas": {
+    "total": 235,
+    "curvas_reales": 148,
+    "reales_por_tipo": {
+      "fast": {
+        "sum": 16,
+        "count": 84
+      },
+      "medium": {
+        "sum": 48,
+        "count": 64
+      },
+      "slow": {
+        "sum": 84,
+        "count": 87
+      }
+    },
+    "vueltas_con_frenada_recortada": 0.0467128278483162,
+    "zonas_con_mas_de_20_pct_recortado": 8
+  },
+  "shapley_corregido": {
+    "coast_frac": 0.3412,
+    "trail_brake_frac": 0.2083,
+    "brake_point_rel": 0.2048,
+    "apex_speed_rel": 0.1646,
+    "throttle_attack": 0.0404,
+    "full_throttle_frac": 0.0406,
+    "slow": 0.5143,
+    "medium": 0.3059,
+    "fast": 0.1798
+  }
+}

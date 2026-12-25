@@ -1,5 +1,7 @@
 # Cuatro ejemplos: en qué consiste la diferencia
 
+> **Agregado el 2026-12-25.** Los ejemplos se eligieron otra vez, con la misma regla, sobre las [zonas corregidas](../zonas_corregidas_2025/huella/ejemplos.md). Cambian los dos de Imola.
+
 Ilustran la huella; no la prueban. La carrera y la curva no se eligieron a ojo: son las más cercanas a la diferencia típica de la dupla en su métrica principal, entre las curvas reales y con el mismo signo. Las líneas son medianas de unas 50 vueltas de carrera. Los metros se cuentan desde el ápice oficial; negativo es antes.
 
 ## Alonso y Stroll: Imola, T2–T3

@@ -1,5 +1,7 @@
 # De dónde sale la huella entre compañeros
 
+> **Agregado el 2026-12-25.** Con las [zonas corregidas](../zonas_corregidas_2025/README.md) y todas las correcciones, el reparto es: coast 34 %, trail braking 21 %, punto de frenada 20 %, velocidad de ápice 16 %, acelerador a fondo 4 %, ataque de acelerador 4 %. Las dos métricas de acelerador se miden en la salida, el tramo que tenía la falla. Es el reparto vigente.
+
 Exploratorio, escrito después de ver [`temporada.md`](temporada.md). Usa las mismas 10 duplas y 19 carreras. Describe la señal; no la vuelve a confirmar.
 
 > **Corregido después de la [revisión](revision.md).** Un tercio de las zonas no eran curvas reales. Con todas las correcciones el reparto cambia: coast 30 %, punto de frenada 19 %, trail braking 19 %, acelerador a fondo 12 %, velocidad de ápice 12 %, ataque de acelerador 8 %; curvas lentas 46 %, medias 31 %, rápidas 23 %. El coast sigue primero, y el punto de frenada pesa tanto como el trail braking. Las dos tablas que siguen son las originales. Los rasgos por dupla corregidos están en `sensibilidad_rasgos_corregidos.csv`.

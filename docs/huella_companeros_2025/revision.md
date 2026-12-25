@@ -1,5 +1,7 @@
 # Revisión del código y del análisis
 
+> **Agregado el 2026-12-25.** Esta revisión no vio dos fallas de las zonas: ventanas de salida invertidas en 17 carreras, y Hungría sin ventanas propias. Las cifras de abajo son las de ese momento y no se reescriben. La repetición con las zonas corregidas está en [`zonas_corregidas_2025`](../zonas_corregidas_2025/README.md): el resultado principal pasa de 0,737 a 0,746 y todo corregido, de 0,773 a 0,776. La cifra confirmatoria sigue siendo 0,737.
+
 Hecha en rol de revisor de tesis, solo sobre código y datos. Cada sospecha que se podía medir se midió, con los criterios fijados antes en [`decisiones.md`](decisiones.md). Se reproduce con `scripts/huella_extraer.py` y `scripts/huella_sensibilidad_2025.py`.
 
 **Veredicto.** La conclusión principal se sostiene: los compañeros se distinguen con telemetría de otra carrera, y ninguna falla encontrada produce el resultado. Las explicaciones de *por qué* se distinguen eran más firmes de lo que los datos permiten, y una estaba mal.

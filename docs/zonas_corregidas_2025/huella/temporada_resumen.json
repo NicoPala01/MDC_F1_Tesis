@@ -1,0 +1,58 @@
+{
+  "carreras": [
+    "abu_dhabi_grand_prix",
+    "austrian_grand_prix",
+    "azerbaijan_grand_prix",
+    "canadian_grand_prix",
+    "chinese_grand_prix",
+    "dutch_grand_prix",
+    "emilia_romagna_grand_prix",
+    "hungarian_grand_prix",
+    "japanese_grand_prix",
+    "las_vegas_grand_prix",
+    "mexico_city_grand_prix",
+    "miami_grand_prix",
+    "monaco_grand_prix",
+    "qatar_grand_prix",
+    "saudi_arabian_grand_prix",
+    "singapore_grand_prix",
+    "spanish_grand_prix",
+    "são_paulo_grand_prix",
+    "united_states_grand_prix"
+  ],
+  "principal": {
+    "duplas": 10,
+    "auc_media": 0.7464517950235998,
+    "duplas_sobre_0_5": 10,
+    "p_signflip": 0.0009765625
+  },
+  "solo_forma": {
+    "duplas": 10,
+    "auc_media": 0.7282720361560042,
+    "duplas_sobre_0_5": 10,
+    "p_signflip": 0.0009765625
+  },
+  "aire_limpio": {
+    "duplas": 10,
+    "auc_media": 0.7575717752347291,
+    "duplas_sobre_0_5": 10,
+    "p_signflip": 0.0009765625
+  },
+  "solo_contexto": {
+    "duplas": 10,
+    "auc_media": 0.531650100055552,
+    "duplas_sobre_0_5": 6,
+    "p_signflip": 0.12890625
+  },
+  "principal_menos_contexto_p": 0.0009765625,
+  "carreras_ya_vistas_auc": {
+    "bahrain_grand_prix": 0.7443618623536161,
+    "italian_grand_prix": 0.801532739135676
+  },
+  "veredicto": {
+    "primaria": true,
+    "forma": true,
+    "aire_limpio": true,
+    "supera_contexto": true
+  }
+}

@@ -107,7 +107,8 @@ Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, norma
 
 ## Temporada 2025: ventanas por circuito, equipo y compañeros
 
-- `docs/circuitos_2025/indice.md`: fichas de las ventanas ZOI de cada circuito. El diagnóstico que las propone está en `docs/zoi_diagnostico_2025/`. Hungría conserva el fallback, y las salidas de T3_T4 y T5 de Canadá siguen por debajo de tres muestras de telemetría (decisión pendiente).
+- `docs/circuitos_2025/indice.md`: fichas de las ventanas ZOI de cada circuito. El diagnóstico que las propone está en `docs/zoi_diagnostico_2025/`. Las ventanas de Hungría y Canadá se corrigieron el 2026-12-25.
+- `docs/zonas_corregidas_2025/README.md`: qué zonas estaban mal, cómo se corrigieron y cuánto cambian los resultados. La cifra confirmatoria de la huella sigue siendo 0,737.
 - `docs/clasificacion_pilotos_zoi_2025.md`: clasificación de pilotos de la temporada con esas ventanas.
 - `docs/peso_equipo_2025/README.md`: peso del equipo frente al piloto en Arabia Saudita, Canadá y China.
 - `docs/companeros_equipo_2025.md`: contraste pareado entre compañeros, con pre-registro en `docs/preregistro_companeros_2025.md`. Las tablas de temporada no traen efectos, porque falta la matriz por vuelta. El piloto de Hungría e Italia (`docs/companeros_equipo_2025/piloto/README.md`) no es confirmatorio.
@@ -115,10 +116,11 @@ Los cinco estudios por familia (frenada, trazada X/Y, acelerador y marcha, norma
 - `docs/huella_companeros_2025/temporada.md`: la misma prueba en las carreras secas de 2025. AUC medio 0,737 en circuitos no vistos, 10 de 10 duplas.
 - `docs/huella_companeros_2025/factores.md`: de dónde sale esa diferencia. El coast es lo que más pesa.
 - `docs/huella_companeros_2025/ejemplos.md`: cuatro duplas, metro a metro en una curva.
-- `docs/perfiles_escuderias_2025/README.md`: en qué se diferencia cada escudería. Se la reconoce en circuitos no vistos a través del compañero; en 5 de 10 equipos los dos pilotos coinciden.
-- `docs/perfiles_pilotos_2025/README.md`: un perfil por piloto con toda la temporada. No aparecen grupos de pilotos; el mejor reparto sigue a los equipos.
+- `docs/perfiles_escuderias_2025/README.md`: en qué se diferencia cada escudería. Se la reconoce en circuitos no vistos a través del compañero; en 3 de 10 equipos los dos pilotos coinciden.
+- `docs/perfiles_pilotos_2025/README.md`: un perfil por piloto con toda la temporada. No aparecen grupos de pilotos; los compañeros se parecen más que dos pilotos al azar.
 - `docs/clustering_corregido_2025/README.md`: las 24 carreras con el pipeline corregido (curvas reales, centrado por curva). Sigue sin haber estilos discretos.
 - `docs/huella_companeros_2025/revision.md`: revisión del código y del análisis, con las fallas por gravedad. `decisiones.md` guarda los criterios y los caminos descartados.
+- `scripts/figuras_tesis_2025.py`: dibuja las figuras 5.1, 5.2, 5.3, 5.5 y 5.10 de la tesis con esas tablas.
 
 ## Notebooks
 

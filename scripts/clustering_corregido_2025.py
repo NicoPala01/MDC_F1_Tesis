@@ -7,6 +7,7 @@
 
 ``matrices`` lee la telemetría una vez por carrera y arma las dos matrices. ``analisis`` corre lo
 declarado, un JSON por carrera y método, y saltea lo que ya está. Semillas y réplicas: las del proyecto.
+``tablas --previas`` toma el GMM y la grilla de otra corrida en las carreras cuya matriz no cambió, y lo comprueba.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ sys.path[:0] = [str(_ROOT / "src"), str(_ROOT / "scripts")]
 import pandas as pd
 
 from archive_session import build_archive_session
-from f1_style_clustering.analysis.continuous_profile import run_race_profile
+from f1_style_clustering.analysis.continuous_profile import congruence_summary, pairwise_congruence, run_race_profile
 from f1_style_clustering.analysis.gmm_select import run_race_gmm
 from f1_style_clustering.analysis.model_grid import GridSettings, run_matrix
 from f1_style_clustering.analysis.round2 import jsonable, prepare_style_matrix, teams_from_results_frame
@@ -87,6 +88,7 @@ def analyse(job) -> str:
         return f"{target.stem}: ya estaba"
     start = time.time()
     config = load_config()
+    config["clustering"]["seed_stability_on_ties_only"] = True  # el mismo k, en una cuarta parte del tiempo
     frame = pd.read_csv(MATRICES / f"{slug}_{version}.csv", index_col="LapId", float_precision="round_trip")
     teams = pd.Series(json.loads((MATRICES / f"{slug}.json").read_text(encoding="utf-8"))["teams"])
     if method == "nulos":
@@ -108,8 +110,22 @@ def pooled(function, jobs, workers) -> None:
             print(future.result(), flush=True)
 
 
-def tables() -> None:
-    rows, models = [], []
+def reuse(folder: Path, slug: str, row: dict) -> tuple:
+    """GMM y grilla de una corrida anterior, sólo si la matriz de esa carrera no cambió.
+
+    Se comprueba con lo que sí se volvió a correr: vueltas, k, silueta, los tres nulos y el perfil continuo.
+    """
+    old = pd.read_csv(folder / "por_carrera.csv").set_index("carrera").loc[slug]
+    for column, value in row.items():
+        if column.endswith("_corregida") and not (pd.isna(value) and pd.isna(old[column])) and abs(float(value) - float(old[column])) > 1e-4:
+            raise SystemExit(f"{slug}: {column} cambió de {old[column]} a {value}; hay que correr gmm y grilla")
+    grid = pd.read_csv(folder / "grilla.csv")
+    keep = ["gmm_k", "gmm_gauss", "gmm_copula", "gmm_supera_dos", "grilla_superan", "grilla_modelos", "consenso"]
+    return old[keep].to_dict(), grid[grid["carrera"] == slug].to_dict("records")
+
+
+def tables(previous: Path | None = None) -> None:
+    rows, models, loadings = [], [], {version: {} for version in VERSIONS}
     read = lambda slug, name: json.loads((RUNS / f"{slug}_{name}.json").read_text(encoding="utf-8"))
     for path in sorted(MATRICES.glob("*_grand_prix.json")):
         slug, info = path.stem, json.loads(path.read_text(encoding="utf-8"))
@@ -117,12 +133,18 @@ def tables() -> None:
         for version in VERSIONS:
             null, profile = read(slug, f"nulos_{version}"), read(slug, f"perfil_{version}")
             real = null.get("real") or {}
+            loadings[version][slug] = pd.DataFrame(profile["loadings"]).set_index("feature")
             row |= {f"vueltas_{version}": info[version]["vueltas"], f"columnas_{version}": len(info[version]["columnas"]),
                     f"k_{version}": real.get("k"), f"silueta_{version}": real.get("silhouette")}
             for name, short in (("column_permutation", "perm"), ("gaussian", "gauss"), ("gaussian_copula", "copula")):
                 row[f"{short}_{version}"] = ((null.get("nulls") or {}).get(name) or {}).get("percentile")
             row |= {f"supera_tres_{version}": bool(null.get("structure")), f"componentes_{version}": profile["n_components"],
                     f"companeros_cerca_{version}": profile["teammates"]["closer"], f"companeros_percentil_{version}": profile["teammates"]["percentile"]}
+        if previous is not None and not (RUNS / f"{slug}_grilla_corregida.json").is_file():
+            kept, kept_models = reuse(previous, slug, row)
+            rows.append(row | kept)
+            models += kept_models
+            continue
         gmm, grid = read(slug, "gmm_corregida"), read(slug, "grilla_corregida")
         winners = [m["method"] for m in grid["models"] if m["beats_all"]]
         row |= {"gmm_k": gmm["k"], "gmm_gauss": gmm["gaussian"].get("percentile"), "gmm_copula": gmm["gaussian_copula"].get("percentile"),
@@ -137,7 +159,8 @@ def tables() -> None:
     summary = {"carreras": len(table), **{c: int(table[c].fillna(False).astype(bool).sum()) for c in flags},
                "estructura_y_consenso": int((table["supera_tres_corregida"] & table["consenso"]).sum()),
                "zonas": int(table["zonas"].sum()), "zonas_reales": int(table["zonas_reales"].sum()),
-               "vueltas_original": int(table["vueltas_original"].sum()), "vueltas_corregida": int(table["vueltas_corregida"].sum())}
+               "vueltas_original": int(table["vueltas_original"].sum()), "vueltas_corregida": int(table["vueltas_corregida"].sum()),
+               **{f"congruencia_mediana_{v}": round(congruence_summary(pairwise_congruence(loadings[v]))["median"], 3) for v in VERSIONS}}
     (OUT / "resumen.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=1))
     print(table.round(3).to_string(index=False))
@@ -147,6 +170,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paso", choices=["matrices", "analisis", "tablas"])
     parser.add_argument("--archive", type=Path)
+    parser.add_argument("--previas", type=Path, help="tablas: carpeta con las tablas de otra corrida, para las carreras sin cambios")
     parser.add_argument("--workers", type=int, default=os.cpu_count())
     args = parser.parse_args()
     for folder in (MATRICES, RUNS):
@@ -161,7 +185,7 @@ def main() -> None:
         order = {"nulos": 0, "perfil": 1, "gmm": 2, "grilla": 3}
         pooled(analyse, [(s, m, v) for m, v in sorted(JOBS, key=lambda j: order[j[0]]) for s in slugs], args.workers)
     else:
-        tables()
+        tables(args.previas)
 
 
 if __name__ == "__main__":

@@ -68,12 +68,22 @@ Distancia máxima de la vuelta canónica más rápida: 4354,8 m. No es el largo 
 
 Línea de base (YAML de antes de esta propuesta, salvo que el circuito ya tuviera ficha): 27,88 % de inicios en el borde o afuera (161 en el borde, 252 por corte, 4208 heredados, 16575 inicios). Pares solapados: 13. Fusiones: 1. Definición histórica de 350 m: 26,62 %. Definición histórica del pipeline: 4,85 %.
 
-Después de las ventanas de esta ficha: 27,88 % en el borde o afuera (161 en el borde, 252 por corte, 4208 heredados, 16575 inicios). Pares solapados: 13. Fusiones: 1.
+Hasta el 2026-12-25 este circuito usaba el fallback de 350 m, ±60 m y 250 m. Desde entonces tiene ventanas propias:
 
-Este circuito sigue en el fallback de 350 m, ±60 m y 250 m. No entró a `key_corners`.
+| zona | números | frenada (m) | salida (m) |
+| --- | --- | ---: | ---: |
+| T1 | 1 | 170 | 250 |
+| T2 | 2 | 160 | 250 |
+| T4 | 4 | 110 | 99 |
+| T5 | 5 | 130 | 216 |
+| T6_T7 | 6, 7 | 120 | 80 |
+| T8 | 8 | 90 | 80 |
+| T9 | 9 | 100 | 250 |
+| T11 | 11 | 150 | 248 |
+| T12 | 12 | 140 | 129 |
+| T13 | 13 | 140 | 122 |
+| T14 | 14 | 170 | 250 |
 
-La nota dice por qué se movió la ventana. El metro de la tabla es el que queda después de acortar el solape.
+La salida del YAML se mide desde el ápice, y la ventana efectiva arranca 60 m después. El ápice es ±60 m en todos los casos. Los porcentajes de la línea de base no se volvieron a medir con estas ventanas.
 
-Notas de la propuesta, para revisar:
-
-- FastF1 repite el Number 1, 12. `key_corners` se queda con la primera distancia y el fallback pisa `Turn_N` y se queda con la última. No se escribe ficha para no mover el ápice sin cambiar el algoritmo.
+FastF1 repite los números 1 y 12. La ficha toma el primer punto de cada uno (626 m y 3.506 m), donde está el mínimo de velocidad (635 m y 3.512 m). El fallback se quedaba con el segundo (820 m y 3.641 m), donde el auto ya va a fondo. Las curvas 3 y 10 se hacen a fondo y no son zonas. Reglas y opciones descartadas: [`zonas_corregidas_2025`](../zonas_corregidas_2025/README.md).
