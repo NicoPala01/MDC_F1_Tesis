@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Huella entre compañeros en las carreras secas de 2025. Reglas: ``protocolo_temporada.md``.
 
-Lee ``docs/huella_companeros_2025/vueltas_<gp>.csv``. No usa red ni el archivo.
+Lee ``docs/huella_companeros_2025/vueltas_<gp>.csv``. No usa red ni el archivo. Con ``HUELLA_DIR`` lee y
+escribe en otra carpeta: así se repite con las zonas corregidas sin tocar la corrida confirmatoria.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ import pandas as pd
 from f1_style_clustering.analysis import teammate_fingerprint as tf
 from f1_style_clustering.features.screening import style_columns
 
-OUT = _ROOT / "docs" / "huella_companeros_2025"
+OUT = Path(os.environ.get("HUELLA_DIR", _ROOT / "docs" / "huella_companeros_2025"))
 SEEN = ("italian_grand_prix", "bahrain_grand_prix")
 MAX_INVALID = 0.02
 TRAIT_MIN_IQR = 0.3

@@ -20,7 +20,6 @@ sys.path[:0] = [str(_ROOT / "src"), str(_ROOT / "scripts")]
 import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import fcluster, linkage
-from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from f1_style_clustering.analysis.teammate_fingerprint import field_scaled
@@ -34,6 +33,8 @@ WET = ("australian_grand_prix", "british_grand_prix", "belgian_grand_prix")
 SPLIT_TEAM = {"TSU": "Red Bull Racing", "LAW": "Racing Bulls"}
 MIN_LAPS, MIN_RACES, MIN_SIZE, KS = 5, 8, 3, range(2, 7)
 N_NULL, N_SPLIT, N_REF, N_POWER = 1000, 200, 200, 200
+# Con 20 reinicios el mejor reparto dependía de la semilla (corregido el 2026-12-25).
+N_INIT, N_INIT_POWER, N_NULL_POWER = 5000, 100, 100
 
 
 def driver_race_table(version: str = "corregida", wet: bool = False) -> pd.DataFrame:
@@ -63,13 +64,49 @@ def standardised(values: np.ndarray) -> np.ndarray:
     return (values - values.mean(axis=0)) / np.where(spread > 1e-12, spread, 1.0)
 
 
-def labels_for(x: np.ndarray, k: int, method: str = "kmeans") -> np.ndarray:
+def kmeans(x: np.ndarray, k: int, n_init: int = N_INIT, seed: int = 42) -> np.ndarray:
+    """Etiquetas del K-means de menor inercia entre ``n_init`` inicios k-means++, resueltos todos a la vez.
+
+    Son 20 pilotos: miles de reinicios caben en una multiplicación de matrices.
+    """
+    rng, n = np.random.default_rng([seed, k]), len(x)
+    square = (x**2).sum(axis=1)
+    best = (np.inf, None)
+    for start in range(0, n_init, 1000):
+        size = min(1000, n_init - start)
+        chosen = rng.integers(n, size=size)
+        centres = x[chosen][:, None]
+        near = np.full((size, n), np.inf)
+        for _ in range(1, k):
+            last = centres[:, -1]
+            near = np.minimum(near, np.maximum(square + (last**2).sum(axis=1)[:, None] - 2 * last @ x.T, 0.0))
+            cumulative = near.cumsum(axis=1)
+            chosen = (cumulative < rng.random((size, 1)) * cumulative[:, -1:]).sum(axis=1).clip(max=n - 1)
+            centres = np.concatenate([centres, x[chosen][:, None]], axis=1)
+        labels = np.full((size, n), -1)
+        for _ in range(100):
+            distance = square + (centres**2).sum(axis=2)[..., None] - 2 * (centres.reshape(-1, x.shape[1]) @ x.T).reshape(size, k, n)
+            new = distance.argmin(axis=1)
+            if (new == labels).all():
+                break
+            labels = new
+            member = (labels[:, None] == np.arange(k)[None, :, None]).astype(float)
+            count = member.sum(axis=2)[..., None]
+            centres = np.where(count > 0, (member.reshape(-1, n) @ x).reshape(size, k, -1) / np.maximum(count, 1), centres)
+        inertia = distance.min(axis=1).sum(axis=1)
+        low = int(inertia.argmin())
+        if inertia[low] < best[0] - 1e-9:
+            best = (float(inertia[low]), labels[low])
+    return best[1]
+
+
+def labels_for(x: np.ndarray, k: int, method: str = "kmeans", n_init: int = N_INIT) -> np.ndarray:
     if method == "ward":
         return fcluster(linkage(x, "ward"), k, "maxclust")
-    return KMeans(k, n_init=20, random_state=42).fit_predict(x)
+    return kmeans(x, k, n_init)
 
 
-def best_partition(values: np.ndarray, method: str = "kmeans", components: bool = False):
+def best_partition(values: np.ndarray, method: str = "kmeans", components: bool = False, n_init: int = N_INIT):
     """(silueta, k, etiquetas) del mejor k con grupos de tamaño suficiente, o (nan, None, None)."""
     x = standardised(values)
     if components:
@@ -77,7 +114,7 @@ def best_partition(values: np.ndarray, method: str = "kmeans", components: bool 
         x = (u * s)[:, : int(np.searchsorted(np.cumsum(s**2) / np.sum(s**2), 0.8)) + 1]
     best = (np.nan, None, None)
     for k in KS:
-        labels = labels_for(x, k, method)
+        labels = labels_for(x, k, method, n_init)
         sizes = np.unique(labels, return_counts=True)[1]
         if len(sizes) < 2 or sizes.min() < MIN_SIZE:
             continue
@@ -148,13 +185,44 @@ def _mirror(job):
 
 
 def _power(job):
+    """¿La silueta de una temporada simulada supera el percentil 95 de sus propios nulos gaussianos?
+
+    Hasta el 2026-12-25 se comparaba con el umbral de los datos reales, que exageraba la detección.
+    """
     cov, n, groups, distance, seed = job
     rng = np.random.default_rng([47, groups, int(distance * 10), seed])
     values = rng.multivariate_normal(np.zeros(len(cov)), cov, n)
     direction = rng.standard_normal(len(cov))
     root = np.linalg.cholesky(cov + 1e-9 * np.eye(len(cov)))
     step = root @ (direction / np.linalg.norm(direction))
-    return best_partition(values + distance * np.outer(np.arange(n) % groups, step))[0]
+    values = values + distance * np.outer(np.arange(n) % groups, step)
+    score = best_partition(values, n_init=N_INIT_POWER)[0]
+    mean, own = values.mean(axis=0), np.cov(values, rowvar=False)
+    null = [best_partition(rng.multivariate_normal(mean, own, n), n_init=N_INIT_POWER)[0] for _ in range(N_NULL_POWER)]
+    return bool(score > np.nanpercentile(null, 95))
+
+
+def _seed(job):
+    values, n_init, seed = job
+    x = standardised(values)
+    found = []
+    for k in KS:
+        labels = kmeans(x, k, n_init, seed)
+        if np.bincount(labels, minlength=k).min() >= MIN_SIZE:
+            found.append((float(silhouette_score(x, labels)), k, tuple(labels)))
+    score, k, labels = max(found)
+    first = {}
+    return round(score, 4), k, tuple(first.setdefault(v, len(first)) for v in labels)
+
+
+def mate_distance(values: np.ndarray, n: int = 100_000, seed: int = 49) -> dict:
+    """Distancia media entre compañeros contra parejas al azar. No usa grupos. Los compañeros van uno al lado del otro."""
+    x = standardised(values)
+    distance = np.sqrt(((x[:, None] - x[None]) ** 2).sum(axis=2))
+    observed = float(distance[np.arange(0, len(x), 2), np.arange(1, len(x), 2)].mean())
+    order = np.argsort(np.random.default_rng(seed).random((n, len(x))), axis=1)
+    null = distance[order[:, 0::2], order[:, 1::2]].mean(axis=1)
+    return {"companeros": observed, "azar": float(null.mean()), "p": float((1 + (null <= observed + 1e-12).sum()) / (1 + n))}
 
 
 def team_icc(values: np.ndarray) -> np.ndarray:
@@ -176,6 +244,7 @@ def main() -> None:
     result = {"pilotos": len(drivers), "metricas": len(columns), "carreras": int(table["race"].nunique())}
     with ProcessPoolExecutor() as pool:
         result["A_estructura"] = structure(pool, values, N_NULL)
+        result["semillas"] = {str(n): len(set(pool.map(_seed, [(values, n, s) for s in range(100)], chunksize=5))) for n in (20, N_INIT)}
 
         cube = np.stack([part.set_index("Driver")[columns].reindex(drivers).to_numpy() for _, part in table.groupby("race")])
         observed = split_ari(cube, k, 45, N_SPLIT)
@@ -190,6 +259,7 @@ def main() -> None:
         order = np.argsort(team.to_numpy(), kind="stable")
         together = lambda lab: float((lab[0::2] == lab[1::2]).mean())
         coincidence = together(labels[order])
+        result["C_distancia"] = mate_distance(values[order])
         shuffled = np.array([together(rng.permutation(labels)) for _ in range(10_000)])
         result["C_companeros"] = {"equipos_juntos": coincidence, "azar": float(shuffled.mean()), "p": float((1 + (shuffled >= coincidence).sum()) / 10_001)}
 
@@ -204,12 +274,11 @@ def main() -> None:
         weight = pd.DataFrame({"icc_equipo": icc, "p": (1 + (shuffled_icc >= icc).sum(axis=0)) / 10_001}, index=columns)
         weight["p_holm"] = holm(weight["p"])
 
-        limit = result["A_estructura"]["gaussiano"]["p95"]
         power = []
-        for groups in (2, 3):
-            for distance in (1, 2, 3, 4, 5, 6, 7, 8):
-                scores = np.array(list(pool.map(_power, [(cov, len(drivers), groups, distance, s) for s in range(N_POWER)], chunksize=10)))
-                power.append({"grupos": groups, "separacion_en_desvios": distance, "detectado": float((scores > limit).mean())})
+        for groups, distances in ((2, (0, 4, 6, 8, 12, 20)), (3, (4, 6, 8, 12, 20))):
+            for distance in distances:
+                hits = list(pool.map(_power, [(cov, len(drivers), groups, distance, s) for s in range(N_POWER)], chunksize=5))
+                power.append({"grupos": groups, "separacion_en_desvios": distance, "detectado": float(np.mean(hits))})
 
         slim = profile[[c for c in columns if "apex_speed" not in c]].to_numpy()
         result["sensibilidad"] = {

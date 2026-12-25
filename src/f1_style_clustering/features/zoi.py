@@ -356,7 +356,12 @@ def _clip_consecutive_windows(
     *,
     wrapped: bool,
 ) -> None:
-    """Clip za.exit vs zb.braking at the overlap midpoint (outer edges only)."""
+    """Clip za.exit vs zb.braking at the overlap midpoint (outer edges only).
+
+    The cut stays between the two apex windows. When there is no room for the
+    exit (or the braking) it is left empty: a reversed window, ``start > end``,
+    is what ``in_distance_window`` reads as almost a whole lap.
+    """
     a_lo, a_hi = _linear_interval(*za["exit"], track_length)
     b_lo, b_hi = _linear_interval(*zb["braking"], track_length)
     if wrapped and track_length is not None and track_length > 0:
@@ -365,7 +370,7 @@ def _clip_consecutive_windows(
             b_hi += track_length
     if a_hi <= b_lo:
         return
-    mid_u = 0.5 * (b_lo + a_hi)
+    mid_u = min(max(0.5 * (b_lo + a_hi), a_lo), b_hi)
     mid = _wrap(mid_u, track_length) if track_length else mid_u
     za["exit"] = (za["exit"][0], mid)
     zb["braking"] = (mid, zb["braking"][1])

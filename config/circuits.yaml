@@ -127,7 +127,10 @@ benchmark_circuits:
   # Ventanas medidas en la carrera 2025 (scripts/zoi_window_diagnostic.py).
   # La frenada cubre el p95 de los inicios de esta curva, más 15 m. La salida se acorta para no pisar a la siguiente.
   # El ápice sigue en ±60 m. No se escribe typology: el cubo lo pone la sesión.
-  # Hungría no entra: FastF1 repite el Number 1 y el 12, y key_corners se quedaría con el ápice equivocado.
+  # Hungría: FastF1 repite el Number 1 y el 12. key_corners toma el primero de cada uno, que es el ápice medido
+  # (mínimos de velocidad en 635 m y 3.512 m); el fallback se quedaba con el segundo, donde el auto va a fondo.
+  # Una curva que el campo hace a fondo no es una zona (docs/zonas_corregidas_2025/protocolo.md): por eso no están
+  # T3 y T10 de Hungría ni T5 y T12 de Canadá. En los demás circuitos esas zonas las saca real_corners_only.
   australian:
     official_name: "Albert Park GP Circuit"
     event_name: "Australian Grand Prix"
@@ -592,27 +595,12 @@ benchmark_circuits:
         corner_numbers: [1, 2]
         braking_distance_window: 150
         exit_distance_window: 250
-      # Salida efectiva = exit_distance_window − 60 m, porque el tramo
-      # arranca donde termina el ápice (zoi.group_zone_bounds). Con el
-      # car_data de la carrera 2025 la salida de T3_T4 queda en 25 m
-      # (831,5–856,5) y la de T5 en 44,8 m. Hacen falta unos 41 m y 51 m
-      # para 3·v·Δt (v 205 y 254 km/h, Δt mediano 0,240 s). El lugar
-      # saldría de correr el inicio de la frenada siguiente, y solo hasta
-      # su p95+15. T5 tiene un solo inicio de esta curva a 118 m
-      # (p95+15 = 133 m) y la ventana ya está en 120 m: no hay lugar, y
-      # las dos ventanas ya se tocan. T6_T7 tiene p95 99,8 m (n=1002),
-      # piso 115 m contra los 120 m actuales: alcanzan unos 5 m y la
-      # salida de T5 llegaría a 50 m, todavía debajo de 51 m (o de 57 m
-      # si se usa la media de Δt, 0,270 s). No se fusionan las zonas.
-      # Decisión pendiente para Nicolás.
+      # T5 y T12 se hacen a fondo y salieron como zonas. T5 le recortaba la salida a T3_T4 a 25 m,
+      # menos de tres muestras; ahora tiene 190 m. Ver docs/zonas_corregidas_2025/.
       T3_T4:
         corner_numbers: [3, 4]
         braking_distance_window: 120
-        exit_distance_window: 85
-      T5:
-        corner_numbers: [5]
-        braking_distance_window: 120
-        exit_distance_window: 105
+        exit_distance_window: 250
       T6_T7:
         corner_numbers: [6, 7]
         braking_distance_window: 120
@@ -624,10 +612,6 @@ benchmark_circuits:
       T10_T11:
         corner_numbers: [10, 11]
         braking_distance_window: 160
-        exit_distance_window: 250
-      T12:
-        corner_numbers: [12]
-        braking_distance_window: 120
         exit_distance_window: 250
       T13_T14:
         corner_numbers: [13, 14]
@@ -740,6 +724,54 @@ benchmark_circuits:
       T18_T19:
         corner_numbers: [18, 19]
         braking_distance_window: 200
+        exit_distance_window: 250
+  hungarian:
+    official_name: "Hungaroring"
+    event_name: "Hungarian Grand Prix"
+    key_corners:
+      T1:
+        corner_numbers: [1]
+        braking_distance_window: 170
+        exit_distance_window: 250
+      T2:
+        corner_numbers: [2]
+        braking_distance_window: 160
+        exit_distance_window: 250
+      T4:
+        corner_numbers: [4]
+        braking_distance_window: 110
+        exit_distance_window: 99
+      T5:
+        corner_numbers: [5]
+        braking_distance_window: 130
+        exit_distance_window: 216
+      T6_T7:
+        corner_numbers: [6, 7]
+        braking_distance_window: 120
+        exit_distance_window: 80
+      T8:
+        corner_numbers: [8]
+        braking_distance_window: 90
+        exit_distance_window: 80
+      T9:
+        corner_numbers: [9]
+        braking_distance_window: 100
+        exit_distance_window: 250
+      T11:
+        corner_numbers: [11]
+        braking_distance_window: 150
+        exit_distance_window: 248
+      T12:
+        corner_numbers: [12]
+        braking_distance_window: 140
+        exit_distance_window: 129
+      T13:
+        corner_numbers: [13]
+        braking_distance_window: 140
+        exit_distance_window: 122
+      T14:
+        corner_numbers: [14]
+        braking_distance_window: 170
         exit_distance_window: 250
   dutch:
     official_name: "Circuit Zandvoort"

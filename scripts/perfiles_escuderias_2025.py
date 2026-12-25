@@ -7,6 +7,7 @@ Necesita las matrices de ``clustering_corregido_2025.py matrices`` y las tablas 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from f1_style_clustering.features.screening import style_columns
 from perfiles_pilotos_2025 import MIN_LAPS, SPLIT_TEAM, driver_race_table
 
 OUT = _ROOT / "docs" / "perfiles_escuderias_2025"
-FINGERPRINT = _ROOT / "docs" / "huella_companeros_2025"
+FINGERPRINT = Path(os.environ.get("HUELLA_DIR", _ROOT / "docs" / "huella_companeros_2025"))
 MIN_SIZE, MIN_SIGN, MIN_RACES, MIN_TRAIN = 0.3, 0.7, 8, 3
 
 

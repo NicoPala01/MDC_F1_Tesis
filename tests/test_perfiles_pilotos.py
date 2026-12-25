@@ -34,3 +34,16 @@ def test_team_icc_separates_shared_from_individual_metrics():
     car, own = np.repeat(rng.standard_normal((200, 1)), 2, axis=1), rng.standard_normal((200, 2))
     icc = pp.team_icc(np.stack([car + 0.1 * own, own], axis=2))
     assert icc[0] > 0.9 and abs(icc[1]) < 0.2
+
+
+def test_many_restarts_reach_the_same_partition_with_any_seed():
+    x = pp.standardised(np.random.default_rng(4).standard_normal((20, 6)))
+    inertia = lambda labels: sum(((x[labels == j] - x[labels == j].mean(axis=0)) ** 2).sum() for j in set(labels))
+    assert np.ptp([inertia(pp.kmeans(x, 4, seed=s)) for s in range(5)]) < 1e-9
+
+
+def test_mate_distance_is_small_only_when_teammates_are_alike():
+    rng = np.random.default_rng(5)
+    cars = np.repeat(rng.standard_normal((10, 8)), 2, axis=0)
+    assert pp.mate_distance(cars + 0.1 * rng.standard_normal((20, 8)), 2000)["p"] < 0.01
+    assert pp.mate_distance(rng.standard_normal((20, 8)), 2000)["p"] > 0.05
