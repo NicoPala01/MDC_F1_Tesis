@@ -1,14 +1,16 @@
 {
   "carreras": 24,
-  "supera_tres_original": 0,
-  "companeros_cerca_original": 15,
-  "supera_tres_corregida": 1,
+  "supera_tres_original": 1,
+  "companeros_cerca_original": 16,
+  "supera_tres_corregida": 2,
   "companeros_cerca_corregida": 18,
-  "gmm_supera_dos": 6,
+  "gmm_supera_dos": 7,
   "consenso": 0,
   "estructura_y_consenso": 0,
-  "zonas": 285,
-  "zonas_reales": 190,
-  "vueltas_original": 20377,
-  "vueltas_corregida": 22059
+  "zonas": 281,
+  "zonas_reales": 179,
+  "vueltas_original": 20855,
+  "vueltas_corregida": 22092,
+  "congruencia_mediana_original": 0.302,
+  "congruencia_mediana_corregida": 0.334
 }
