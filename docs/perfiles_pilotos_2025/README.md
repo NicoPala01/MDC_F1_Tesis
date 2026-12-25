@@ -17,7 +17,7 @@ Un perfil por piloto con 16 métricas de 21 carreras secas: 20 pilotos, 2 por eq
 
 Superar solo la permutación dice que las métricas están relacionadas entre sí, no que haya grupos. Los cinco análisis de sensibilidad (Ward, componentes principales, sin velocidad de ápice, 24 carreras y matriz original) dan lo mismo: superan la permutación y no los otros dos nulos.
 
-**Reinicios.** Con 20, 100 semillas daban 12 repartos distintos. Con 5.000 dan todas el mismo. La estabilidad entre mitades (B) sigue con 20, igual que su referencia.
+**Reinicios.** Con 20, 100 semillas daban 12 repartos distintos. Con 5.000 dan todas el mismo. La estabilidad entre mitades (B) y su referencia también usan 5.000; con 20 dan lo mismo: 0,19 y 0,80.
 
 ## El mejor reparto, solo descriptivo
 
